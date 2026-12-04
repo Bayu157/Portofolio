@@ -1,0 +1,454 @@
+import { createContext, useContext, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import img1 from '../../assets/1395550.png';
+import { getPage, listProjects } from '../../cms/api.js';
+import { normalizePuckData } from '../../cms/localStore.js';
+import { useMediaUrl } from '../../cms/useCms.js';
+import { PageMotion } from '../../puck/motion.jsx';
+import { MobileSnap } from './MobileSnap.jsx';
+import Reveal from './Reveal.jsx';
+import SectionArrow from './SectionArrow.jsx';
+import SectionHeading, { SectionLink } from './SectionHeading.jsx';
+
+const defaultProject = {
+    id: 'streaming-anime',
+    badge: 'In Development',
+    title: 'Web Streaming Anime',
+    description: 'A high-performance anime streaming platform featuring fast video delivery, episode cataloging, and seamless playback powered by caching and object storage.',
+    detail: [
+        'Platform ini dirancang untuk katalog episode, pemutaran video, dan pengiriman berkas yang tetap cepat saat traffic naik. Ringkasan di kartu hanya menampilkan tujuan produk; di sini dijelaskan alur kerja yang dipakai dari unggah sampai pemutaran.',
+        'Backend Go menangani metadata, antrean transcode, dan API katalog. React merender daftar musim, halaman detail, dan player. Redis menahan cache sesi dan daftar populer, PostgreSQL menyimpan judul serta progres tonton, dan MinIO dipakai untuk objek video. Docker merangkai layanan agar lingkungan lokal dan produksi tetap sama.',
+        'Fokus rekayasa ada pada lazy catalog, pemutaran yang tidak memuat seluruh daftar episode, dan pemisahan path unggah agar file besar tidak memblokir API. Hasilnya adalah antarmuka yang tetap tenang dibaca, dengan alur tonton yang bisa dilanjutkan tanpa memuat ulang seluruh halaman.',
+    ],
+    imageUrl: img1,
+    detailLabel: 'View Detail',
+    detailLink: { target: 'internal', href: '' },
+    tags: [
+        { name: 'Golang', icon: 'terminal' },
+        { name: 'React', icon: 'javascript' },
+        { name: 'Tailwind CSS', icon: 'palette' },
+        { name: 'Redis', icon: 'memory' },
+        { name: 'PostgreSQL', icon: 'database' },
+        { name: 'MinIO', icon: 'cloud' },
+        { name: 'Docker', icon: 'deployed_code' },
+    ]
+};
+
+export const ProjectSelect = createContext(null);
+
+export function ProjectSelectProvider({ children }) {
+    const [selected, setSelected] = useState(null);
+    return (
+        <ProjectSelect.Provider value={setSelected}>
+            {children}
+            <ProjectDetailModal project={selected} onClose={() => setSelected(null)} />
+        </ProjectSelect.Provider>
+    );
+}
+
+export const ProjectCard = ({ project = defaultProject, expanded = false, onSelect }) => {
+    const published = useContext(PageMotion);
+    const selectFromContext = useContext(ProjectSelect);
+    const select = onSelect || (published ? selectFromContext : null);
+    const imageSrc = useMediaUrl(project.imageUrl || project.image || '');
+    const link = project.detailLink && typeof project.detailLink === 'object'
+        ? project.detailLink
+        : { target: 'external', href: project.detailUrl || '' };
+    const href = String(link.href || '').trim();
+    const external = link.target === 'external' || /^https?:/i.test(href);
+    const showLink = Boolean(href) && href !== '#' && href !== '#portfolio';
+    const tags = project.tags || [];
+    const visibleTags = expanded ? tags : tags.slice(0, 5);
+    const extraTags = expanded ? 0 : Math.max(tags.length - 5, 0);
+
+    return (
+        <article
+            onClick={select ? () => select(project) : undefined}
+            onKeyDown={select ? (event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                select(project);
+              }
+            } : undefined}
+            role={select ? 'button' : undefined}
+            tabIndex={select ? 0 : undefined}
+            className={expanded
+            ? 'group mx-auto flex h-auto w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-slate-300 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.10)]'
+            : `card-surface card-hover group flex h-[26.5rem] w-full shrink-0 flex-col overflow-hidden rounded-lg p-2 outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 md:h-[24.5rem] ${select ? 'cursor-pointer text-left' : ''}`}>
+            <div className={expanded
+                ? 'relative flex w-full items-center justify-center border-b border-slate-200 bg-slate-50'
+                : 'relative flex h-52 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-neutral-100 dark:bg-white/5 md:h-44'}>
+                {imageSrc ? (
+                    <img
+                        src={imageSrc}
+                        alt={project.title}
+                        className={expanded
+                            ? 'h-auto w-full object-contain'
+                            : 'h-full w-full object-cover object-top transition-transform duration-700 ease-in-out group-hover:scale-105'}
+                        loading="lazy"
+                        decoding="async"
+                    />
+                ) : (
+                    <div className="flex h-40 w-full flex-col items-center justify-center gap-2 bg-neutral-100 dark:bg-white/10 text-neutral-800 dark:text-zinc-200 select-none">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-neutral-100 dark:bg-white/10 text-neutral-900 dark:text-zinc-100">
+                            <span className="material-symbols-outlined text-[24px]">image_not_supported</span>
+                        </div>
+                        <span className="text-xs font-medium tracking-wide text-neutral-800 dark:text-zinc-200">Gambar tidak ada</span>
+                    </div>
+                )}
+
+                {project.badge ? (
+                    <div className="pointer-events-none absolute left-3 top-3 flex items-center">
+                        <span className={expanded
+                            ? 'rounded-lg border border-slate-300 bg-white px-3 py-1 text-sm font-semibold text-slate-900 shadow-sm'
+                            : 'rounded-lg bg-white/90 px-3 py-1 text-xs font-semibold text-neutral-900 shadow-sm backdrop-blur dark:bg-zinc-900/85 dark:text-zinc-100'}>
+                            {project.badge}
+                        </span>
+                    </div>
+                ) : null}
+            </div>
+
+            <div className={expanded ? 'flex flex-col gap-4 p-5' : 'flex min-h-0 flex-1 flex-col gap-3 px-3 pb-3 pt-4'}>
+                <div className="flex min-w-0 flex-col gap-2">
+                    <h3 className={expanded
+                        ? 'text-balance font-sans text-xl font-semibold leading-snug text-slate-950'
+                        : 'line-clamp-2 min-h-[2.1rem] text-balance font-sans text-lg font-bold leading-snug tracking-tight text-neutral-950 dark:text-zinc-50'}>
+                        {project.title}
+                    </h3>
+                    <p className={expanded
+                        ? 'font-sans text-sm font-semibold leading-relaxed text-slate-800'
+                        : 'line-clamp-2 min-h-[2.85rem] font-sans text-sm leading-relaxed text-neutral-600 dark:text-zinc-400'}>
+                        {project.description}
+                    </p>
+                </div>
+
+                <div className={expanded ? 'flex flex-wrap gap-1.5' : 'mt-auto flex min-h-7 flex-wrap content-start gap-1.5 pt-1'}>
+                    {visibleTags.map((tag, index) => (
+                        <span
+                            key={index}
+                            className={expanded
+                                ? 'flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-900'
+                                : 'flex items-center gap-1 rounded-lg border border-neutral-200 bg-white px-2.5 py-1 text-[11px] font-medium text-neutral-700 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300'}
+                        >
+                            <span className="material-symbols-outlined text-[13px] text-neutral-900 dark:text-zinc-100">{tag.icon}</span>
+                            <span>{tag.name}</span>
+                        </span>
+                    ))}
+                    {extraTags ? (
+                        <span className="flex items-center rounded-lg bg-neutral-900 dark:bg-zinc-100 px-2.5 py-1 text-[11px] font-semibold text-white dark:text-zinc-950">
+                            +{extraTags}
+                        </span>
+                    ) : null}
+                </div>
+
+                {showLink && !select ? (
+                    <div className={expanded ? 'border-t border-slate-300 pt-4' : 'border-t border-neutral-200/80 pt-3'}>
+                        <a
+                            href={href}
+                            target={external ? '_blank' : undefined}
+                            rel={external ? 'noreferrer' : undefined}
+                            className={expanded
+                                ? 'group/link inline-flex w-full items-center justify-between text-sm font-semibold text-slate-950 transition-colors hover:text-slate-600'
+                                : 'group/link inline-flex w-full items-center justify-between text-sm font-semibold text-neutral-900 transition-colors hover:text-neutral-600'}
+                        >
+                            <span>{project.detailLabel || 'View Detail'}</span>
+                            <span className="material-symbols-outlined text-[18px] text-neutral-800 dark:text-zinc-200 transition-transform group-hover/link:translate-x-1">arrow_forward</span>
+                        </a>
+                    </div>
+                ) : null}
+            </div>
+        </article>
+    );
+};
+
+export function cardFromProject(project) {
+    return {
+        id: project.slug || project.id,
+        badge: project.badge,
+        category: project.category || project.badge || 'Web',
+        title: project.title,
+        description: project.description,
+        detail: project.detail || [],
+        imageUrl: project.imageUrl,
+        detailLabel: project.detailLabel,
+        detailLink: project.detailLink,
+        tags: project.tags || [],
+    };
+}
+
+export function cardFromPuckItem(item) {
+    const props = item?.props || {};
+    if (item?.type && item.type !== 'KartuProyek') return null;
+    const title = String(props.title || '').trim();
+    if (!title) return null;
+    const name = props.category || props.badge || 'Web';
+    return {
+        id: props.id || title,
+        title,
+        category: name,
+        badge: props.badge || name,
+        description: props.description || '',
+        detail: Array.isArray(props.detail)
+            ? props.detail
+            : String(props.detail || '').split(/\n{2,}/).map((part) => part.trim()).filter(Boolean),
+        imageUrl: props.imageUrl || props.image || props.cover || '',
+        detailLabel: props.detailLabel,
+        detailLink: props.detailLink,
+        tags: props.tags || [],
+    };
+}
+
+export function catalogCardsFromPuck(data) {
+    const zones = data?.zones || {};
+    const catalogs = (data?.content || []).filter((block) => block?.type === 'BingkaiKatalog');
+    const fromZone = (id) => (zones[`${id}:kartu`] || []).map(cardFromPuckItem).filter(Boolean);
+    if (catalogs.length) {
+        return catalogs.flatMap((block) => fromZone(block.props?.id));
+    }
+    return Object.entries(zones)
+        .filter(([key]) => key.endsWith(':kartu'))
+        .flatMap(([, items]) => (items || []).map(cardFromPuckItem).filter(Boolean));
+}
+
+export function usePortfolioCards() {
+    const [projects, setProjects] = useState(defaultProjects);
+
+    useEffect(() => {
+        let stop = false;
+        listProjects()
+            .then((rows) => {
+                const cards = rows.filter((row) => row.status === 'PUBLISHED').map(cardFromProject);
+                if (!stop && cards.length) setProjects(cards);
+            })
+            .catch(() => {});
+        return () => {
+            stop = true;
+        };
+    }, []);
+
+    return projects;
+}
+
+export function usePublishedPortfolioCards() {
+    const fromApi = usePortfolioCards();
+    const [fromPage, setFromPage] = useState(null);
+
+    useEffect(() => {
+        let stop = false;
+        getPage('portofolio')
+            .then((row) => {
+                if (stop || row?.status !== 'PUBLISHED') return;
+                const cards = catalogCardsFromPuck(normalizePuckData(row.puck_data, row.title));
+                if (cards.length) setFromPage(cards);
+            })
+            .catch(() => {});
+        return () => {
+            stop = true;
+        };
+    }, []);
+
+    return fromPage || fromApi;
+}
+
+const fallbackProjects = [
+    {
+        id: 'streaming-anime',
+        title: 'Web Streaming Anime',
+        category: 'Web',
+        description: 'A high-performance anime streaming platform featuring fast video delivery, episode cataloging, and seamless playback.',
+    },
+    {
+        id: 'catalog-app',
+        title: 'Anime Catalog App',
+        category: 'Mobile',
+        description: 'A mobile catalog for tracking seasons, watch progress, and episode reminders on a small screen.',
+        detail: [
+            'Aplikasi katalog ini dibuat untuk layar kecil: musim, progres tonton, dan pengingat episode harus tetap mudah dijangkau ibu jari. Kartu di beranda hanya menampilkan ringkasan; detail di sini menjelaskan keputusan tata letak dan data.',
+            'Daftar musim memakai scroll vertikal yang pendek, kartu judul menahan tinggi tetap, dan progres disimpan per episode agar pengguna bisa lanjut tanpa mencari ulang. Pengingat disusun dari jadwal rilis, bukan dari notifikasi yang membanjiri layar.',
+            'Tujuan utamanya adalah katalog yang tetap tenang dipakai setiap hari, dengan hierarki judul, musim, dan status tonton yang tidak saling berebut ruang.',
+        ],
+    },
+    {
+        id: 'interface-kit',
+        title: 'Interface Kit',
+        category: 'Design',
+        description: 'A set of quiet interface patterns for cards, navigation, and forms that stay readable for a long time.',
+        detail: [
+            'Kit ini merangkum pola kartu, navigasi, dan form yang dipakai berulang di situs. Setiap pola diuji agar tetap terbaca dalam sesi yang panjang, bukan hanya terlihat rapi di mockup.',
+            'Kartu memakai tinggi tetap di desktop, form memakai label kapital kecil, dan navigasi menjaga kontras netral. Jarak, radius, dan ketebalan garis diseragamkan supaya halaman baru tidak terasa seperti produk lain.',
+            'Hasilnya adalah sistem visual yang bisa dipinjam ke halaman About, Contact, dan daftar proyek tanpa menulis ulang aturan spacing setiap kali.',
+        ],
+    },
+    {
+        id: 'hris-dashboard',
+        title: 'HRIS Dashboard',
+        category: 'Web',
+        description: 'An administration dashboard that follows an employee record from prototype through daily use.',
+        detail: [
+            'Dashboard HRIS menelusuri satu rekam karyawan dari prototipe Figma sampai pemakaian harian. Alur meliputi data diri, status kepegawaian, dan langkah administrasi yang biasanya terpecah di banyak berkas.',
+            'Antarmuka memisahkan daftar, detail, dan aksi agar petugas tidak kehilangan konteks saat berpindah tab. Validasi form mengikuti aturan bisnis, sementara tabel memakai filter yang tetap terlihat di layar lebar.',
+            'Pekerjaan ini menekankan kolaborasi dengan tim produk: prototipe diubah menjadi alur yang benar-benar dipakai, bukan hanya tampilan yang mirip desain.',
+        ],
+    },
+    {
+        id: 'reading-companion',
+        title: 'Reading Companion',
+        category: 'Mobile',
+        description: 'A reading companion that keeps chapters, notes, and progress close to the thumb.',
+        detail: [
+            'Aplikasi ini menyimpan bab, catatan, dan progres baca dalam satu jangkauan ibu jari. Daftar bab tidak menumpuk, catatan menempel pada posisi baca, dan progres tetap ada saat aplikasi dibuka kembali.',
+            'Tata letak mobile memprioritaskan teks yang nyaman dibaca lama: spasi baris longgar, kontras netral, dan kontrol yang tidak menutupi halaman. Sinkronisasi progres dirancang sederhana agar tidak mengganggu sesi baca.',
+            'Fokusnya adalah teman baca harian, bukan fitur sosial. Setiap layar menjawab satu pertanyaan: di mana saya berhenti, apa yang saya tandai, dan bab apa berikutnya.',
+        ],
+    },
+    {
+        id: 'brand-guidelines',
+        title: 'Brand Guidelines',
+        category: 'Design',
+        description: 'A compact brand guide covering type, spacing, and the neutral palette used across the site.',
+        detail: [
+            'Panduan merek ini merangkum tipografi, spasi, dan palet netral yang dipakai di seluruh situs. Isinya ringkas agar desainer dan pengembang bisa merujuk tanpa membuka dokumen yang panjang.',
+            'Huruf, ukuran heading, dan jarak antar blok dijelaskan bersama contoh kartu dan tombol. Palet menghindari warna yang terlalu ramai supaya konten tetap menjadi pusat perhatian.',
+            'Dokumen ini menjadi acuan saat menambah halaman baru, sehingga About, Contact, dan daftar proyek tetap terasa satu keluarga visual.',
+        ],
+    },
+];
+
+export const defaultProjects = fallbackProjects.map((item) => ({
+    ...defaultProject,
+    ...item,
+    badge: item.category,
+}));
+
+export function ProjectDetailModal({ project, onClose }) {
+    const [shown, setShown] = useState(project);
+    const [visible, setVisible] = useState(false);
+    const imageSrc = useMediaUrl(shown?.imageUrl || '');
+
+    useEffect(() => {
+        if (project) {
+            setShown(project);
+            const frame = window.requestAnimationFrame(() => setVisible(true));
+            return () => window.cancelAnimationFrame(frame);
+        }
+        setVisible(false);
+        const timer = window.setTimeout(() => setShown(null), 140);
+        return () => window.clearTimeout(timer);
+    }, [project]);
+
+    useEffect(() => {
+        if (!shown) return undefined;
+        const previous = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        const onKey = (event) => {
+            if (event.key === 'Escape') onClose();
+        };
+        window.addEventListener('keydown', onKey);
+        return () => {
+            document.body.style.overflow = previous;
+            window.removeEventListener('keydown', onKey);
+        };
+    }, [shown, onClose]);
+
+    if (!shown) return null;
+    const paragraphs = detailParagraphs(shown);
+    const category = shown.category || shown.badge || 'Web';
+
+    return createPortal(
+        <div className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-6">
+            <button type="button" aria-label="Tutup detail" className={`cursor-pointer absolute inset-0 bg-neutral-950/40 transition-opacity duration-150 ease-out motion-reduce:transition-none ${visible ? 'opacity-100' : 'opacity-0'}`} onClick={onClose} />
+            <div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="project-title"
+                className={`relative z-10 flex max-h-[70vh] w-full max-w-3xl flex-col overflow-hidden rounded-lg border border-neutral-300 bg-white shadow-xl transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none dark:border-white/15 dark:bg-zinc-900 ${visible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}
+            >
+                <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Tutup"
+                    className="cursor-pointer absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-neutral-900 dark:text-zinc-100 shadow-sm"
+                >
+                    <span className="material-symbols-outlined text-[22px]">close</span>
+                </button>
+                <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+                    {imageSrc ? (
+                        <img src={imageSrc} alt={shown.title} className="h-64 w-full object-cover object-top md:h-80" />
+                    ) : null}
+                    <div className="flex flex-col gap-5 px-6 py-6 md:gap-6 md:px-10 md:py-8">
+                        <div className="flex items-start justify-between gap-4">
+                            <h2 id="project-title" className="min-w-0 text-2xl font-bold tracking-tight text-neutral-950 dark:text-zinc-50 md:text-4xl">{shown.title}</h2>
+                            <span className="mt-1 shrink-0 rounded-lg border border-neutral-200 dark:border-white/10 bg-neutral-100 dark:bg-white/10 px-3 py-1 text-xs font-semibold text-neutral-900 dark:text-zinc-100">
+                                {category}
+                            </span>
+                        </div>
+                        {shown.tags?.length ? (
+                            <ul className="flex flex-wrap gap-1.5">
+                                {shown.tags.map((tag) => (
+                                    <li key={tag.name} className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 dark:border-white/10 bg-neutral-100 dark:bg-white/10 px-2.5 py-1 text-xs font-medium text-neutral-900 dark:text-zinc-100">
+                                        <span className="material-symbols-outlined text-[13px]">{tag.icon}</span>
+                                        {tag.name}
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : null}
+                        {paragraphs.length ? (
+                            <div className="flex flex-col gap-4">
+                                {paragraphs.map((paragraph) => (
+                                    <p key={paragraph} className="text-sm leading-relaxed text-neutral-800 dark:text-zinc-200 md:text-base">{paragraph}</p>
+                                ))}
+                            </div>
+                        ) : null}
+                    </div>
+                </div>
+            </div>
+        </div>,
+        document.body,
+    );
+}
+
+function detailParagraphs(project) {
+    if (Array.isArray(project.detail) && project.detail.length) return project.detail;
+    if (typeof project.detail === 'string' && project.detail.trim()) {
+        return project.detail.split(/\n{2,}/).map((part) => part.trim()).filter(Boolean);
+    }
+    return [];
+}
+
+export const Portfolio = ({ title = 'Portfolio', index = '03', projects, arrowLink, reveal = false }) => {
+    const published = useContext(PageMotion);
+    const loaded = usePublishedPortfolioCards();
+    const items = (projects || loaded).slice(0, 3);
+    const [selected, setSelected] = useState(null);
+    const pick = published ? setSelected : undefined;
+    return (
+        <section id="portfolio" className="w-full scroll-mt-20">
+            <SectionHeading
+                index={index}
+                eyebrow={title}
+                action={arrowLink?.enabled ? <SectionArrow link={arrowLink} /> : <SectionLink href="/portofolio">Lihat semua</SectionLink>}
+            />
+
+            <MobileSnap
+                items={items}
+                renderItem={(project) => <ProjectCard project={project} onSelect={pick} />}
+            />
+            <div className="hidden items-stretch gap-6 md:grid md:grid-cols-3">
+                {items.map((proj, cardIndex) => (
+                    reveal ? (
+                        <Reveal key={proj.id} delay={cardIndex * 120} className="h-full">
+                            <div className="lift h-full">
+                                <ProjectCard project={proj} onSelect={pick} />
+                            </div>
+                        </Reveal>
+                    ) : (
+                        <ProjectCard key={proj.id} project={proj} onSelect={pick} />
+                    )
+                ))}
+            </div>
+            {published ? <ProjectDetailModal project={selected} onClose={() => setSelected(null)} /> : null}
+        </section>
+    );
+};
+
+export default Portfolio;
