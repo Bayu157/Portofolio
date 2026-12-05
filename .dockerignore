@@ -1,0 +1,14 @@
+.git
+.cursor
+.vscode
+.idea
+node_modules
+dist
+uploads
+.env
+*.local
+db/app.db
+logs
+*.log
+agent-transcripts
+README.md

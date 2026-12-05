@@ -142,7 +142,18 @@ export async function setup() {
     throw new Error('DATABASE_URL belum diisi. Contoh: postgres://pengguna:kata-sandi@127.0.0.1:5432/portofolio');
   }
   const connectionString = process.env.DATABASE_URL;
-  await ensureDatabase(connectionString);
+  let lastError;
+  for (let attempt = 0; attempt < 30; attempt += 1) {
+    try {
+      await ensureDatabase(connectionString);
+      lastError = null;
+      break;
+    } catch (error) {
+      lastError = error;
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+    }
+  }
+  if (lastError) throw lastError;
   pool = new Pool({ connectionString });
   const schema = readFileSync(join(root, 'db', 'postgres.sql'), 'utf8');
   const ddl = schema.split(/^-- queries\s*$/m)[0];

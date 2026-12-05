@@ -1,6 +1,53 @@
+import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { dirname, extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { currentUser } from './auth.js';
 import { check } from './validate.js';
+
+const distDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
+
+const mimeTypes = {
+  '.css': 'text/css; charset=utf-8',
+  '.gif': 'image/gif',
+  '.html': 'text/html; charset=utf-8',
+  '.ico': 'image/x-icon',
+  '.jfif': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.jpg': 'image/jpeg',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
+};
+
+function tryPublic(pathname, response) {
+  if (pathname.startsWith('/api')) return false;
+  if (!existsSync(distDir)) return false;
+  let decoded = pathname;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    return false;
+  }
+  if (decoded.includes('\0') || decoded.includes('..')) return false;
+  const target = join(distDir, decoded === '/' ? 'index.html' : decoded.replace(/^\//, ''));
+  const file = normalize(target);
+  if (!file.startsWith(distDir)) return false;
+  const sendFile = (path) => {
+    response.writeHead(200, {
+      'content-type': mimeTypes[extname(path).toLowerCase()] || 'application/octet-stream',
+    });
+    createReadStream(path).pipe(response);
+    return true;
+  };
+  if (existsSync(file) && statSync(file).isFile()) return sendFile(file);
+  const index = join(distDir, 'index.html');
+  if (existsSync(index)) return sendFile(index);
+  return false;
+}
 
 export function readBody(request) {
   return new Promise((resolve, reject) => {
@@ -107,6 +154,7 @@ export function listen(routes) {
     const url = new URL(request.url, 'http://localhost');
     const chosen = matchRoute(routes, request.method, url.pathname);
     if (chosen.missing) {
+      if ((request.method === 'GET' || request.method === 'HEAD') && tryPublic(url.pathname, response)) return;
       send(response, 404, { error: 'tidak ditemukan' });
       return;
     }
@@ -149,7 +197,7 @@ export function listen(routes) {
   });
 
   const port = Number(process.env.PORT) || 3001;
-  server.listen(port, () => {
+  server.listen(port, '0.0.0.0', () => {
     console.log(`api http://localhost:${port}`);
   });
 }
