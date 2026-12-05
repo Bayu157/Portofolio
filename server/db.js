@@ -385,5 +385,5 @@ export function readSeedPosts() {
   const start = source.indexOf('export const posts = ');
   const body = source.slice(start + 'export const posts = '.length);
   const end = body.indexOf('\n];');
-  return Function(`"use strict"; return (${body.slice(0, end + 2)});`)();
+  return Function('cover', `"use strict"; return (${body.slice(0, end + 2)});`)('');
 }

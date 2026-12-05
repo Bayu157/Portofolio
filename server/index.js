@@ -14,7 +14,11 @@ async function seed() {
     await insertUser('admin', hashPassword('admin'));
   }
   if (await countPosts()) return;
-  await seedPosts(readSeedPosts());
+  try {
+    await seedPosts(readSeedPosts());
+  } catch (error) {
+    console.error('seed posts dilewati', error);
+  }
 }
 
 setup()
