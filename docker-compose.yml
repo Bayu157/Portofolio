@@ -39,8 +39,9 @@ services:
     image: nginx:1.27-alpine
     restart: unless-stopped
     ports:
-      - '80:80'
-      - '8888:80'
+      - '100.85.24.77:80:80'
+      - '192.168.1.2:80:80'
+      - '127.0.0.1:80:80'
     volumes:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
@@ -48,18 +49,6 @@ services:
     networks:
       web:
         ipv4_address: 172.28.0.20
-
-  tunnel:
-    image: cloudflare/cloudflared:latest
-    profiles: ['public']
-    restart: unless-stopped
-    command: tunnel --no-autoupdate run
-    environment:
-      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN}
-    depends_on:
-      - nginx
-    networks:
-      - web
 
 volumes:
   pgdata:
