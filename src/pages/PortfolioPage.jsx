@@ -54,10 +54,10 @@ function CategoryScroller({ categories, category, onChange, countFor }) {
               type="button"
               onClick={() => onChange(name)}
               aria-pressed={selected}
-              className={`cursor-pointer inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-4 py-2 text-sm font-semibold ${selected ? 'border-neutral-900 bg-neutral-100 text-neutral-950 dark:border-zinc-100 dark:bg-white/10 dark:text-zinc-50' : 'border-neutral-200 bg-white text-neutral-700 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-300'}`}
+              className={`cursor-pointer inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-4 py-2 text-sm font-semibold ${selected ? 'border-neutral-900 bg-neutral-100 text-neutral-950 dark-border-zinc-100 dark-bg-white/10 dark-text-zinc-50' : 'border-neutral-200 bg-white text-neutral-700 dark-border-white/10 dark-bg-zinc-900 dark-text-zinc-300'}`}
             >
               {name}
-              <span className={`rounded-lg px-1.5 text-[11px] font-bold ${selected ? 'bg-neutral-200 dark:bg-white/15 text-neutral-800 dark:text-zinc-200' : 'bg-neutral-100 dark:bg-white/10 text-neutral-500 dark:text-zinc-400'}`}>
+              <span className={`rounded-lg px-1.5 text-[11px] font-bold ${selected ? 'bg-neutral-200 dark-bg-white/15 text-neutral-800 dark-text-zinc-200' : 'bg-neutral-100 dark-bg-white/10 text-neutral-500 dark-text-zinc-400'}`}>
                 {countFor(name)}
               </span>
             </button>
@@ -87,10 +87,10 @@ export function PortfolioCatalog({ projects: projectsProp }) {
 
   return (
     <>
-      <section className="relative isolate w-full pb-8 pt-2 text-neutral-900 dark:text-zinc-100 md:pt-4">
+      <section className="relative isolate w-full pb-8 pt-2 text-neutral-900 dark-text-zinc-100 md-pt-4">
         <CategoryScroller categories={categories} category={category} onChange={setCategory} countFor={countFor} />
 
-        <div key={category} className="grid w-full grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div key={category} className="grid w-full grid-cols-1 items-stretch gap-6 sm-grid-cols-2 lg-grid-cols-3">
           {visible.map((project, cardIndex) => (
             <Reveal key={project.id} delay={(cardIndex % 3) * 80} className="h-full">
               <div className="lift h-full">
@@ -100,7 +100,7 @@ export function PortfolioCatalog({ projects: projectsProp }) {
           ))}
         </div>
         {visible.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-neutral-300 dark:border-white/15 px-6 py-16 text-center text-sm text-neutral-500 dark:text-zinc-400">Belum ada proyek di kategori ini.</p>
+          <p className="rounded-lg border border-dashed border-neutral-300 dark-border-white/15 px-6 py-16 text-center text-sm text-neutral-500 dark-text-zinc-400">Belum ada proyek di kategori ini.</p>
         ) : null}
       </section>
       <ProjectDetailModal project={selected} onClose={() => setSelected(null)} />
@@ -110,7 +110,7 @@ export function PortfolioCatalog({ projects: projectsProp }) {
 
 export default function PortfolioPage() {
   return (
-    <ContentLayout withAside={false} contentClass="pb-20 md:pb-12" innerClassName="gap-0">
+    <ContentLayout withAside={false} contentClass="pb-20 md-pb-12" innerClassName="gap-0">
       <PortfolioCatalog />
     </ContentLayout>
   );

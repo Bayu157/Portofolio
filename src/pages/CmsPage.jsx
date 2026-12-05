@@ -38,7 +38,7 @@ export default function CmsPage() {
 
   if (ready && !loaded) {
     return (
-      <main className="min-h-screen bg-white dark:bg-zinc-900 text-slate-900">
+      <main className="min-h-screen bg-white dark-bg-zinc-900 text-slate-900">
         <NotFoundPage
           variant={loadError ? 'error' : 'empty'}
           message={loadError}
@@ -50,7 +50,7 @@ export default function CmsPage() {
   }
 
   return (
-    <main className="cms-admin min-h-screen bg-white dark:bg-zinc-900 text-slate-900">
+    <main className="cms-admin min-h-screen bg-white dark-bg-zinc-900 text-slate-900">
       <header className="flex h-14 items-center justify-between border-b border-slate-200 px-6">
         <Link to="/" className="text-sm font-semibold text-slate-900">Portofolio</Link>
         {page ? <span className="font-mono text-xs text-slate-400">/{page.slug}</span> : null}

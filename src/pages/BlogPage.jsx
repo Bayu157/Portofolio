@@ -19,11 +19,11 @@ const PER_PAGE = 6;
 
 function BlogHeroSkeleton() {
   return (
-    <div className="relative h-58 overflow-hidden rounded-lg border border-neutral-200 bg-neutral-200 dark:border-white/10 dark:bg-white/10 md:h-94" aria-hidden="true">
-      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-5 sm:p-8">
-        <div className="h-3 w-32 animate-pulse rounded bg-white/70 dark:bg-white/15" />
-        <div className="h-6 w-4/5 max-w-3xl animate-pulse rounded bg-white/80 dark:bg-white/20 sm:h-8" />
-        <div className="h-6 w-1/2 max-w-xl animate-pulse rounded bg-white/80 dark:bg-white/20 sm:h-8" />
+    <div className="relative h-58 overflow-hidden rounded-lg border border-neutral-200 bg-neutral-200 dark-border-white/10 dark-bg-white/10 md-h-94" aria-hidden="true">
+      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-5 sm-p-8">
+        <div className="h-3 w-32 animate-pulse rounded bg-white/70 dark-bg-white/15" />
+        <div className="h-6 w-4/5 max-w-3xl animate-pulse rounded bg-white/80 dark-bg-white/20 sm-h-8" />
+        <div className="h-6 w-1/2 max-w-xl animate-pulse rounded bg-white/80 dark-bg-white/20 sm-h-8" />
       </div>
     </div>
   );
@@ -31,18 +31,18 @@ function BlogHeroSkeleton() {
 
 function MobileFilterSkeleton() {
   return (
-    <div className="mb-4 flex items-center gap-2 lg:hidden" aria-hidden="true">
-      <div className="h-[42px] min-w-0 flex-1 animate-pulse rounded-lg bg-neutral-200 dark:bg-white/10" />
-      <div className="h-11 w-11 shrink-0 animate-pulse rounded-lg bg-neutral-200 dark:bg-white/10" />
+    <div className="mb-4 flex items-center gap-2 lg-hidden" aria-hidden="true">
+      <div className="h-[42px] min-w-0 flex-1 animate-pulse rounded-lg bg-neutral-200 dark-bg-white/10" />
+      <div className="h-11 w-11 shrink-0 animate-pulse rounded-lg bg-neutral-200 dark-bg-white/10" />
     </div>
   );
 }
 
 function PaginationSkeleton() {
   return (
-    <div className="mt-2 flex items-center justify-center gap-1.5 px-1 pb-8 md:mt-4" aria-hidden="true">
+    <div className="mt-2 flex items-center justify-center gap-1.5 px-1 pb-8 md-mt-4" aria-hidden="true">
       {Array.from({ length: 4 }, (_, index) => (
-        <div key={index} className="h-9 w-9 animate-pulse rounded-lg bg-neutral-200 dark:bg-white/10" />
+        <div key={index} className="h-9 w-9 animate-pulse rounded-lg bg-neutral-200 dark-bg-white/10" />
       ))}
     </div>
   );
@@ -55,12 +55,12 @@ export function BlogHero({ post }) {
   if (!post) return null;
 
   return (
-    <Link to={`/blog/${post.slug}`} onClick={rememberBlogListScroll} className="relative block h-58 md:h-94 overflow-hidden rounded-lg border border-white/10 bg-[#161616] ">
+    <Link to={`/blog/${post.slug}`} onClick={rememberBlogListScroll} className="relative block h-58 md-h-94 overflow-hidden rounded-lg border border-white/10 bg-[#161616] ">
       {imageSrc ? <img src={imageSrc} alt="" className="h-full w-full object-cover" /> : null}
       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-5 sm:p-8">
+      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-5 sm-p-8">
         <p className="text-xs font-medium uppercase tracking-[0.16em] text-white">{formatPostDate(post.date)}</p>
-        <h2 className="max-w-3xl text-xl font-bold leading-tight text-white sm:text-3xl">{post.title}</h2>
+        <h2 className="max-w-3xl text-xl font-bold leading-tight text-white sm-text-3xl">{post.title}</h2>
       </div>
     </Link>
   );
@@ -81,21 +81,21 @@ export function FilterFields({ search, year, months, onApply, onReset, showSearc
     <form onSubmit={submit} className="space-y-5">
       {showSearch ? (
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-neutral-800 dark:text-white" htmlFor="blog-search">Cari tulisan</label>
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-neutral-800 dark-text-white" htmlFor="blog-search">Cari tulisan</label>
           <div className="relative">
-            <span className="material-symbols-outlined pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[18px] text-neutral-800 dark:text-white">search</span>
-            <input id="blog-search" value={draftSearch} onChange={(event) => setDraftSearch(event.target.value)} placeholder="Cari tulisan" className="w-full rounded-lg border border-neutral-300 bg-white py-2.5 pl-9 pr-3 text-sm text-neutral-900 outline-none placeholder:text-neutral-400 focus:border-neutral-900 dark:border-white/15 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-zinc-200" />
+            <span className="material-symbols-outlined pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[18px] text-neutral-800 dark-text-white">search</span>
+            <input id="blog-search" value={draftSearch} onChange={(event) => setDraftSearch(event.target.value)} placeholder="Cari tulisan" className="w-full rounded-lg border border-neutral-300 bg-white py-2.5 pl-9 pr-3 text-sm text-neutral-900 outline-none placeholder-text-neutral-400 focus-border-neutral-900 dark-border-white/15 dark-bg-zinc-950 dark-text-white dark-placeholder-text-zinc-500 dark-focus-border-zinc-200" />
           </div>
         </div>
       ) : null}
       <div>
-        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-neutral-800 dark:text-white">Filter tanggal</span>
-        <button type="button" onClick={() => setDateOpen(true)} className="cursor-pointer flex w-full items-center justify-between rounded-lg border border-neutral-300 dark:border-white/15 bg-white dark:bg-zinc-900 px-3 py-2.5 text-left text-sm text-neutral-900 dark:text-white">
+        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-neutral-800 dark-text-white">Filter tanggal</span>
+        <button type="button" onClick={() => setDateOpen(true)} className="cursor-pointer flex w-full items-center justify-between rounded-lg border border-neutral-300 dark-border-white/15 bg-white dark-bg-zinc-900 px-3 py-2.5 text-left text-sm text-neutral-900 dark-text-white">
           <span className="inline-flex min-w-0 items-center gap-2">
-            <span className="material-symbols-outlined text-[18px] text-neutral-800 dark:text-white">calendar_today</span>
+            <span className="material-symbols-outlined text-[18px] text-neutral-800 dark-text-white">calendar_today</span>
             <span className="truncate">{blogDateLabel(draftYear, draftMonths)}</span>
           </span>
-          <span className="material-symbols-outlined text-[18px] text-neutral-800 dark:text-white">expand_more</span>
+          <span className="material-symbols-outlined text-[18px] text-neutral-800 dark-text-white">expand_more</span>
         </button>
       </div>
       <div className="flex gap-2">
@@ -107,11 +107,11 @@ export function FilterFields({ search, year, months, onApply, onReset, showSearc
             setDraftMonths([]);
             onReset();
           }}
-          className="cursor-pointer flex-1 rounded-lg border border-neutral-300 dark:border-white/15 bg-white dark:bg-zinc-900 px-3 py-2.5 text-sm font-medium text-neutral-800 dark:text-white hover:bg-neutral-100 dark:hover:bg-white/10"
+          className="cursor-pointer flex-1 rounded-lg border border-neutral-300 dark-border-white/15 bg-white dark-bg-zinc-900 px-3 py-2.5 text-sm font-medium text-neutral-800 dark-text-white hover-bg-neutral-100 dark-hover-bg-white/10"
         >
           Reset
         </button>
-        <button type="submit" className="cursor-pointer flex-1 rounded-lg bg-neutral-900 dark:bg-zinc-100 px-3 py-2.5 text-sm font-medium text-white dark:text-zinc-950 hover:bg-neutral-800 dark:hover:bg-zinc-200">Terapkan</button>
+        <button type="submit" className="cursor-pointer flex-1 rounded-lg bg-neutral-900 dark-bg-zinc-100 px-3 py-2.5 text-sm font-medium text-white dark-text-zinc-950 hover-bg-neutral-800 dark-hover-bg-zinc-200">Terapkan</button>
       </div>
       <BlogDateFilter
         open={dateOpen}
@@ -150,14 +150,14 @@ export function MobileFilterBar({ search, year, months, onSearch, onApply }) {
 
   return (
     <>
-      <div className="mb-2 md:mb-4 flex items-center gap-2 lg:hidden">
+      <div className="mb-2 md-mb-4 flex items-center gap-2 lg-hidden">
         <div className="relative min-w-0 flex-1">
-          <span className="material-symbols-outlined pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[18px] text-neutral-800 dark:text-white">search</span>
-          <input value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Cari tulisan" className="w-full rounded-lg border border-neutral-300 bg-white py-2.5 pl-9 pr-3 text-sm text-neutral-900 outline-none placeholder:text-neutral-400 focus:border-neutral-900 dark:border-white/15 dark:bg-zinc-950 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-zinc-200" />
+          <span className="material-symbols-outlined pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[18px] text-neutral-800 dark-text-white">search</span>
+          <input value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Cari tulisan" className="w-full rounded-lg border border-neutral-300 bg-white py-2.5 pl-9 pr-3 text-sm text-neutral-900 outline-none placeholder-text-neutral-400 focus-border-neutral-900 dark-border-white/15 dark-bg-zinc-950 dark-text-white dark-placeholder-text-zinc-500 dark-focus-border-zinc-200" />
         </div>
-        <button type="button" onClick={() => setOpen(true)} aria-label="Buka filter" className="cursor-pointer relative flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-neutral-300 dark:border-white/15 bg-white dark:bg-zinc-900 text-neutral-900 dark:text-white">
+        <button type="button" onClick={() => setOpen(true)} aria-label="Buka filter" className="cursor-pointer relative flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-neutral-300 dark-border-white/15 bg-white dark-bg-zinc-900 text-neutral-900 dark-text-white">
           <span className="material-symbols-outlined text-[20px]">filter_alt</span>
-          {active ? <span className="absolute right-2 top-2 h-2 w-2 rounded-lg bg-neutral-900 dark:bg-zinc-100" /> : null}
+          {active ? <span className="absolute right-2 top-2 h-2 w-2 rounded-lg bg-neutral-900 dark-bg-zinc-100" /> : null}
         </button>
       </div>
       <BlogDateFilter
@@ -173,11 +173,11 @@ export function MobileFilterBar({ search, year, months, onSearch, onApply }) {
 }
 
 function DesktopFilterSkeleton() {
-  const bar = 'animate-pulse rounded bg-neutral-200 dark:bg-white/10';
-  const field = 'animate-pulse rounded-lg bg-neutral-200 dark:bg-white/10';
+  const bar = 'animate-pulse rounded bg-neutral-200 dark-bg-white/10';
+  const field = 'animate-pulse rounded-lg bg-neutral-200 dark-bg-white/10';
   return (
     <div className="card-surface overflow-hidden rounded-lg" aria-hidden="true">
-      <div className="flex items-center gap-2 border-b border-neutral-200 px-5 py-4 dark:border-white/10">
+      <div className="flex items-center gap-2 border-b border-neutral-200 px-5 py-4 dark-border-white/10">
         <div className={`${bar} h-5 w-5`} />
         <div className={`${bar} h-3.5 w-24`} />
       </div>
@@ -192,7 +192,7 @@ function DesktopFilterSkeleton() {
         </div>
         <div className="flex gap-2">
           <div className={`${field} h-[42px] flex-1`} />
-          <div className="h-[42px] flex-1 animate-pulse rounded-lg bg-neutral-300 dark:bg-white/20" />
+          <div className="h-[42px] flex-1 animate-pulse rounded-lg bg-neutral-300 dark-bg-white/20" />
         </div>
       </div>
     </div>
@@ -299,9 +299,9 @@ function BlogList() {
   }, [listKey]);
 
   return (
-    <div className="flex flex-col gap-4 pt-8 pb-8 md:pt-10">
+    <div className="flex flex-col gap-4 pt-8 pb-8 md-pt-10">
       {listBusy ? <BlogHeroSkeleton /> : <BlogHero post={heroPost} />}
-      <div className="flex flex-col gap-8 text-neutral-900 dark:text-white lg:flex-row">
+      <div className="flex flex-col gap-8 text-neutral-900 dark-text-white lg-flex-row">
         <div className="min-w-0 flex-1">
           {listBusy ? <MobileFilterSkeleton /> : source.length > 0 ? (
             <MobileFilterBar
@@ -316,12 +316,12 @@ function BlogList() {
           {listBusy ? <PaginationSkeleton /> : source.length > 0 ? <Pagination currentPage={currentPage} setCurrentPage={changePage} totalPages={totalPages} visiblePages={3} /> : null}
         </div>
         {listBusy || source.length > 0 ? (
-          <aside className="hidden w-72 shrink-0 self-start lg:block">
+          <aside className="hidden w-72 shrink-0 self-start lg-block">
             {listBusy ? <DesktopFilterSkeleton /> : (
               <div className="card-surface overflow-hidden rounded-lg">
-                <div className="flex items-center gap-2 border-b border-neutral-200 dark:border-white/10 px-5 py-4">
-                  <span className="material-symbols-outlined text-[20px] text-neutral-800 dark:text-white">filter_alt</span>
-                  <h2 className="text-sm font-bold uppercase tracking-wider text-neutral-900 dark:text-white">Filter Blog</h2>
+                <div className="flex items-center gap-2 border-b border-neutral-200 dark-border-white/10 px-5 py-4">
+                  <span className="material-symbols-outlined text-[20px] text-neutral-800 dark-text-white">filter_alt</span>
+                  <h2 className="text-sm font-bold uppercase tracking-wider text-neutral-900 dark-text-white">Filter Blog</h2>
                 </div>
                 <div className="p-5">
                   <FilterFields
@@ -344,7 +344,7 @@ function BlogList() {
 
 export default function BlogPage() {
   return (
-    <ContentLayout withAside={false} paddingClass="px-5 md:px-48">
+    <ContentLayout withAside={false} paddingClass="px-5 md-px-48">
       <BlogList />
     </ContentLayout>
   );

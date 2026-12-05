@@ -59,7 +59,7 @@ export function BlogDetailView({ slug: slugProp }) {
   }, [slug, slugProp]);
 
   return (
-    <ContentLayout withAside={false} paddingClass="px-0" contentClass="" innerClassName="gap-0" topClass="pt-2 md:pt-4">
+    <ContentLayout withAside={false} paddingClass="px-0" contentClass="" innerClassName="gap-0" topClass="pt-2 md-pt-4">
       {!ready ? null : loaded ? (
         <PageMotion.Provider value>
           <Render config={blogPuckConfig} data={postToPuck(post)} />

@@ -52,14 +52,14 @@ export function SnapDots({ rootRef }) {
   if (count < 2) return null;
 
   return (
-    <div className="mt-4 flex justify-center gap-2 md:hidden">
+    <div className="mt-4 flex justify-center gap-2 md-hidden">
       {Array.from({ length: count }, (_, index) => (
         <button
           key={index}
           type="button"
           onClick={() => goTo(index)}
           aria-label={`Geser ke item ${index + 1}`}
-          className={`cursor-pointer h-2 rounded-lg transition-[width,background-color] duration-300 ${current === index ? 'w-6 bg-neutral-900 dark:bg-zinc-100' : 'w-2 bg-neutral-300 dark:bg-white/25'}`}
+          className={`cursor-pointer h-2 rounded-lg transition-[width,background-color] duration-300 ${current === index ? 'w-6 bg-neutral-900 dark-bg-zinc-100' : 'w-2 bg-neutral-300 dark-bg-white/25'}`}
         />
       ))}
     </div>
@@ -97,7 +97,7 @@ export function MobileSnap({ items, renderItem }) {
   if (slides.length === 0) return null;
 
   return (
-    <div className="md:hidden">
+    <div className="md-hidden">
       <div
         ref={scrollerRef}
         onScroll={onScroll}
@@ -117,7 +117,7 @@ export function MobileSnap({ items, renderItem }) {
               type="button"
               onClick={() => goTo(index)}
               aria-label={`Geser ke item ${index + 1}`}
-              className={`cursor-pointer h-2 rounded-lg transition-[width,background-color] duration-300 ${current === index ? 'w-6 bg-neutral-900 dark:bg-zinc-100' : 'w-2 bg-neutral-300'}`}
+              className={`cursor-pointer h-2 rounded-lg transition-[width,background-color] duration-300 ${current === index ? 'w-6 bg-neutral-900 dark-bg-zinc-100' : 'w-2 bg-neutral-300'}`}
             />
           ))}
         </div>

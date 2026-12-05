@@ -57,33 +57,33 @@ export default function PostsList() {
 
   return (
     <div className="flex w-full max-w-7xl mx-auto flex-col gap-6">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-4 md-flex-row md-items-center md-justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">Daftar Tulisan</h1>
           {error ? <p className="mt-1 text-xs text-red-600">{error}</p> : null}
         </div>
         <div className="flex items-center gap-3">
-          <div className="hidden items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 sm:flex">
+          <div className="hidden items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 sm-flex">
             <span className="h-2 w-2 rounded-full bg-slate-700" />
             <span>Total {rows.length} Tulisan</span>
           </div>
-          <Link to="/admin/tulisan/baru" className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-sm shadow-slate-900/20 hover:bg-slate-800">
+          <Link to="/admin/tulisan/baru" className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-sm shadow-slate-900/20 hover-bg-slate-800">
             <Icon name="add" className="text-[18px]" />
             Tambah Tulisan
           </Link>
         </div>
       </div>
 
-      <div className="relative z-10 flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-sm md:flex-row md:items-center md:justify-between">
+      <div className="relative z-10 flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-sm md-flex-row md-items-center md-justify-between">
         <div className="relative flex-1">
           <Icon name="search" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[18px] text-slate-400" />
           <input
             value={search}
             onChange={(event) => { setSearch(event.target.value); setPage(1); }}
             placeholder="Cari berdasarkan judul atau slug..."
-            className="w-full rounded-xl border border-transparent bg-slate-50 py-2 pl-10 pr-10 text-sm text-slate-800 transition-all hover:bg-slate-100/70 focus:border-slate-800 focus:bg-white focus:outline-none"
+            className="w-full rounded-xl border border-transparent bg-slate-50 py-2 pl-10 pr-10 text-sm text-slate-800 transition-all hover-bg-slate-100/70 focus-border-slate-800 focus-bg-white focus-outline-none"
           />
-          <button type="button" onClick={() => { setSearch(''); setPage(1); }} className="cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+          <button type="button" onClick={() => { setSearch(''); setPage(1); }} className="cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover-text-slate-600">
             <Icon name="close" className="text-[16px]" />
           </button>
         </div>
@@ -99,7 +99,7 @@ export default function PostsList() {
                 <th className="px-4 py-3.5 text-slate-800">URL Path</th>
                 <th className="px-4 py-3.5 text-slate-800">Utama</th>
                 <th className="px-4 py-3.5 text-slate-800">
-                  <button type="button" onClick={() => { setOrder((value) => (value === 'desc' ? 'asc' : 'desc')); setPage(1); }} className="cursor-pointer flex items-center gap-1 hover:text-slate-900">
+                  <button type="button" onClick={() => { setOrder((value) => (value === 'desc' ? 'asc' : 'desc')); setPage(1); }} className="cursor-pointer flex items-center gap-1 hover-text-slate-900">
                     Tanggal
                     <Icon name={order === 'desc' ? 'arrow_downward' : 'arrow_upward'} className="text-[15px]" />
                   </button>
@@ -117,11 +117,11 @@ export default function PostsList() {
                   </td>
                 </tr>
               ) : visible.map((post, index) => (
-                <tr key={post.slug} className="group transition-colors hover:bg-slate-50/80">
+                <tr key={post.slug} className="group transition-colors hover-bg-slate-50/80">
                   <td className="px-4 py-3.5 text-center font-mono text-xs font-semibold text-slate-500">{start + index + 1}</td>
                   <td className="px-4 py-3.5">
                     <div className="flex flex-col">
-                      <Link to={`/admin/tulisan/editor/${encodeURIComponent(post.slug)}`} className="max-w-xs truncate font-medium text-slate-900 transition-colors group-hover:text-blue-700">
+                      <Link to={`/admin/tulisan/editor/${encodeURIComponent(post.slug)}`} className="max-w-xs truncate font-medium text-slate-900 transition-colors group-hover-text-blue-700">
                         {post.title}
                       </Link>
                       <span className="mt-0.5 font-mono text-[11px] text-slate-500">ID: {String(post.id).slice(0, 8)}</span>
@@ -152,13 +152,13 @@ export default function PostsList() {
                   <td className="whitespace-nowrap px-4 py-3.5 text-xs font-medium text-slate-600">{formatIdDate(post.date)}</td>
                   <td className="whitespace-nowrap px-4 py-3.5 text-right">
                     <div className="flex items-center justify-end gap-1">
-                      <Link to={`/admin/tulisan/editor/${encodeURIComponent(post.slug)}`} title="Edit" className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+                      <Link to={`/admin/tulisan/editor/${encodeURIComponent(post.slug)}`} title="Edit" className="rounded-lg p-1.5 text-slate-600 hover-bg-slate-100 hover-text-slate-900">
                         <Icon name="edit" className="text-[18px]" />
                       </Link>
-                      <a href={`/blog/${encodeURIComponent(post.slug)}`} target="_blank" rel="noreferrer" title="Buka URL" className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+                      <a href={`/blog/${encodeURIComponent(post.slug)}`} target="_blank" rel="noreferrer" title="Buka URL" className="rounded-lg p-1.5 text-slate-600 hover-bg-slate-100 hover-text-slate-900">
                         <Icon name="open_in_new" className="text-[18px]" />
                       </a>
-                      <button type="button" title="Hapus" onClick={() => setPending(post)} className="cursor-pointer rounded-lg p-1.5 text-slate-600 hover:bg-red-50 hover:text-red-600">
+                      <button type="button" title="Hapus" onClick={() => setPending(post)} className="cursor-pointer rounded-lg p-1.5 text-slate-600 hover-bg-red-50 hover-text-red-600">
                         <Icon name="delete" className="text-[18px]" />
                       </button>
                     </div>
@@ -168,9 +168,9 @@ export default function PostsList() {
             </tbody>
           </table>
         </div>
-        <div className="flex flex-col gap-4 border-t border-slate-200 bg-slate-50/70 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-t border-slate-200 bg-slate-50/70 px-5 py-3.5 sm-flex-row sm-items-center sm-justify-between">
           <span className="text-xs text-slate-500">{from}–{to} dari {filtered.length} item</span>
-          <div className="flex items-center gap-3 self-end sm:self-auto">
+          <div className="flex items-center gap-3 self-end sm-self-auto">
             <span className="text-xs font-medium text-slate-500">{safePage} dari {pageCount}</span>
             <div className="flex items-center gap-1">
               <PageButton label="«" onClick={() => go(1)} disabled={safePage === 1} />
@@ -182,7 +182,7 @@ export default function PostsList() {
                   onClick={() => go(number)}
                   className={number === safePage
                     ? 'h-7 w-7 cursor-pointer rounded-lg bg-slate-900 font-mono text-xs font-semibold text-white'
-                    : 'h-7 w-7 cursor-pointer rounded-lg font-mono text-xs text-slate-600 hover:bg-slate-200/70'}
+                    : 'h-7 w-7 cursor-pointer rounded-lg font-mono text-xs text-slate-600 hover-bg-slate-200/70'}
                 >
                   {number}
                 </button>
@@ -213,7 +213,7 @@ export default function PostsList() {
                 setPending(null);
               }
             }}
-            className="cursor-pointer rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700"
+            className="cursor-pointer rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white hover-bg-red-700"
           >
             Hapus
           </button>
@@ -229,7 +229,7 @@ function PageButton({ label, onClick, disabled }) {
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="h-7 w-7 cursor-pointer rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-200/70 disabled:text-slate-300 disabled:hover:bg-transparent"
+      className="h-7 w-7 cursor-pointer rounded-lg text-xs font-bold text-slate-600 hover-bg-slate-200/70 disabled-text-slate-300 disabled-hover-bg-transparent"
     >
       {label}
     </button>

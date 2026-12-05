@@ -8,7 +8,7 @@ import SectionHeading from './SectionHeading.jsx';
 const PHOTOS = [photo2, photo3, photo4, photo5];
 
 export default function GalleryCarousel({ index = '01', title = 'Gallery' }) {
-  const drag = useRef({ x: 0, dx: 0, active: false });
+  const drag = useRef({ x: 0, dx: 0, active- false });
   const [current, setCurrent] = useState(0);
   const [offset, setOffset] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -40,7 +40,7 @@ export default function GalleryCarousel({ index = '01', title = 'Gallery' }) {
 
   const onPointerDown = (event) => {
     if (event.pointerType === 'mouse' || event.target.closest('button')) return;
-    drag.current = { x: event.clientX, dx: 0, active: true };
+    drag.current = { x: event.clientX, dx: 0, active- true };
     setDragging(true);
     setPaused(true);
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -69,18 +69,18 @@ export default function GalleryCarousel({ index = '01', title = 'Gallery' }) {
       <SectionHeading index={index} eyebrow={title} />
 
       <div
-        className="group relative touch-pan-y overflow-hidden rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-100 dark:bg-white/10"
+        className="group relative touch-pan-y overflow-hidden rounded-xl border border-neutral-200 dark-border-white/10 bg-neutral-100 dark-bg-white/10"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={finishDrag}
         onPointerCancel={finishDrag}
       >
         <div
-          className={`flex w-full ${dragging ? '' : 'transition-transform duration-200 ease-out motion-reduce:transition-none'}`}
+          className={`flex w-full ${dragging ? '' : 'transition-transform duration-200 ease-out motion-reduce-transition-none'}`}
           style={{ transform: `translate3d(calc(-${current * 100}% + ${offset}px), 0, 0)` }}
         >
           {PHOTOS.map((src, photoIndex) => (
-            <figure key={src} className="relative h-64 w-full shrink-0 sm:h-80 md:h-[36rem]">
+            <figure key={src} className="relative h-64 w-full shrink-0 sm-h-80 md-h-[36rem]">
               <img
                 src={src}
                 alt=""
@@ -119,7 +119,7 @@ export default function GalleryCarousel({ index = '01', title = 'Gallery' }) {
           type="button"
           aria-label="Foto sebelumnya"
           onClick={() => go(current - 1)}
-          className="cursor-pointer absolute left-3 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg bg-white/90 dark:bg-zinc-800/90 text-neutral-900 dark:text-zinc-100 opacity-0 shadow-sm transition-opacity duration-200 pointer-events-none group-hover:pointer-events-auto group-hover:opacity-100 md:flex"
+          className="cursor-pointer absolute left-3 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg bg-white/90 dark-bg-zinc-800/90 text-neutral-900 dark-text-zinc-100 opacity-0 shadow-sm transition-opacity duration-200 pointer-events-none group-hover-pointer-events-auto group-hover-opacity-100 md-flex"
         >
           <span className="material-symbols-outlined text-[18px]">arrow_back</span>
         </button>
@@ -127,7 +127,7 @@ export default function GalleryCarousel({ index = '01', title = 'Gallery' }) {
           type="button"
           aria-label="Foto berikutnya"
           onClick={() => go(current + 1)}
-          className="cursor-pointer absolute right-3 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg bg-white/90 dark:bg-zinc-800/90 text-neutral-900 dark:text-zinc-100 opacity-0 shadow-sm transition-opacity duration-200 pointer-events-none group-hover:pointer-events-auto group-hover:opacity-100 md:flex"
+          className="cursor-pointer absolute right-3 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg bg-white/90 dark-bg-zinc-800/90 text-neutral-900 dark-text-zinc-100 opacity-0 shadow-sm transition-opacity duration-200 pointer-events-none group-hover-pointer-events-auto group-hover-opacity-100 md-flex"
         >
           <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
         </button>

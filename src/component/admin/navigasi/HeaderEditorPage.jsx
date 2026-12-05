@@ -30,7 +30,7 @@ function EditorBar() {
 
   return (
     <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-slate-200/90 bg-white px-5">
-      <button type="button" onClick={() => navigate('/admin/navigasi')} className="cursor-pointer inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-blue-700">
+      <button type="button" onClick={() => navigate('/admin/navigasi')} className="cursor-pointer inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover-text-blue-700">
         <Icon name="arrow_back" className="text-[16px]" />
         Kembali ke Navigasi
       </button>

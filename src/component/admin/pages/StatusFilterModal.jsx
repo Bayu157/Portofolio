@@ -47,13 +47,13 @@ export default function StatusFilterModal({ open, onClose, selected, counts, onA
             <p className="text-xs text-slate-500">Pilih status penerbitan halaman yang akan ditampilkan</p>
           </div>
         </div>
-        <button type="button" onClick={onClose} className="cursor-pointer w-8 h-8 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center">
+        <button type="button" onClick={onClose} className="cursor-pointer w-8 h-8 rounded-full text-slate-400 hover-text-slate-700 hover-bg-slate-100 flex items-center justify-center">
           <Icon name="close" className="text-[20px]" />
         </button>
       </div>
 
       <div className="space-y-2 mb-5">
-        <button type="button" onClick={toggleAll} aria-pressed={allOn} className="cursor-pointer flex w-full items-center justify-between p-3 rounded-2xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200/80 text-left">
+        <button type="button" onClick={toggleAll} aria-pressed={allOn} className="cursor-pointer flex w-full items-center justify-between p-3 rounded-2xl bg-slate-50 hover-bg-slate-100/80 border border-slate-200/80 text-left">
           <span className="flex items-center gap-3">
             <Tick checked={allOn} />
             <span className="text-xs font-semibold text-slate-900">Semua Status</span>
@@ -63,7 +63,7 @@ export default function StatusFilterModal({ open, onClose, selected, counts, onA
         {OPTIONS.map((option) => {
           const checked = draft.includes(option.id);
           return (
-          <button key={option.id} type="button" onClick={() => toggle(option.id)} aria-pressed={checked} className="cursor-pointer flex w-full items-center justify-between p-3 rounded-2xl hover:bg-slate-50 border border-slate-200/80 text-left">
+          <button key={option.id} type="button" onClick={() => toggle(option.id)} aria-pressed={checked} className="cursor-pointer flex w-full items-center justify-between p-3 rounded-2xl hover-bg-slate-50 border border-slate-200/80 text-left">
             <span className="flex items-center gap-3">
               <Tick checked={checked} />
               <span className="flex items-center gap-2">
@@ -86,15 +86,15 @@ export default function StatusFilterModal({ open, onClose, selected, counts, onA
           onClick={toggleAll}
           aria-pressed={allOn}
           className={allOn
-            ? 'cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-900 bg-slate-100 hover:bg-slate-200/70 border border-slate-900 rounded-xl'
-            : 'cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200/70 border border-slate-200/80 rounded-xl'}
+            ? 'cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-900 bg-slate-100 hover-bg-slate-200/70 border border-slate-900 rounded-xl'
+            : 'cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover-bg-slate-200/70 border border-slate-200/80 rounded-xl'}
         >
           <Icon name="check" className={`text-[16px] ${allOn ? 'text-slate-900' : 'text-slate-400'}`} />
           Pilih Semua
         </button>
         <div className="flex items-center gap-2">
-          <button type="button" onClick={onClose} className="cursor-pointer px-4 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200/70 border border-slate-200/80 rounded-xl">Batal</button>
-          <button type="button" onClick={() => onApply(draft)} className="cursor-pointer px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold shadow-sm">
+          <button type="button" onClick={onClose} className="cursor-pointer px-4 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover-bg-slate-200/70 border border-slate-200/80 rounded-xl">Batal</button>
+          <button type="button" onClick={() => onApply(draft)} className="cursor-pointer px-5 py-2.5 bg-slate-900 hover-bg-slate-800 text-white rounded-xl text-xs font-semibold shadow-sm">
             Terapkan ({draft.length} Dipilih)
           </button>
         </div>

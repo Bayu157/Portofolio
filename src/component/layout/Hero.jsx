@@ -86,7 +86,7 @@ function SocialLinks({ links, className = '' }) {
             aria-label={social.label || 'Sosial media'}
             target={externalSocial ? '_blank' : undefined}
             rel={externalSocial ? 'noreferrer' : undefined}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-neutral-900 dark:text-zinc-100 shadow-sm transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-neutral-300 hover:shadow-md sm:h-12 sm:w-12"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-neutral-200 dark-border-white/10 bg-white dark-bg-zinc-900 text-neutral-900 dark-text-zinc-100 shadow-sm transition-[transform,border-color,box-shadow] duration-300 hover--translate-y-0.5 hover-border-neutral-300 hover-shadow-md sm-h-12 sm-w-12"
           >
             <SocialGlyph name={social.icon} />
           </a>
@@ -128,25 +128,25 @@ export const HeroSection = ({
 
   if (variant === 'panel') {
     return (
-      <section className="flex h-auto flex-col text-neutral-900 dark:text-zinc-100">
+      <section className="flex h-auto flex-col text-neutral-900 dark-text-zinc-100">
         <header className="flex items-center gap-3">
           <div className="w-14 h-14 shrink-0 p-[2px] bg-gradient-to-tr from-neutral-400 to-neutral-200 rounded-lg">
-            <div className="w-full h-full rounded-lg bg-neutral-100 dark:bg-white/10 border border-neutral-200 dark:border-white/10 overflow-hidden">
+            <div className="w-full h-full rounded-lg bg-neutral-100 dark-bg-white/10 border border-neutral-200 dark-border-white/10 overflow-hidden">
               <img src={photo} alt={name} className="w-full h-full object-cover" />
             </div>
           </div>
           <div className="flex min-w-0 flex-1 flex-col">
             <h1 className="text-balance text-sm font-bold leading-tight tracking-tight">{name}</h1>
-            <p className="mt-0.5 text-xs text-neutral-800 dark:text-zinc-200">{role}</p>
+            <p className="mt-0.5 text-xs text-neutral-800 dark-text-zinc-200">{role}</p>
           </div>
         </header>
-        <p className="mt-4 text-xs leading-relaxed text-neutral-800 dark:text-zinc-200">{copy}</p>
+        <p className="mt-4 text-xs leading-relaxed text-neutral-800 dark-text-zinc-200">{copy}</p>
         <div className="mt-6 flex gap-4">
           {links.map((social, index) => (
             <a
               key={`${social.label || 'social'}-${index}`}
               href={social.url || '#'}
-              className="text-neutral-900 dark:text-zinc-100 hover:text-neutral-600 transition-colors flex items-center justify-center"
+              className="text-neutral-900 dark-text-zinc-100 hover-text-neutral-600 transition-colors flex items-center justify-center"
               aria-label={social.label || 'Sosial media'}
               target={String(social.url || '').startsWith('http') ? '_blank' : undefined}
               rel={String(social.url || '').startsWith('http') ? 'noreferrer' : undefined}
@@ -159,7 +159,7 @@ export const HeroSection = ({
           href={buttonHref || '#'}
           target={external ? '_blank' : undefined}
           rel={external ? 'noreferrer' : undefined}
-          className="mt-8 inline-flex w-fit items-center justify-center px-6 py-3.5 rounded-lg bg-neutral-900 dark:bg-zinc-100 text-white dark:text-zinc-950 hover:bg-neutral-800 dark:hover:bg-zinc-200 shadow-sm transition-all font-semibold text-sm"
+          className="mt-8 inline-flex w-fit items-center justify-center px-6 py-3.5 rounded-lg bg-neutral-900 dark-bg-zinc-100 text-white dark-text-zinc-950 hover-bg-neutral-800 dark-hover-bg-zinc-200 shadow-sm transition-all font-semibold text-sm"
         >
           <span className="material-symbols-outlined mr-2 text-[18px]">send</span>
           <span>{buttonLabel}</span>
@@ -169,23 +169,23 @@ export const HeroSection = ({
   }
 
   return (
-    <section className="hero-dots relative isolate flex w-full min-w-0 flex-col justify-center py-8 font-sans text-neutral-900 dark:text-zinc-100 antialiased sm:py-12 md:min-h-[calc(100svh-4rem)] md:py-20">
+    <section className="hero-dots relative isolate flex w-full min-w-0 flex-col justify-center py-8 font-sans text-neutral-900 dark-text-zinc-100 antialiased sm-py-12 md-min-h-[calc(100svh-4rem)] md-py-20">
 
-      <div className="grid w-full items-center gap-8 md:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] md:gap-16">
-      <div className="flex w-full flex-col gap-5 md:gap-8">
+      <div className="grid w-full items-center gap-8 md-grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] md-gap-16">
+      <div className="flex w-full flex-col gap-5 md-gap-8">
 
-        <div className="flex flex-col gap-2 md:gap-4">
-          <h1 className="text-gradient text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+        <div className="flex flex-col gap-2 md-gap-4">
+          <h1 className="text-gradient text-3xl font-extrabold leading-[1.1] tracking-tight sm-text-5xl lg-text-6xl">
             {name}
           </h1>
         </div>
 
-        <p className="max-w-2xl text-pretty text-justify text-sm leading-relaxed text-neutral-600 dark:text-zinc-400 sm:text-lg md:text-xl">
+        <p className="max-w-2xl text-pretty text-justify text-sm leading-relaxed text-neutral-600 dark-text-zinc-400 sm-text-lg md-text-xl">
           {description
             ? description
             : descriptionData.map((segment, index) => (
               segment.bold ? (
-                <strong key={index} className="font-semibold text-neutral-950 dark:text-zinc-50">
+                <strong key={index} className="font-semibold text-neutral-950 dark-text-zinc-50">
                   {segment.text}
                 </strong>
               ) : (
@@ -194,36 +194,36 @@ export const HeroSection = ({
             ))}
         </p>
 
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm-gap-3">
           <a
             href={buttonHref || '#'}
             target={external ? '_blank' : undefined}
             rel={external ? 'noreferrer' : undefined}
-            className="press group inline-flex items-center justify-center gap-1.5 rounded-lg bg-neutral-900 dark:bg-zinc-100 px-4 py-2 text-xs font-semibold text-white dark:text-zinc-950 shadow-sm transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-neutral-800 dark:hover:bg-zinc-200 sm:gap-2 sm:px-6 sm:py-3.5 sm:text-base sm:shadow-[0_10px_24px_rgba(0,0,0,0.18)]"
+            className="press group inline-flex items-center justify-center gap-1.5 rounded-lg bg-neutral-900 dark-bg-zinc-100 px-4 py-2 text-xs font-semibold text-white dark-text-zinc-950 shadow-sm transition-[transform,background-color] duration-300 hover--translate-y-0.5 hover-bg-neutral-800 dark-hover-bg-zinc-200 sm-gap-2 sm-px-6 sm-py-3.5 sm-text-base sm-shadow-[0_10px_24px_rgba(0,0,0,0.18)]"
           >
-            <span className="material-symbols-outlined text-[16px] transition-transform duration-300 group-hover:translate-x-0.5 sm:text-[18px]">send</span>
+            <span className="material-symbols-outlined text-[16px] transition-transform duration-300 group-hover-translate-x-0.5 sm-text-[18px]">send</span>
             <span>{buttonLabel}</span>
           </a>
           <a
             href={portfolioHref || '#'}
             target={portfolioExternal ? '_blank' : undefined}
             rel={portfolioExternal ? 'noreferrer' : undefined}
-            className="press group inline-flex items-center justify-center gap-1.5 rounded-lg border border-neutral-300 dark:border-white/15 bg-white dark:bg-zinc-900 px-4 py-2 text-xs font-semibold text-neutral-900 dark:text-zinc-100 shadow-sm transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-neutral-900 dark:hover:border-zinc-100 sm:gap-2 sm:px-6 sm:py-3.5 sm:text-base"
+            className="press group inline-flex items-center justify-center gap-1.5 rounded-lg border border-neutral-300 dark-border-white/15 bg-white dark-bg-zinc-900 px-4 py-2 text-xs font-semibold text-neutral-900 dark-text-zinc-100 shadow-sm transition-[transform,border-color] duration-300 hover--translate-y-0.5 hover-border-neutral-900 dark-hover-border-zinc-100 sm-gap-2 sm-px-6 sm-py-3.5 sm-text-base"
           >
             {portfolioLabel}
-            <span className="material-symbols-outlined text-[16px] transition-transform duration-300 group-hover:translate-x-0.5 sm:text-[18px]">arrow_outward</span>
+            <span className="material-symbols-outlined text-[16px] transition-transform duration-300 group-hover-translate-x-0.5 sm-text-[18px]">arrow_outward</span>
           </a>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-500 dark:text-zinc-400 sm:text-xs">Find me on</span>
+          <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-500 dark-text-zinc-400 sm-text-xs">Find me on</span>
           <SocialLinks links={links} className="gap-2" />
         </div>
       </div>
 
-      <div className="relative mx-auto order-first h-44 w-44 max-w-full sm:h-72 sm:w-72 md:order-none lg:h-[22rem] lg:w-[22rem]">
-        <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-lg border border-neutral-300 bg-white/60 sm:translate-x-5 sm:translate-y-5 dark:border-white/15 dark:bg-white/10" aria-hidden="true" />
-        <div className="relative h-full w-full rounded-lg bg-gradient-to-br from-indigo-200 via-white to-sky-200 p-1.5 shadow-[0_24px_60px_-24px_rgba(30,41,59,0.45)] dark:from-indigo-500/40 dark:via-zinc-800 dark:to-sky-500/30">
+      <div className="relative mx-auto order-first h-44 w-44 max-w-full sm-h-72 sm-w-72 md-order-none lg-h-[22rem] lg-w-[22rem]">
+        <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-lg border border-neutral-300 bg-white/60 sm-translate-x-5 sm-translate-y-5 dark-border-white/15 dark-bg-white/10" aria-hidden="true" />
+        <div className="relative h-full w-full rounded-lg bg-gradient-to-br from-indigo-200 via-white to-sky-200 p-1.5 shadow-[0_24px_60px_-24px_rgba(30,41,59,0.45)] dark-from-indigo-500/40 dark-via-zinc-800 dark-to-sky-500/30">
           <img
             src={photo}
             alt={name}

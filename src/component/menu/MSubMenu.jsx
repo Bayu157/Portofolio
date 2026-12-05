@@ -8,7 +8,7 @@ export default function MSubMenu({ title, items = [], isActive, onToggle, onItem
       <button
         type="button"
         onClick={onToggle}
-        className="cursor-pointer flex w-full items-center justify-between text-left font-bold tracking-tight text-neutral-900 dark:text-zinc-100"
+        className="cursor-pointer flex w-full items-center justify-between text-left font-bold tracking-tight text-neutral-900 dark-text-zinc-100"
       >
         {title}
         <svg
@@ -33,7 +33,7 @@ export default function MSubMenu({ title, items = [], isActive, onToggle, onItem
                 target={external ? '_blank' : undefined}
                 rel={external ? 'noreferrer' : undefined}
                 onClick={onItemClick}
-                className="flex items-center gap-2 py-1 font-semibold text-neutral-700 dark:text-zinc-300 transition-colors hover:text-neutral-950 dark:hover:text-white"
+                className="flex items-center gap-2 py-1 font-semibold text-neutral-700 dark-text-zinc-300 transition-colors hover-text-neutral-950 dark-hover-text-white"
               >
                 <MenuIcon name={item.iconName || item.icon} />
                 <span>{item.label}</span>

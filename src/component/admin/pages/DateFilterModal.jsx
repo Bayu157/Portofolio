@@ -41,13 +41,13 @@ export default function DateFilterModal({ open, onClose, year, months, onApply }
             <p className="text-xs text-slate-500">Filter data halaman berdasarkan bulan publikasi</p>
           </div>
         </div>
-        <button type="button" onClick={onClose} className="cursor-pointer w-8 h-8 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center">
+        <button type="button" onClick={onClose} className="cursor-pointer w-8 h-8 rounded-full text-slate-400 hover-text-slate-700 hover-bg-slate-100 flex items-center justify-center">
           <Icon name="close" className="text-[20px]" />
         </button>
       </div>
 
       <div className="my-5 flex items-center justify-between px-2 py-1.5 bg-slate-50 rounded-2xl border border-slate-200/70">
-        <button type="button" onClick={() => setDraftYear((value) => value - 1)} className="cursor-pointer w-8 h-8 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center">
+        <button type="button" onClick={() => setDraftYear((value) => value - 1)} className="cursor-pointer w-8 h-8 rounded-xl bg-white border border-slate-200 text-slate-600 hover-text-slate-900 flex items-center justify-center">
           <Icon name="chevron_left" className="text-[18px]" />
         </button>
         <div className="flex items-center gap-2">
@@ -55,7 +55,7 @@ export default function DateFilterModal({ open, onClose, year, months, onApply }
           <span className="font-display font-bold text-slate-900 text-base tracking-tight">{draftYear}</span>
           <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-100 text-blue-700">Tahun</span>
         </div>
-        <button type="button" onClick={() => setDraftYear((value) => value + 1)} className="cursor-pointer w-8 h-8 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center">
+        <button type="button" onClick={() => setDraftYear((value) => value + 1)} className="cursor-pointer w-8 h-8 rounded-xl bg-white border border-slate-200 text-slate-600 hover-text-slate-900 flex items-center justify-center">
           <Icon name="chevron_right" className="text-[18px]" />
         </button>
       </div>
@@ -78,7 +78,7 @@ export default function DateFilterModal({ open, onClose, year, months, onApply }
                 aria-pressed={active}
                 className={active
                   ? 'cursor-pointer py-3 px-2 rounded-xl text-xs font-semibold text-blue-700 bg-blue-50 border-2 border-blue-600 shadow-sm flex flex-col items-center gap-0.5'
-                  : 'cursor-pointer py-3 px-2 rounded-xl text-xs font-medium text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200/80 flex flex-col items-center gap-0.5'}
+                  : 'cursor-pointer py-3 px-2 rounded-xl text-xs font-medium text-slate-700 bg-slate-50 hover-bg-slate-100 border border-slate-200/80 flex flex-col items-center gap-0.5'}
               >
                 <span className="font-semibold flex items-center gap-1">
                   {month.name}
@@ -97,19 +97,19 @@ export default function DateFilterModal({ open, onClose, year, months, onApply }
           onClick={() => setDraftMonths(allOn ? [] : allMonths)}
           aria-pressed={allOn}
           className={allOn
-            ? 'cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl'
-            : 'cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200/70 border border-slate-200/80 rounded-xl'}
+            ? 'cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-blue-700 bg-blue-50 hover-bg-blue-100 border border-blue-200 rounded-xl'
+            : 'cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover-bg-slate-200/70 border border-slate-200/80 rounded-xl'}
         >
           <Icon name="check" className={`text-[16px] ${allOn ? 'text-blue-600' : 'text-slate-400'}`} />
           Semua Bulan
         </button>
         <div className="flex items-center gap-2">
-          <button type="button" onClick={onClose} className="cursor-pointer px-4 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200/70 border border-slate-200/80 rounded-xl">Batal</button>
+          <button type="button" onClick={onClose} className="cursor-pointer px-4 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover-bg-slate-200/70 border border-slate-200/80 rounded-xl">Batal</button>
           <button
             type="button"
             onClick={apply}
             disabled={!draftMonths.length}
-            className="cursor-pointer px-5 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 text-white rounded-xl text-xs font-semibold shadow-sm shadow-blue-600/30 inline-flex items-center gap-1.5"
+            className="cursor-pointer px-5 py-2.5 bg-blue-600 hover-bg-blue-700 disabled-bg-slate-300 text-white rounded-xl text-xs font-semibold shadow-sm shadow-blue-600/30 inline-flex items-center gap-1.5"
           >
             <Icon name="check" className="text-[16px]" />
             Terapkan Filter

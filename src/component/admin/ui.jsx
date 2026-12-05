@@ -5,7 +5,7 @@ export function Icon({ name, className = '' }) {
 export function Modal({ open, onClose, children, maxWidth = 'max-w-md', scroll = false }) {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm-p-6">
       <button
         type="button"
         aria-label="Tutup"
@@ -19,4 +19,4 @@ export function Modal({ open, onClose, children, maxWidth = 'max-w-md', scroll =
   );
 }
 
-export const fieldClass = 'w-full bg-slate-50 hover:bg-slate-100/70 focus:bg-white text-slate-800 text-sm rounded-xl px-3.5 py-2.5 border border-slate-200 focus:border-slate-800 focus:outline-none transition-all';
+export const fieldClass = 'w-full bg-slate-50 hover-bg-slate-100/70 focus-bg-white text-slate-800 text-sm rounded-xl px-3.5 py-2.5 border border-slate-200 focus-border-slate-800 focus-outline-none transition-all';

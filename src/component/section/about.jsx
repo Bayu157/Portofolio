@@ -23,16 +23,16 @@ export const About = ({ data = defaultAboutData, index = '01', education, arrowL
             <Wrap>
             <div id="about-details" className="flex scroll-mt-20 flex-col gap-4">
                 <header className="mb-4 flex w-full items-center justify-between gap-4">
-                    <div className="section-rule inline-block pb-2 border-b border-neutral-300 dark:border-white/15">
-                        <h2 className="flex items-center gap-2.5 text-sm sm:text-base font-semibold tracking-[0.2em] uppercase text-neutral-900 dark:text-zinc-100">
-                            <span className="text-neutral-900 dark:text-zinc-100 font-mono font-medium tracking-normal">[{index}]</span>
+                    <div className="section-rule inline-block pb-2 border-b border-neutral-300 dark-border-white/15">
+                        <h2 className="flex items-center gap-2.5 text-sm sm-text-base font-semibold tracking-[0.2em] uppercase text-neutral-900 dark-text-zinc-100">
+                            <span className="text-neutral-900 dark-text-zinc-100 font-mono font-medium tracking-normal">[{index}]</span>
                             <span>{data.title}</span>
                         </h2>
                     </div>
                     <SectionArrow link={arrowLink} />
                 </header>
 
-                <div className="flex w-full flex-col gap-3.5 leading-relaxed text-neutral-900 dark:text-zinc-100">
+                <div className="flex w-full flex-col gap-3.5 leading-relaxed text-neutral-900 dark-text-zinc-100">
                     {data.description.map((paragraph, index) => (
                         <p key={index} className="w-full text-justify">{paragraph}</p>
                     ))}

@@ -323,12 +323,12 @@ html.dark .card-surface {
   color: #f4f4f5;
 }
 
-.card-hover:hover {
+.card-hover-hover {
   border-color: rgba(23, 23, 23, 0.18);
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 24px 48px -20px rgba(15, 23, 42, 0.28);
 }
 
-html.dark .card-hover:hover {
+html.dark .card-hover-hover {
   border-color: rgba(255, 255, 255, 0.22);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 24px 48px -20px rgba(0, 0, 0, 0.7);
 }

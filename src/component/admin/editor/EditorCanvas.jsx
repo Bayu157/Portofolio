@@ -41,11 +41,11 @@ function DeviceSwitcher() {
             title={label}
             onClick={() => setViewport(width)}
             className={`cursor-pointer flex items-center gap-1.5 rounded px-3 py-1 text-xs font-semibold ${
-              active ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+              active ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-500 hover-text-slate-800'
             }`}
           >
             <Icon name={icon} className="text-[16px]" />
-            <span className="hidden xl:inline">{label}</span>
+            <span className="hidden xl-inline">{label}</span>
           </button>
         );
       })}
@@ -144,7 +144,7 @@ export default function EditorCanvas({
                   <button
                     type="button"
                     onClick={onBack}
-                    className="cursor-pointer inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                    className="cursor-pointer inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 hover-bg-slate-50"
                   >
                     <Icon name="arrow_back" className="text-[18px]" />
                     {backLabel}
@@ -155,7 +155,7 @@ export default function EditorCanvas({
                     type="button"
                     onClick={() => onNext(currentData)}
                     disabled={isSubmitting}
-                    className="cursor-pointer inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-600 px-3.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+                    className="cursor-pointer inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-600 px-3.5 text-sm font-semibold text-white hover-bg-blue-700 disabled-opacity-50"
                   >
                     <Icon name="save" className="text-[18px]" />
                     {nextLabel}

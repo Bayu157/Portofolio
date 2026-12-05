@@ -84,7 +84,7 @@ export default function MediaPage() {
 
   return (
     <div className="flex flex-col gap-6 w-full max-w-6xl mx-auto">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="flex flex-col md-flex-row md-items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Media</h1>
           <p className="text-sm text-slate-500 mt-1">Gambar dan PDF untuk halaman. File disimpan di browser ini.</p>
@@ -94,7 +94,7 @@ export default function MediaPage() {
             type="button"
             disabled={busy}
             onClick={() => inputRef.current?.click()}
-            className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium disabled:opacity-60"
+            className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover-bg-slate-800 text-white text-sm font-medium disabled-opacity-60"
           >
             <Icon name="upload" className="text-[18px]" />
             {busy ? `Mengunggah ${progress}%` : tab === 'gambar' ? 'Unggah Gambar' : 'Unggah PDF'}
@@ -118,7 +118,7 @@ export default function MediaPage() {
         />
       </div>
 
-      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 flex flex-col md-flex-row md-items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           {['gambar', 'pdf'].map((key) => (
             <button
@@ -127,19 +127,19 @@ export default function MediaPage() {
               onClick={() => { setTab(key); setSearch(''); }}
               className={tab === key
                 ? 'cursor-pointer px-4 py-2 rounded-xl bg-blue-50 text-blue-700 text-sm font-semibold border border-blue-200'
-                : 'cursor-pointer px-4 py-2 rounded-xl text-slate-600 text-sm font-medium hover:bg-slate-50'}
+                : 'cursor-pointer px-4 py-2 rounded-xl text-slate-600 text-sm font-medium hover-bg-slate-50'}
             >
               {key === 'gambar' ? 'Gambar' : 'PDF'}
             </button>
           ))}
         </div>
-        <div className="relative md:w-80">
+        <div className="relative md-w-80">
           <Icon name="search" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" />
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Cari nama file..."
-            className="w-full bg-slate-50 text-sm rounded-xl pl-10 pr-3 py-2 border border-transparent focus:border-slate-800 focus:bg-white focus:outline-none"
+            className="w-full bg-slate-50 text-sm rounded-xl pl-10 pr-3 py-2 border border-transparent focus-border-slate-800 focus-bg-white focus-outline-none"
           />
         </div>
       </div>
@@ -151,7 +151,7 @@ export default function MediaPage() {
           Belum ada {tab === 'gambar' ? 'gambar' : 'PDF'}.
         </div>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md-grid-cols-3 xl-grid-cols-4 gap-4">
           {rows.map((item) => (
             <MediaCard
               key={item.id}
@@ -218,7 +218,7 @@ export default function MediaPage() {
                 setError(err.message || 'Gagal menghapus file.');
               }
             }}
-            className="cursor-pointer px-4 py-2 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-xl"
+            className="cursor-pointer px-4 py-2 text-xs font-semibold text-white bg-red-600 hover-bg-red-700 rounded-xl"
           >
             Hapus
           </button>
@@ -256,10 +256,10 @@ function MediaCard({ item, kind, onRename, onDelete }) {
         <p className="text-sm font-medium text-slate-900 truncate" title={item.original_name}>{item.original_name}</p>
         <p className="text-[11px] font-mono text-slate-500">{formatBytes(size)} · {formatIdDate(item.created_at)}</p>
         <div className="flex justify-end gap-1">
-          <button type="button" onClick={onRename} className="cursor-pointer p-1.5 rounded-lg text-slate-500 hover:bg-slate-100" title="Ganti nama">
+          <button type="button" onClick={onRename} className="cursor-pointer p-1.5 rounded-lg text-slate-500 hover-bg-slate-100" title="Ganti nama">
             <Icon name="edit" className="text-[18px]" />
           </button>
-          <button type="button" onClick={onDelete} className="cursor-pointer p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50" title="Hapus">
+          <button type="button" onClick={onDelete} className="cursor-pointer p-1.5 rounded-lg text-slate-500 hover-text-red-600 hover-bg-red-50" title="Hapus">
             <Icon name="delete" className="text-[18px]" />
           </button>
         </div>

@@ -330,7 +330,7 @@ export default function NavigasiPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-3 sm-flex-row sm-items-end sm-justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">Navigasi</h1>
           <p className="mt-1 text-sm text-slate-500">Setiap tambah atau edit menu langsung tersimpan. Hapus item meminta konfirmasi.</p>
@@ -655,14 +655,14 @@ function ProfileEditor({ aboutText, socials, busy, onAbout, onSocials, onTab, on
           <button
             type="button"
             onClick={() => onSocials([...socials, { label: 'Tautan', url: 'https://', icon: 'website' }])}
-            className="cursor-pointer rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-200"
+            className="cursor-pointer rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 hover-bg-slate-200"
           >
             Tambah
           </button>
         </div>
         <div className="mt-4 flex flex-col gap-3">
           {socials.map((item, index) => (
-            <div key={`${item.icon}-${index}`} className="grid gap-2 rounded-xl border border-slate-200 p-3 sm:grid-cols-[9rem_1fr_1.4fr_auto]">
+            <div key={`${item.icon}-${index}`} className="grid gap-2 rounded-xl border border-slate-200 p-3 sm-grid-cols-[9rem_1fr_1.4fr_auto]">
               <select value={item.icon} onChange={(event) => updateSocial(index, { icon: event.target.value })} className={inputClass}>
                 {SOCIAL_ICON_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>{option.label}</option>
@@ -673,7 +673,7 @@ function ProfileEditor({ aboutText, socials, busy, onAbout, onSocials, onTab, on
               <button
                 type="button"
                 onClick={() => onSocials(socials.filter((_, itemIndex) => itemIndex !== index))}
-                className="cursor-pointer rounded-xl px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50"
+                className="cursor-pointer rounded-xl px-3 py-2 text-xs font-semibold text-red-600 hover-bg-red-50"
               >
                 Hapus
               </button>
@@ -682,7 +682,7 @@ function ProfileEditor({ aboutText, socials, busy, onAbout, onSocials, onTab, on
         </div>
       </section>
       <div className="flex justify-end">
-        <button type="submit" disabled={busy} className="cursor-pointer rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60">
+        <button type="submit" disabled={busy} className="cursor-pointer rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white hover-bg-slate-800 disabled-opacity-60">
           {busy ? 'Menyimpan...' : 'Simpan About & Social'}
         </button>
       </div>
@@ -692,7 +692,7 @@ function ProfileEditor({ aboutText, socials, busy, onAbout, onSocials, onTab, on
 
 function TabButton({ active, onClick, icon, label }) {
   return (
-    <button type="button" onClick={onClick} className={`cursor-pointer inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${active ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'}`}>
+    <button type="button" onClick={onClick} className={`cursor-pointer inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${active ? 'bg-slate-900 text-white' : 'text-slate-600 hover-text-slate-900'}`}>
       <Icon name={icon} className="text-[16px]" />
       {label}
     </button>

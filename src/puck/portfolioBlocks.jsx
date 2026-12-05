@@ -42,7 +42,7 @@ function SocialIconField({ value, onChange }) {
             title={option.label}
             onClick={() => onChange(option.value)}
             className={`cursor-pointer flex h-9 w-9 items-center justify-center rounded-lg border ${
-              active ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+              active ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-slate-200 bg-white text-slate-700 hover-bg-slate-50'
             }`}
           >
             <SocialGlyph name={option.value} />

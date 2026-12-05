@@ -97,34 +97,34 @@ export default function PagesList() {
 
   return (
     <div className="flex flex-col gap-6 w-full max-w-7xl mx-auto">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="flex flex-col md-flex-row md-items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Daftar Halaman</h1>
           {loadError ? <p className="mt-1 text-xs text-red-600">{loadError}</p> : null}
         </div>
         <div className="flex items-center gap-3">
-          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-600">
+          <div className="hidden sm-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-600">
             <span className="w-2 h-2 rounded-full bg-slate-700" />
             <span>Total {counts.ALL - counts.TRASH} Halaman</span>
           </div>
-          <Link to="/admin/halaman/baru" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm shadow-sm shadow-slate-900/20">
+          <Link to="/admin/halaman/baru" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover-bg-slate-800 text-white font-medium text-sm shadow-sm shadow-slate-900/20">
             <Icon name="add" className="text-[18px]" />
             Tambah Halaman Baru
           </Link>
         </div>
       </div>
 
-      <div className="relative z-10 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="relative z-10 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 flex flex-col md-flex-row md-items-center justify-between gap-3">
         <div className="relative flex-1">
           <Icon name="search" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" />
           <input
             value={search}
             onChange={(event) => { setSearch(event.target.value); setPage(1); }}
-            className="w-full bg-slate-50 hover:bg-slate-100/70 focus:bg-white text-slate-800 text-sm rounded-xl pl-10 pr-10 py-2 border border-transparent focus:border-slate-800 focus:outline-none transition-all"
+            className="w-full bg-slate-50 hover-bg-slate-100/70 focus-bg-white text-slate-800 text-sm rounded-xl pl-10 pr-10 py-2 border border-transparent focus-border-slate-800 focus-outline-none transition-all"
             placeholder="Cari berdasarkan judul atau slug..."
             type="text"
           />
-          <button type="button" onClick={() => { setSearch(''); setPage(1); }} className="cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+          <button type="button" onClick={() => { setSearch(''); setPage(1); }} className="cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover-text-slate-600">
             <Icon name="close" className="text-[16px]" />
           </button>
         </div>
@@ -132,7 +132,7 @@ export default function PagesList() {
           <button
             type="button"
             onClick={() => setDateOpen(true)}
-            className="cursor-pointer inline-flex items-center gap-2 bg-blue-50/80 hover:bg-blue-100/80 text-blue-900 text-xs font-medium px-3.5 py-2 rounded-xl border border-blue-200 ring-2 ring-blue-600/15"
+            className="cursor-pointer inline-flex items-center gap-2 bg-blue-50/80 hover-bg-blue-100/80 text-blue-900 text-xs font-medium px-3.5 py-2 rounded-xl border border-blue-200 ring-2 ring-blue-600/15"
           >
             <Icon name="calendar_today" className="text-blue-600 text-[16px]" />
             <span className="font-semibold">{dateLabel(year, months)}</span>
@@ -141,7 +141,7 @@ export default function PagesList() {
           <button
             type="button"
             onClick={() => setStatusOpen(true)}
-            className="cursor-pointer inline-flex items-center gap-2 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-medium px-3.5 py-2 rounded-xl border border-slate-200/80"
+            className="cursor-pointer inline-flex items-center gap-2 bg-slate-50 hover-bg-slate-100 text-slate-700 text-xs font-medium px-3.5 py-2 rounded-xl border border-slate-200/80"
           >
             <span className="w-2 h-2 rounded-full bg-slate-500" />
             <span>{statusLabel(statuses)}</span>
@@ -160,7 +160,7 @@ export default function PagesList() {
                 <th className="py-3.5 px-4 text-slate-800">URL Path</th>
                 <th className="py-3.5 px-4 text-slate-800">Status</th>
                 <th className="py-3.5 px-4 text-slate-800">
-                  <button type="button" onClick={() => { setOrder((value) => (value === 'desc' ? 'asc' : 'desc')); setPage(1); }} className="cursor-pointer flex items-center gap-1 hover:text-slate-900">
+                  <button type="button" onClick={() => { setOrder((value) => (value === 'desc' ? 'asc' : 'desc')); setPage(1); }} className="cursor-pointer flex items-center gap-1 hover-text-slate-900">
                     Tanggal
                     <Icon name={order === 'desc' ? 'arrow_downward' : 'arrow_upward'} className="text-[15px]" />
                   </button>
@@ -181,11 +181,11 @@ export default function PagesList() {
                 const view = statusView(item);
                 const when = formatIdDate(pageDate(item));
                 return (
-                  <tr key={item.id} className="hover:bg-slate-50/80 transition-colors group">
+                  <tr key={item.id} className="hover-bg-slate-50/80 transition-colors group">
                     <td className="py-3.5 px-4 text-center font-mono text-xs font-semibold text-slate-500">{start + index + 1}</td>
                     <td className="py-3.5 px-4">
                       <div className="flex flex-col">
-                        <Link to={`/admin/editor/${encodeURIComponent(item.slug)}`} className="font-medium text-slate-900 group-hover:text-blue-700 transition-colors truncate max-w-xs">
+                        <Link to={`/admin/editor/${encodeURIComponent(item.slug)}`} className="font-medium text-slate-900 group-hover-text-blue-700 transition-colors truncate max-w-xs">
                           {item.title}
                         </Link>
                         <span className="text-[11px] font-mono text-slate-500 mt-0.5">ID: {String(item.id).slice(0, 8)}</span>
@@ -211,7 +211,7 @@ export default function PagesList() {
                             setLoadError(error.message);
                           }
                         }}
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium border ${view.badge} ${item.deleted_at ? '' : 'cursor-pointer hover:brightness-95'}`}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium border ${view.badge} ${item.deleted_at ? '' : 'cursor-pointer hover-brightness-95'}`}
                       >
                         <span className={`w-1.5 h-1.5 rounded-full ${view.dot}`} />
                         {view.label}
@@ -220,13 +220,13 @@ export default function PagesList() {
                     <td className="py-3.5 px-4 text-xs font-medium text-slate-600 whitespace-nowrap">{when}</td>
                     <td className="py-3.5 px-4 text-right whitespace-nowrap">
                       <div className="flex items-center justify-end gap-1">
-                        <Link to={`/admin/editor/${encodeURIComponent(item.slug)}`} title="Edit" className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+                        <Link to={`/admin/editor/${encodeURIComponent(item.slug)}`} title="Edit" className="p-1.5 rounded-lg text-slate-600 hover-text-slate-900 hover-bg-slate-100">
                           <Icon name="edit" className="text-[18px]" />
                         </Link>
-                        <a href={`/halaman/${encodeURIComponent(item.slug)}`} target="_blank" rel="noreferrer" title="Buka URL" className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+                        <a href={`/halaman/${encodeURIComponent(item.slug)}`} target="_blank" rel="noreferrer" title="Buka URL" className="p-1.5 rounded-lg text-slate-600 hover-text-slate-900 hover-bg-slate-100">
                           <Icon name="open_in_new" className="text-[18px]" />
                         </a>
-                        <button type="button" title="Hapus" onClick={() => setPendingDelete(item)} className="cursor-pointer p-1.5 rounded-lg text-slate-600 hover:text-red-600 hover:bg-red-50">
+                        <button type="button" title="Hapus" onClick={() => setPendingDelete(item)} className="cursor-pointer p-1.5 rounded-lg text-slate-600 hover-text-red-600 hover-bg-red-50">
                           <Icon name="delete" className="text-[18px]" />
                         </button>
                       </div>
@@ -237,9 +237,9 @@ export default function PagesList() {
             </tbody>
           </table>
         </div>
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-5 py-3.5 bg-slate-50/70 border-t border-slate-200">
+        <div className="flex flex-col sm-flex-row sm-items-center sm-justify-between gap-4 px-5 py-3.5 bg-slate-50/70 border-t border-slate-200">
           <span className="text-xs text-slate-500">{from}–{to} dari {rows.length} item</span>
-          <div className="flex items-center gap-3 self-end sm:self-auto">
+          <div className="flex items-center gap-3 self-end sm-self-auto">
             <span className="text-xs text-slate-500 font-medium">{safePage} dari {pageCount}</span>
             <div className="flex items-center gap-1">
               <PageButton label="«" onClick={() => go(1)} disabled={safePage === 1} />
@@ -251,7 +251,7 @@ export default function PagesList() {
                   onClick={() => go(number)}
                   className={number === safePage
                     ? 'cursor-pointer w-7 h-7 rounded-lg bg-slate-900 text-white font-mono text-xs font-semibold'
-                    : 'cursor-pointer w-7 h-7 rounded-lg text-slate-600 hover:bg-slate-200/70 font-mono text-xs'}
+                    : 'cursor-pointer w-7 h-7 rounded-lg text-slate-600 hover-bg-slate-200/70 font-mono text-xs'}
                 >
                   {number}
                 </button>
@@ -313,7 +313,7 @@ function PageButton({ label, onClick, disabled }) {
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="cursor-pointer w-7 h-7 rounded-lg text-slate-600 hover:bg-slate-200/70 disabled:text-slate-300 disabled:hover:bg-transparent text-xs font-bold"
+      className="cursor-pointer w-7 h-7 rounded-lg text-slate-600 hover-bg-slate-200/70 disabled-text-slate-300 disabled-hover-bg-transparent text-xs font-bold"
     >
       {label}
     </button>

@@ -52,7 +52,7 @@ export default function RequestFailedPage({
             type="button"
             onClick={retry}
             disabled={retrying}
-            className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-sm shadow-slate-900/20 hover:bg-slate-800 disabled:opacity-60"
+            className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-sm shadow-slate-900/20 hover-bg-slate-800 disabled-opacity-60"
           >
             <Icon name="refresh" className={`text-[18px] ${retrying ? 'animate-spin' : ''}`} />
             {retrying ? 'Memuat...' : 'Refresh'}
@@ -61,7 +61,7 @@ export default function RequestFailedPage({
         {backTo ? (
           <Link
             to={backTo}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover-bg-slate-50"
           >
             <Icon name="arrow_back" className="text-[18px]" />
             {backLabel}

@@ -8,15 +8,15 @@ import './App.css'
 
 export function ContactCta() {
   return (
-    <section className="card-surface relative isolate overflow-hidden rounded-lg px-5 py-10 text-center sm:px-6 sm:py-12 md:px-12 md:py-16">
-      <h2 className="text-gradient mx-auto mt-4 max-w-2xl text-balance text-3xl font-extrabold tracking-tight md:text-5xl">
+    <section className="card-surface relative isolate overflow-hidden rounded-lg px-5 py-10 text-center sm-px-6 sm-py-12 md-px-12 md-py-16">
+      <h2 className="text-gradient mx-auto mt-4 max-w-2xl text-balance text-3xl font-extrabold tracking-tight md-text-5xl">
         Punya ide proyek? Mari wujudkan bersama.
       </h2>
-      <p className="mx-auto mt-4 max-w-xl text-pretty text-base leading-relaxed text-neutral-600 dark:text-zinc-400">
+      <p className="mx-auto mt-4 max-w-xl text-pretty text-base leading-relaxed text-neutral-600 dark-text-zinc-400">
         Ceritakan kebutuhanmu, dan saya akan membantu dari rancangan sampai rilis.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <a href="/contact" className="press group inline-flex items-center gap-2 rounded-lg bg-neutral-900 dark:bg-zinc-100 px-6 py-3.5 text-sm font-semibold text-white dark:text-zinc-950 shadow-[0_10px_24px_rgba(0,0,0,0.18)] transition-colors hover:bg-neutral-800 dark:hover:bg-zinc-200">
+        <a href="/contact" className="press group inline-flex items-center gap-2 rounded-lg bg-neutral-900 dark-bg-zinc-100 px-6 py-3.5 text-sm font-semibold text-white dark-text-zinc-950 shadow-[0_10px_24px_rgba(0,0,0,0.18)] transition-colors hover-bg-neutral-800 dark-hover-bg-zinc-200">
           <span className="material-symbols-outlined text-[18px]">send</span>
           Hubungi saya
         </a>
@@ -27,7 +27,7 @@ export function ContactCta() {
 
 function App() {
   return (
-    <ContentLayout withAside={false} homeDots contentClass="pb-20 md:pb-16" innerClassName="gap-24 md:gap-32">
+    <ContentLayout withAside={false} homeDots contentClass="pb-20 md-pb-16" innerClassName="gap-24 md-gap-32">
       <HeroSection />
       <Reveal>
         <GalleryCarousel index="01" />

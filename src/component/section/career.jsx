@@ -21,7 +21,7 @@ export function explanationLines(points, legacy) {
 export function PointList({ points }) {
   if (!points.length) return null;
   return (
-    <ul className="mt-3 list-disc space-y-1.5 pl-6 md:pl-10 text-sm leading-relaxed text-neutral-700 marker:text-neutral-400 dark:text-zinc-300 dark:marker:text-zinc-500">
+    <ul className="mt-3 list-disc space-y-1.5 pl-6 md-pl-10 text-sm leading-relaxed text-neutral-700 marker-text-neutral-400 dark-text-zinc-300 dark-marker-text-zinc-500">
       {points.map((point) => (
         <li key={point} className="pl-1 text-justify">{point}</li>
       ))}
@@ -43,7 +43,7 @@ const Card = ({ data, accordion = false }) => {
 
   const body = (
     <>
-      <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-neutral-200 dark:border-white/10 bg-neutral-100 dark:bg-white/10">
+      <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-neutral-200 dark-border-white/10 bg-neutral-100 dark-bg-white/10">
         {logo ? (
           <img
             src={logo}
@@ -53,7 +53,7 @@ const Card = ({ data, accordion = false }) => {
             decoding="async"
           />
         ) : (
-          <svg className="h-5 w-5 text-neutral-900 dark:text-zinc-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="h-5 w-5 text-neutral-900 dark-text-zinc-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
           </svg>
         )}
@@ -62,14 +62,14 @@ const Card = ({ data, accordion = false }) => {
       <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-1">
-            <h3 className="truncate text-[13px] font-semibold leading-tight text-neutral-900 dark:text-zinc-100">{data.company}</h3>
+            <h3 className="truncate text-[13px] font-semibold leading-tight text-neutral-900 dark-text-zinc-100">{data.company}</h3>
             {data.websiteUrl ? (
               <a
                 href={data.websiteUrl}
                 onClick={(event) => event.stopPropagation()}
                 target="_blank"
                 rel="noreferrer"
-                className="shrink-0 text-neutral-800 dark:text-zinc-200 hover:text-neutral-950 dark:hover:text-white"
+                className="shrink-0 text-neutral-800 dark-text-zinc-200 hover-text-neutral-950 dark-hover-text-white"
                 aria-label={`Situs ${data.company}`}
               >
                 <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -80,7 +80,7 @@ const Card = ({ data, accordion = false }) => {
             ) : null}
           </div>
           {data.role || data.period || data.location ? (
-            <div className="mt-0.5 flex min-w-0 items-center gap-2 overflow-hidden text-[11px] font-medium text-neutral-700 dark:text-zinc-300">
+            <div className="mt-0.5 flex min-w-0 items-center gap-2 overflow-hidden text-[11px] font-medium text-neutral-700 dark-text-zinc-300">
               {data.role ? <span className="shrink-0">{data.role}</span> : null}
               {data.period ? (
                 <span className="inline-flex min-w-0 items-center gap-0.5 truncate">
@@ -99,7 +99,7 @@ const Card = ({ data, accordion = false }) => {
           {!accordion ? details : null}
         </div>
         {accordion ? (
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-neutral-800 dark:text-zinc-200">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-neutral-200 dark-border-white/10 bg-white dark-bg-zinc-900 text-neutral-800 dark-text-zinc-200">
             <svg
               className={`h-3.5 w-3.5 ${isOpen ? 'rotate-180' : ''}`}
               fill="none"
@@ -145,7 +145,7 @@ const EducationCard = ({ data }) => {
 
   return (
     <article className="flex gap-4">
-      <div className="mt-1 flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-neutral-200 dark:border-white/10 bg-neutral-100 dark:bg-white/10">
+      <div className="mt-1 flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-neutral-200 dark-border-white/10 bg-neutral-100 dark-bg-white/10">
         {logo ? (
           <img
             src={logo}
@@ -155,7 +155,7 @@ const EducationCard = ({ data }) => {
             decoding="async"
           />
         ) : (
-          <svg className="w-6 h-6 text-neutral-900 dark:text-zinc-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-6 h-6 text-neutral-900 dark-text-zinc-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
           </svg>
         )}
@@ -164,13 +164,13 @@ const EducationCard = ({ data }) => {
       <div className="flex-1">
         <div className="flex items-center gap-1.5 mb-0.5 justify-between">
           <div className="flex items-center gap-1.5">
-            <h3 className="text-neutral-900 dark:text-zinc-100 font-semibold text-md group-hover:text-neutral-950 transition-colors">
+            <h3 className="text-neutral-900 dark-text-zinc-100 font-semibold text-md group-hover-text-neutral-950 transition-colors">
               {data.company}
             </h3>
           </div>
         </div>
 
-        <div className="text-neutral-900 dark:text-zinc-100 text-sm mb-0.5">{data.period}</div>
+        <div className="text-neutral-900 dark-text-zinc-100 text-sm mb-0.5">{data.period}</div>
 
       </div>
     </article>
@@ -208,9 +208,9 @@ export const Education = ({ data }) => {
 
   return (
     <section>
-      <div className="flex flex-col divide-y divide-neutral-200 dark:divide-white/10">
+      <div className="flex flex-col divide-y divide-neutral-200 dark-divide-white/10">
         {list.map((item, itemIndex) => (
-          <div key={item.id || itemIndex} className="py-5 first:pt-0 last:pb-0">
+          <div key={item.id || itemIndex} className="py-5 first-pt-0 last-pb-0">
             <EducationCard data={item} />
           </div>
         ))}
@@ -228,7 +228,7 @@ const Experience = ({ title = 'Experience', heading = 'Tempat saya bertumbuh', i
 
       <div className="flex flex-col gap-4">
         {(Array.isArray(items) && items.length > 0 ? items : Data).map((exp, itemIndex) => (
-          <div key={exp.id || itemIndex} className="card-surface rounded-lg p-5 md:p-6">
+          <div key={exp.id || itemIndex} className="card-surface rounded-lg p-5 md-p-6">
             <Card data={exp} accordion />
           </div>
         ))}

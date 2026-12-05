@@ -74,26 +74,26 @@ export const ProjectCard = ({ project = defaultProject, expanded = false, onSele
             tabIndex={select ? 0 : undefined}
             className={expanded
             ? 'group mx-auto flex h-auto w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-slate-300 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.10)]'
-            : `card-surface card-hover group flex h-[26.5rem] w-full shrink-0 flex-col overflow-hidden rounded-lg p-2 outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 md:h-[24.5rem] ${select ? 'cursor-pointer text-left' : ''}`}>
+            : `card-surface card-hover group flex h-[26.5rem] w-full shrink-0 flex-col overflow-hidden rounded-lg p-2 outline-none focus-visible-ring-2 focus-visible-ring-neutral-900 md-h-[24.5rem] ${select ? 'cursor-pointer text-left' : ''}`}>
             <div className={expanded
                 ? 'relative flex w-full items-center justify-center border-b border-slate-200 bg-slate-50'
-                : 'relative flex h-52 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-neutral-100 dark:bg-white/5 md:h-44'}>
+                : 'relative flex h-52 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-neutral-100 dark-bg-white/5 md-h-44'}>
                 {imageSrc ? (
                     <img
                         src={imageSrc}
                         alt={project.title}
                         className={expanded
                             ? 'h-auto w-full object-contain'
-                            : 'h-full w-full object-cover object-top transition-transform duration-700 ease-in-out group-hover:scale-105'}
+                            : 'h-full w-full object-cover object-top transition-transform duration-700 ease-in-out group-hover-scale-105'}
                         loading="lazy"
                         decoding="async"
                     />
                 ) : (
-                    <div className="flex h-40 w-full flex-col items-center justify-center gap-2 bg-neutral-100 dark:bg-white/10 text-neutral-800 dark:text-zinc-200 select-none">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-neutral-100 dark:bg-white/10 text-neutral-900 dark:text-zinc-100">
+                    <div className="flex h-40 w-full flex-col items-center justify-center gap-2 bg-neutral-100 dark-bg-white/10 text-neutral-800 dark-text-zinc-200 select-none">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-neutral-100 dark-bg-white/10 text-neutral-900 dark-text-zinc-100">
                             <span className="material-symbols-outlined text-[24px]">image_not_supported</span>
                         </div>
-                        <span className="text-xs font-medium tracking-wide text-neutral-800 dark:text-zinc-200">Gambar tidak ada</span>
+                        <span className="text-xs font-medium tracking-wide text-neutral-800 dark-text-zinc-200">Gambar tidak ada</span>
                     </div>
                 )}
 
@@ -101,7 +101,7 @@ export const ProjectCard = ({ project = defaultProject, expanded = false, onSele
                     <div className="pointer-events-none absolute left-3 top-3 flex items-center">
                         <span className={expanded
                             ? 'rounded-lg border border-slate-300 bg-white px-3 py-1 text-sm font-semibold text-slate-900 shadow-sm'
-                            : 'rounded-lg bg-white/90 px-3 py-1 text-xs font-semibold text-neutral-900 shadow-sm backdrop-blur dark:bg-zinc-900/85 dark:text-zinc-100'}>
+                            : 'rounded-lg bg-white/90 px-3 py-1 text-xs font-semibold text-neutral-900 shadow-sm backdrop-blur dark-bg-zinc-900/85 dark-text-zinc-100'}>
                             {project.badge}
                         </span>
                     </div>
@@ -112,12 +112,12 @@ export const ProjectCard = ({ project = defaultProject, expanded = false, onSele
                 <div className="flex min-w-0 flex-col gap-2">
                     <h3 className={expanded
                         ? 'text-balance font-sans text-xl font-semibold leading-snug text-slate-950'
-                        : 'line-clamp-2 min-h-[2.1rem] text-balance font-sans text-lg font-bold leading-snug tracking-tight text-neutral-950 dark:text-zinc-50'}>
+                        : 'line-clamp-2 min-h-[2.1rem] text-balance font-sans text-lg font-bold leading-snug tracking-tight text-neutral-950 dark-text-zinc-50'}>
                         {project.title}
                     </h3>
                     <p className={expanded
                         ? 'font-sans text-sm font-semibold leading-relaxed text-slate-800'
-                        : 'line-clamp-2 min-h-[2.85rem] font-sans text-sm leading-relaxed text-neutral-600 dark:text-zinc-400'}>
+                        : 'line-clamp-2 min-h-[2.85rem] font-sans text-sm leading-relaxed text-neutral-600 dark-text-zinc-400'}>
                         {project.description}
                     </p>
                 </div>
@@ -128,14 +128,14 @@ export const ProjectCard = ({ project = defaultProject, expanded = false, onSele
                             key={index}
                             className={expanded
                                 ? 'flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-900'
-                                : 'flex items-center gap-1 rounded-lg border border-neutral-200 bg-white px-2.5 py-1 text-[11px] font-medium text-neutral-700 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300'}
+                                : 'flex items-center gap-1 rounded-lg border border-neutral-200 bg-white px-2.5 py-1 text-[11px] font-medium text-neutral-700 dark-border-white/10 dark-bg-white/5 dark-text-zinc-300'}
                         >
-                            <span className="material-symbols-outlined text-[13px] text-neutral-900 dark:text-zinc-100">{tag.icon}</span>
+                            <span className="material-symbols-outlined text-[13px] text-neutral-900 dark-text-zinc-100">{tag.icon}</span>
                             <span>{tag.name}</span>
                         </span>
                     ))}
                     {extraTags ? (
-                        <span className="flex items-center rounded-lg bg-neutral-900 dark:bg-zinc-100 px-2.5 py-1 text-[11px] font-semibold text-white dark:text-zinc-950">
+                        <span className="flex items-center rounded-lg bg-neutral-900 dark-bg-zinc-100 px-2.5 py-1 text-[11px] font-semibold text-white dark-text-zinc-950">
                             +{extraTags}
                         </span>
                     ) : null}
@@ -148,11 +148,11 @@ export const ProjectCard = ({ project = defaultProject, expanded = false, onSele
                             target={external ? '_blank' : undefined}
                             rel={external ? 'noreferrer' : undefined}
                             className={expanded
-                                ? 'group/link inline-flex w-full items-center justify-between text-sm font-semibold text-slate-950 transition-colors hover:text-slate-600'
-                                : 'group/link inline-flex w-full items-center justify-between text-sm font-semibold text-neutral-900 transition-colors hover:text-neutral-600'}
+                                ? 'group/link inline-flex w-full items-center justify-between text-sm font-semibold text-slate-950 transition-colors hover-text-slate-600'
+                                : 'group/link inline-flex w-full items-center justify-between text-sm font-semibold text-neutral-900 transition-colors hover-text-neutral-600'}
                         >
                             <span>{project.detailLabel || 'View Detail'}</span>
-                            <span className="material-symbols-outlined text-[18px] text-neutral-800 dark:text-zinc-200 transition-transform group-hover/link:translate-x-1">arrow_forward</span>
+                            <span className="material-symbols-outlined text-[18px] text-neutral-800 dark-text-zinc-200 transition-transform group-hover/link:translate-x-1">arrow_forward</span>
                         </a>
                     </div>
                 ) : null}
@@ -355,37 +355,37 @@ export function ProjectDetailModal({ project, onClose }) {
     const category = shown.category || shown.badge || 'Web';
 
     return createPortal(
-        <div className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-6">
-            <button type="button" aria-label="Tutup detail" className={`cursor-pointer absolute inset-0 bg-neutral-950/40 transition-opacity duration-150 ease-out motion-reduce:transition-none ${visible ? 'opacity-100' : 'opacity-0'}`} onClick={onClose} />
+        <div className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm-p-6">
+            <button type="button" aria-label="Tutup detail" className={`cursor-pointer absolute inset-0 bg-neutral-950/40 transition-opacity duration-150 ease-out motion-reduce-transition-none ${visible ? 'opacity-100' : 'opacity-0'}`} onClick={onClose} />
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="project-title"
-                className={`relative z-10 flex max-h-[70vh] w-full max-w-3xl flex-col overflow-hidden rounded-lg border border-neutral-300 bg-white shadow-xl transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none dark:border-white/15 dark:bg-zinc-900 ${visible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}
+                className={`relative z-10 flex max-h-[70vh] w-full max-w-3xl flex-col overflow-hidden rounded-lg border border-neutral-300 bg-white shadow-xl transition-[opacity,transform] duration-150 ease-out motion-reduce-transition-none dark-border-white/15 dark-bg-zinc-900 ${visible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}
             >
                 <button
                     type="button"
                     onClick={onClose}
                     aria-label="Tutup"
-                    className="cursor-pointer absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-lg border border-neutral-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-neutral-900 dark:text-zinc-100 shadow-sm"
+                    className="cursor-pointer absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-lg border border-neutral-200 dark-border-white/10 bg-white dark-bg-zinc-900 text-neutral-900 dark-text-zinc-100 shadow-sm"
                 >
                     <span className="material-symbols-outlined text-[22px]">close</span>
                 </button>
                 <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
                     {imageSrc ? (
-                        <img src={imageSrc} alt={shown.title} className="h-64 w-full object-cover object-top md:h-80" />
+                        <img src={imageSrc} alt={shown.title} className="h-64 w-full object-cover object-top md-h-80" />
                     ) : null}
-                    <div className="flex flex-col gap-5 px-6 py-6 md:gap-6 md:px-10 md:py-8">
+                    <div className="flex flex-col gap-5 px-6 py-6 md-gap-6 md-px-10 md-py-8">
                         <div className="flex items-start justify-between gap-4">
-                            <h2 id="project-title" className="min-w-0 text-2xl font-bold tracking-tight text-neutral-950 dark:text-zinc-50 md:text-4xl">{shown.title}</h2>
-                            <span className="mt-1 shrink-0 rounded-lg border border-neutral-200 dark:border-white/10 bg-neutral-100 dark:bg-white/10 px-3 py-1 text-xs font-semibold text-neutral-900 dark:text-zinc-100">
+                            <h2 id="project-title" className="min-w-0 text-2xl font-bold tracking-tight text-neutral-950 dark-text-zinc-50 md-text-4xl">{shown.title}</h2>
+                            <span className="mt-1 shrink-0 rounded-lg border border-neutral-200 dark-border-white/10 bg-neutral-100 dark-bg-white/10 px-3 py-1 text-xs font-semibold text-neutral-900 dark-text-zinc-100">
                                 {category}
                             </span>
                         </div>
                         {shown.tags?.length ? (
                             <ul className="flex flex-wrap gap-1.5">
                                 {shown.tags.map((tag) => (
-                                    <li key={tag.name} className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 dark:border-white/10 bg-neutral-100 dark:bg-white/10 px-2.5 py-1 text-xs font-medium text-neutral-900 dark:text-zinc-100">
+                                    <li key={tag.name} className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 dark-border-white/10 bg-neutral-100 dark-bg-white/10 px-2.5 py-1 text-xs font-medium text-neutral-900 dark-text-zinc-100">
                                         <span className="material-symbols-outlined text-[13px]">{tag.icon}</span>
                                         {tag.name}
                                     </li>
@@ -395,7 +395,7 @@ export function ProjectDetailModal({ project, onClose }) {
                         {paragraphs.length ? (
                             <div className="flex flex-col gap-4">
                                 {paragraphs.map((paragraph) => (
-                                    <p key={paragraph} className="text-sm leading-relaxed text-neutral-800 dark:text-zinc-200 md:text-base">{paragraph}</p>
+                                    <p key={paragraph} className="text-sm leading-relaxed text-neutral-800 dark-text-zinc-200 md-text-base">{paragraph}</p>
                                 ))}
                             </div>
                         ) : null}
@@ -433,7 +433,7 @@ export const Portfolio = ({ title = 'Portfolio', index = '03', projects, arrowLi
                 items={items}
                 renderItem={(project) => <ProjectCard project={project} onSelect={pick} />}
             />
-            <div className="hidden items-stretch gap-6 md:grid md:grid-cols-3">
+            <div className="hidden items-stretch gap-6 md-grid md-grid-cols-3">
                 {items.map((proj, cardIndex) => (
                     reveal ? (
                         <Reveal key={proj.id} delay={cardIndex * 120} className="h-full">

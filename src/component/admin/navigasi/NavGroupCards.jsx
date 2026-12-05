@@ -23,7 +23,7 @@ export default function NavGroupCards({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm-flex-row sm-items-center sm-justify-between">
         {leading}
         <button type="button" onClick={onAddGroup} className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white">
           <Icon name="add" className="text-[16px]" />
@@ -36,7 +36,7 @@ export default function NavGroupCards({
           Belum ada kelompok.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md-grid-cols-2 xl-grid-cols-3">
           {groups.map((group, groupIndex) => (
             <article
               key={group.key}
@@ -71,7 +71,7 @@ export default function NavGroupCards({
                       event.dataTransfer.setData('text/plain', String(groupIndex));
                     }}
                     onDragEnd={() => { setDragGroup(null); setOverGroup(null); }}
-                    className="cursor-pointer shrink-0 cursor-grab rounded p-0.5 text-slate-400 hover:bg-slate-200"
+                    className="cursor-pointer shrink-0 cursor-grab rounded p-0.5 text-slate-400 hover-bg-slate-200"
                   >
                     <Icon name="drag_indicator" className="text-[18px]" />
                   </button>
@@ -83,10 +83,10 @@ export default function NavGroupCards({
                   </div>
                 </div>
                 <div className="flex shrink-0 gap-1">
-                  <button type="button" onClick={() => onEditGroup?.(group)} className="cursor-pointer rounded-lg p-1.5 text-slate-500 hover:bg-white hover:text-slate-900" title="Edit">
+                  <button type="button" onClick={() => onEditGroup?.(group)} className="cursor-pointer rounded-lg p-1.5 text-slate-500 hover-bg-white hover-text-slate-900" title="Edit">
                     <Icon name="edit" className="text-[16px]" />
                   </button>
-                  <button type="button" onClick={() => onDeleteGroup?.(group.key)} className="cursor-pointer rounded-lg p-1.5 text-slate-500 hover:bg-red-50 hover:text-red-600" title="Hapus">
+                  <button type="button" onClick={() => onDeleteGroup?.(group.key)} className="cursor-pointer rounded-lg p-1.5 text-slate-500 hover-bg-red-50 hover-text-red-600" title="Hapus">
                     <Icon name="delete" className="text-[16px]" />
                   </button>
                 </div>
@@ -143,15 +143,15 @@ export default function NavGroupCards({
                           </p>
                           <p className="truncate font-mono text-[10px] text-slate-500">{item.href}</p>
                         </div>
-                        <button type="button" onClick={() => onEditItem?.(group, itemIndex)} className="cursor-pointer rounded-lg p-1 text-slate-500 hover:bg-white">
+                        <button type="button" onClick={() => onEditItem?.(group, itemIndex)} className="cursor-pointer rounded-lg p-1 text-slate-500 hover-bg-white">
                           <Icon name="edit" className="text-[16px]" />
                         </button>
-                        <button type="button" onClick={() => onDeleteItem?.(group.key, itemIndex)} className="cursor-pointer rounded-lg p-1 text-slate-500 hover:bg-red-50 hover:text-red-600">
+                        <button type="button" onClick={() => onDeleteItem?.(group.key, itemIndex)} className="cursor-pointer rounded-lg p-1 text-slate-500 hover-bg-red-50 hover-text-red-600">
                           <Icon name="delete" className="text-[16px]" />
                         </button>
                       </div>
                     ))}
-                    <button type="button" onClick={() => onAddItem?.(group.key)} className="cursor-pointer mt-2 w-full rounded-xl border border-dashed border-blue-200 bg-blue-50/50 px-3 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-50">
+                    <button type="button" onClick={() => onAddItem?.(group.key)} className="cursor-pointer mt-2 w-full rounded-xl border border-dashed border-blue-200 bg-blue-50/50 px-3 py-2 text-xs font-semibold text-blue-700 hover-bg-blue-50">
                       {addItemLabel(group.label)}
                     </button>
                   </div>

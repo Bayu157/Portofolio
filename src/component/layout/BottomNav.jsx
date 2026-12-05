@@ -55,7 +55,7 @@ export default function BottomNav() {
   }, []);
 
   return (
-    <nav aria-label="Menu bawah" className="fixed inset-x-0 bottom-0 z-[70] border-t border-neutral-200 dark:border-white/10 bg-white dark:bg-zinc-900 md:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+    <nav aria-label="Menu bawah" className="fixed inset-x-0 bottom-0 z-[70] border-t border-neutral-200 dark-border-white/10 bg-white dark-bg-zinc-900 md-hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
       <ul className="flex h-16 w-full items-stretch">
         {items.map((item) => {
           const href = item.href || '/';
@@ -68,7 +68,7 @@ export default function BottomNav() {
                 target={external ? '_blank' : undefined}
                 rel={external ? 'noreferrer' : undefined}
                 aria-current={active ? 'page' : undefined}
-                className={`flex h-full flex-col items-center justify-center gap-0.5 ${active ? 'text-neutral-950 dark:text-zinc-50' : 'text-neutral-400 dark:text-zinc-500'}`}
+                className={`flex h-full flex-col items-center justify-center gap-0.5 ${active ? 'text-neutral-950 dark-text-zinc-50' : 'text-neutral-400 dark-text-zinc-500'}`}
               >
                 <span className="material-symbols-outlined text-[22px]">{iconFor(item)}</span>
                 <span className={`truncate text-[10px] ${active ? 'font-semibold' : 'font-medium'}`}>{item.label}</span>

@@ -11,7 +11,7 @@ const NAV_ICONS = [
 ];
 
 const labelClass = 'mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500';
-const inputClass = 'h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none focus:border-slate-800';
+const inputClass = 'h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none focus-border-slate-800';
 
 export function LinkKindToggle({ value, onChange }) {
   const options = [
@@ -81,7 +81,7 @@ export function CmsPagePickerModal({ open, value = '', pages = [], onClose, onSe
               <p className="text-[11px] text-slate-500">Cari judul atau path, lalu klik halaman yang ingin ditautkan.</p>
             </div>
           </div>
-          <button type="button" onClick={onClose} className="cursor-pointer flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100">
+          <button type="button" onClick={onClose} className="cursor-pointer flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover-bg-slate-100">
             <Icon name="close" className="text-[18px]" />
           </button>
         </div>
@@ -115,7 +115,7 @@ export function CmsPagePickerModal({ open, value = '', pages = [], onClose, onSe
                     type="button"
                     onClick={() => onSelect?.(page, href)}
                     className={`cursor-pointer flex w-full items-start justify-between gap-3 rounded-xl border px-3 py-2.5 text-left ${
-                      active ? 'border-blue-600 bg-blue-50' : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50'
+                      active ? 'border-blue-600 bg-blue-50' : 'border-slate-200 bg-white hover-border-blue-300 hover-bg-slate-50'
                     }`}
                   >
                     <div className="min-w-0">
@@ -190,7 +190,7 @@ export function IconPickerField({ value, onChange }) {
           <div className="relative flex max-h-[70vh] w-full max-w-md flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
             <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
               <h3 className="text-sm font-bold text-slate-800">Pilih ikon</h3>
-              <button type="button" onClick={() => setOpen(false)} className="cursor-pointer text-slate-400 hover:text-slate-700">
+              <button type="button" onClick={() => setOpen(false)} className="cursor-pointer text-slate-400 hover-text-slate-700">
                 <Icon name="close" className="text-[18px]" />
               </button>
             </div>
@@ -204,7 +204,7 @@ export function IconPickerField({ value, onChange }) {
                   type="button"
                   onClick={() => { onChange(name); setOpen(false); }}
                   className={`cursor-pointer flex flex-col items-center gap-1 rounded-xl border p-2 text-[10px] ${
-                    value === name ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                    value === name ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-slate-200 text-slate-600 hover-bg-slate-50'
                   }`}
                 >
                   <Icon name={name} className="text-[20px]" />
@@ -236,10 +236,10 @@ export function ModalHeading({ icon, title, subtitle }) {
 export function ModalActions({ onClose, submit }) {
   return (
     <div className="mt-6 flex justify-end gap-2.5 border-t border-slate-100 pt-3">
-      <button type="button" onClick={onClose} className="cursor-pointer rounded-md border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+      <button type="button" onClick={onClose} className="cursor-pointer rounded-md border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover-bg-slate-100">
         Batal
       </button>
-      <button type="submit" className="cursor-pointer rounded-md bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700">
+      <button type="submit" className="cursor-pointer rounded-md bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover-bg-blue-700">
         {submit}
       </button>
     </div>

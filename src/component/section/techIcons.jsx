@@ -211,7 +211,7 @@ export function techIconOf(name) {
 export function TechGlyph({ name, className = 'h-5 w-5' }) {
   const icon = techIconOf(name);
   if (!icon) {
-    return <span className={`material-symbols-outlined text-[20px] md:text-[16px] ${className}`}>{name || 'code'}</span>;
+    return <span className={`material-symbols-outlined text-[20px] md-text-[16px] ${className}`}>{name || 'code'}</span>;
   }
   return (
     <svg viewBox="0 0 24 24" className={className} role="img" aria-hidden="true">

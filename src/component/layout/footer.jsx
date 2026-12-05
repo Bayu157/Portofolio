@@ -13,7 +13,7 @@ const QUICK_LINKS = [
 function FooterLink({ href, children, className = '' }) {
   const external = isExternalHref(href);
   return (
-    <a href={href || '#'} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined} className={`text-sm text-neutral-700 transition-colors hover:text-neutral-950 dark:text-zinc-300 dark:hover:text-white ${className}`}>
+    <a href={href || '#'} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined} className={`text-sm text-neutral-700 transition-colors hover-text-neutral-950 dark-text-zinc-300 dark-hover-text-white ${className}`}>
       {children}
     </a>
   );
@@ -49,21 +49,21 @@ export const Footer = ({ name = 'Bayu' }) => {
   const links = [...QUICK_LINKS, ...extraLinks];
 
   return (
-    <footer className="mt-auto w-full min-w-0 border-t border-neutral-200 bg-white/80 text-neutral-900 backdrop-blur pb-[calc(4rem+env(safe-area-inset-bottom))] dark:border-white/10 dark:bg-[#111111] dark:text-white md:pb-0">
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-y-6 px-4 py-8 sm:px-6 md:grid-cols-3 md:gap-x-6 md:gap-y-8 md:py-12">
-        <section className="col-span-2 text-center md:col-span-1 md:text-left">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500 md:text-sm dark:text-zinc-400">About</h2>
-          <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-neutral-600 md:mx-0 md:mt-4 dark:text-zinc-300">
+    <footer className="mt-auto w-full min-w-0 border-t border-neutral-200 bg-white/80 text-neutral-900 backdrop-blur pb-[calc(4rem+env(safe-area-inset-bottom))] dark-border-white/10 dark-bg-[#111111] dark-text-white md-pb-0">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-y-6 px-4 py-8 sm-px-6 md-grid-cols-3 md-gap-x-6 md-gap-y-8 md-py-12">
+        <section className="col-span-2 text-center md-col-span-1 md-text-left">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500 md-text-sm dark-text-zinc-400">About</h2>
+          <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-neutral-600 md-mx-0 md-mt-4 dark-text-zinc-300">
             {about}
           </p>
         </section>
 
-        <nav aria-label="Tautan cepat" className="hidden md:col-span-1 md:block">
-          <h2 className="text-left text-sm font-semibold uppercase tracking-[0.16em] text-neutral-500 dark:text-zinc-400">Quick links</h2>
+        <nav aria-label="Tautan cepat" className="hidden md-col-span-1 md-block">
+          <h2 className="text-left text-sm font-semibold uppercase tracking-[0.16em] text-neutral-500 dark-text-zinc-400">Quick links</h2>
           <ul className="mt-4 flex flex-col gap-2.5">
             {links.map((link) => (
               <li key={`${link.href}-${link.label}`}>
-                <FooterLink href={link.href} className="inline-flex hover:underline hover:underline-offset-4">
+                <FooterLink href={link.href} className="inline-flex hover-underline hover-underline-offset-4">
                   {link.label}
                 </FooterLink>
               </li>
@@ -71,9 +71,9 @@ export const Footer = ({ name = 'Bayu' }) => {
           </ul>
         </nav>
 
-        <section className="col-span-2 md:col-span-1">
-          <h2 className="text-center text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500 md:text-left md:text-sm dark:text-zinc-400">Social</h2>
-          <div className="mt-3 flex flex-wrap justify-center gap-2 md:justify-start">
+        <section className="col-span-2 md-col-span-1">
+          <h2 className="text-center text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500 md-text-left md-text-sm dark-text-zinc-400">Social</h2>
+          <div className="mt-3 flex flex-wrap justify-center gap-2 md-justify-start">
             {socials.map((social, index) => {
               const external = isExternalHref(social.url);
               return (
@@ -83,7 +83,7 @@ export const Footer = ({ name = 'Bayu' }) => {
                   aria-label={social.label}
                   target={external ? '_blank' : undefined}
                   rel={external ? 'noreferrer' : undefined}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-neutral-200 text-neutral-800 transition-colors hover:bg-neutral-900 hover:text-white dark:border-white/15 dark:text-zinc-200 dark:hover:bg-white dark:hover:text-[#111111]"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-neutral-200 text-neutral-800 transition-colors hover-bg-neutral-900 hover-text-white dark-border-white/15 dark-text-zinc-200 dark-hover-bg-white dark-hover-text-[#111111]"
                 >
                   <SocialGlyph name={social.icon} />
                 </a>
@@ -93,7 +93,7 @@ export const Footer = ({ name = 'Bayu' }) => {
         </section>
       </div>
 
-      <p className="border-t border-neutral-200 px-4 py-4 text-center text-xs text-neutral-500 sm:text-sm dark:border-white/10 dark:text-zinc-400">
+      <p className="border-t border-neutral-200 px-4 py-4 text-center text-xs text-neutral-500 sm-text-sm dark-border-white/10 dark-text-zinc-400">
         &copy; {year} {name}. All rights reserved.
       </p>
     </footer>

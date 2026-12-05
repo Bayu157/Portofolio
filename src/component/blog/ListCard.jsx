@@ -13,18 +13,18 @@ function Card({ article, basePath = 'blog' }) {
   if (!article) return null;
 
   return (
-    <Link to={href} onClick={() => { if (basePath === 'blog') rememberBlogListScroll(); }} className="group flex h-32 w-full items-center gap-4 rounded-none px-0 transition-colors active:bg-neutral-100 md:h-40 md:gap-6 md:rounded-lg dark:active:bg-white/5">
-        <div className="relative h-24 w-32 min-h-24 min-w-32 shrink-0 overflow-hidden rounded-lg border border-neutral-200 bg-neutral-200 dark:border-white/15 dark:bg-white/15 md:h-[7.5rem] md:min-h-[7.5rem] md:w-[180px] md:min-w-[180px]">
+    <Link to={href} onClick={() => { if (basePath === 'blog') rememberBlogListScroll(); }} className="group flex h-32 w-full items-center gap-4 rounded-none px-0 transition-colors active-bg-neutral-100 md-h-40 md-gap-6 md-rounded-lg dark-active-bg-white/5">
+        <div className="relative h-24 w-32 min-h-24 min-w-32 shrink-0 overflow-hidden rounded-lg border border-neutral-200 bg-neutral-200 dark-border-white/15 dark-bg-white/15 md-h-[7.5rem] md-min-h-[7.5rem] md-w-[180px] md-min-w-[180px]">
           <img src={imageSrc} alt={title || 'Tulisan'} className="absolute inset-0 block h-full w-full object-cover object-center" />
         </div>
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-1">
-          <h3 className="line-clamp-2 break-words pb-px text-sm font-bold leading-snug text-neutral-950 transition-colors group-hover:text-neutral-600 md:text-base dark:text-white dark:group-hover:text-white">
+          <h3 className="line-clamp-2 break-words pb-px text-sm font-bold leading-snug text-neutral-950 transition-colors group-hover-text-neutral-600 md-text-base dark-text-white dark-group-hover-text-white">
             {title}
           </h3>
           {description ? (
-            <p className="line-clamp-2 break-words pb-px text-xs leading-normal text-neutral-600 md:text-sm dark:text-white">{description}</p>
+            <p className="line-clamp-2 break-words pb-px text-xs leading-normal text-neutral-600 md-text-sm dark-text-white">{description}</p>
           ) : null}
-          <div className="mt-1 flex items-center gap-3 text-[11px] font-medium tracking-wider text-neutral-500 md:text-xs dark:text-white">
+          <div className="mt-1 flex items-center gap-3 text-[11px] font-medium tracking-wider text-neutral-500 md-text-xs dark-text-white">
             {article.date ? (
               <span className="flex min-w-0 items-center gap-1.5 uppercase">
                 <span className="material-symbols-outlined shrink-0 text-[14px]">calendar_month</span>
@@ -44,15 +44,15 @@ function Card({ article, basePath = 'blog' }) {
 }
 
 function ListCardSkeleton() {
-  const bar = 'animate-pulse rounded bg-neutral-200 dark:bg-white/10';
+  const bar = 'animate-pulse rounded bg-neutral-200 dark-bg-white/10';
   return (
-    <div className="flex h-32 w-full items-center gap-4 md:h-40 md:gap-6">
-        <div className={`${bar} h-24 w-32 shrink-0 rounded-lg md:h-[7.5rem] md:w-[180px]`} />
+    <div className="flex h-32 w-full items-center gap-4 md-h-40 md-gap-6">
+        <div className={`${bar} h-24 w-32 shrink-0 rounded-lg md-h-[7.5rem] md-w-[180px]`} />
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-1">
-          <div className={`${bar} mb-1 h-5 w-11/12 md:h-6`} />
-          <div className={`${bar} mb-1 h-5 w-2/3 md:h-6`} />
-          <div className={`${bar} mb-1 h-3.5 w-full md:h-5`} />
-          <div className={`${bar} mb-1 h-3.5 w-4/5 md:h-5`} />
+          <div className={`${bar} mb-1 h-5 w-11/12 md-h-6`} />
+          <div className={`${bar} mb-1 h-5 w-2/3 md-h-6`} />
+          <div className={`${bar} mb-1 h-3.5 w-full md-h-5`} />
+          <div className={`${bar} mb-1 h-3.5 w-4/5 md-h-5`} />
           <div className="flex items-center gap-3">
             <div className={`${bar} h-3 w-28`} />
             <div className={`${bar} h-3 w-10`} />
@@ -62,7 +62,7 @@ function ListCardSkeleton() {
   );
 }
 
-const listClass = 'mb-6 flex h-[48rem] flex-col divide-y divide-neutral-200 md:mb-2 md:h-[60rem] md:divide-y-0 dark:divide-white/10';
+const listClass = 'mb-6 flex h-[48rem] flex-col divide-y divide-neutral-200 md-mb-2 md-h-[60rem] md-divide-y-0 dark-divide-white/10';
 
 export function ListCard({ articles = [], isLoading = false, skeletonCount = 6, basePath = 'blog', emptyLabel = 'Tidak ada data ditemukan.' }) {
   if (isLoading) {
@@ -77,7 +77,7 @@ export function ListCard({ articles = [], isLoading = false, skeletonCount = 6, 
 
   if (!articles.length) {
     if (!emptyLabel) return <div className={listClass} />;
-    return <div className={`${listClass} items-center justify-center text-center text-sm text-neutral-700 dark:text-white`}>{emptyLabel}</div>;
+    return <div className={`${listClass} items-center justify-center text-center text-sm text-neutral-700 dark-text-white`}>{emptyLabel}</div>;
   }
 
   return (

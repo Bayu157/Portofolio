@@ -135,7 +135,7 @@ export const detailComponents = {
     },
     defaultProps: { company: 'Nama sekolah', period: '2020 - 2024', logoUrl: '' },
     render: ({ company, period, logoUrl }) => (
-      <div className="rounded-lg border border-neutral-200 bg-white px-3 py-2.5 dark:border-white/10 dark:bg-zinc-900 md:card-surface md:p-5">
+      <div className="rounded-lg border border-neutral-200 bg-white px-3 py-2.5 dark-border-white/10 dark-bg-zinc-900 md-card-surface md-p-5">
         <TimelineCard data={{ company, period, logoUrl: logoUrl || schoolLogos[company] || '' }} />
       </div>
     ),
@@ -165,7 +165,7 @@ export const detailComponents = {
       logoUrl: '',
     },
     render: (props) => (
-      <div className="rounded-lg border border-neutral-200 bg-white px-3 py-2.5 dark:border-white/10 dark:bg-zinc-900 md:card-surface md:p-5">
+      <div className="rounded-lg border border-neutral-200 bg-white px-3 py-2.5 dark-border-white/10 dark-bg-zinc-900 md-card-surface md-p-5">
         <TimelineCard data={{ ...props, logoUrl: props.logoUrl || schoolUniv }} accordion />
       </div>
     ),
@@ -295,7 +295,7 @@ function AchievementRow({ icon, title, detail, points }) {
     return registerOverlayPortal(rootRef.current);
   }, []);
   return (
-    <div ref={rootRef} className="rounded-lg border border-neutral-200 bg-white px-3 py-2.5 dark:border-white/10 dark:bg-zinc-900 md:card-surface md:p-5">
+    <div ref={rootRef} className="rounded-lg border border-neutral-200 bg-white px-3 py-2.5 dark-border-white/10 dark-bg-zinc-900 md-card-surface md-p-5">
       <div
         role="button"
         tabIndex={0}
@@ -308,11 +308,11 @@ function AchievementRow({ icon, title, detail, points }) {
         }}
         className="flex w-full cursor-pointer touch-manipulation items-center gap-3 bg-transparent p-0 text-left"
       >
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-100 text-neutral-900 dark:border-white/10 dark:bg-white/10 dark:text-zinc-100">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-100 text-neutral-900 dark-border-white/10 dark-bg-white/10 dark-text-zinc-100">
           <span className="material-symbols-outlined text-[20px]">{icon}</span>
         </span>
-        <span className="min-w-0 flex-1 truncate text-[13px] font-semibold leading-tight text-neutral-900 dark:text-zinc-100">{title}</span>
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-800 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-200">
+        <span className="min-w-0 flex-1 truncate text-[13px] font-semibold leading-tight text-neutral-900 dark-text-zinc-100">{title}</span>
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-800 dark-border-white/10 dark-bg-zinc-900 dark-text-zinc-200">
           <svg className={`h-3.5 w-3.5 ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
           </svg>
@@ -344,12 +344,12 @@ function AboutFrameView({ id, zones, counts }) {
   };
   return (
     <>
-      <section className="flex flex-col gap-12 pt-4 md:gap-16 md:pt-6">
+      <section className="flex flex-col gap-12 pt-4 md-gap-16 md-pt-6">
         <Motion>
           <DropZone zone="pengantar" allow={['PengantarAbout']} minEmptyHeight="96px" />
         </Motion>
         <div>
-          <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500 dark:text-zinc-400">Skills</h2>
+          <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500 dark-text-zinc-400">Skills</h2>
           <SnapFrame>
             <DropZone zone="skills" allow={['KartuSkill']} className="snap-row" style={{ height: 'auto' }} minEmptyHeight="120px" />
           </SnapFrame>
@@ -371,7 +371,7 @@ function HistoryFrame({ index, title, allow, childrenClass }) {
   return (
     <section className="w-full">
       <SectionHeading index={index} eyebrow={title} />
-      <div className="overflow-hidden rounded-lg border border-neutral-200 bg-white dark:border-white/10 dark:bg-zinc-900">
+      <div className="overflow-hidden rounded-lg border border-neutral-200 bg-white dark-border-white/10 dark-bg-zinc-900">
         <DropZone zone="kartu" allow={allow} className={childrenClass} style={{ height: 'auto' }} minEmptyHeight="96px" />
       </div>
     </section>
@@ -379,15 +379,15 @@ function HistoryFrame({ index, title, allow, childrenClass }) {
 }
 
 function EducationFrame({ index, title }) {
-  return <HistoryFrame index={index} title={title} allow={['BarisSekolah']} childrenClass="flex flex-col gap-6 p-5 sm:p-6 md:p-8" />;
+  return <HistoryFrame index={index} title={title} allow={['BarisSekolah']} childrenClass="flex flex-col gap-6 p-5 sm-p-6 md-p-8" />;
 }
 
 function ExperienceFrame({ index, title }) {
-  return <HistoryFrame index={index} title={title} allow={['KartuKerja']} childrenClass="flex flex-col gap-6 p-5 sm:p-6 md:p-8" />;
+  return <HistoryFrame index={index} title={title} allow={['KartuKerja']} childrenClass="flex flex-col gap-6 p-5 sm-p-6 md-p-8" />;
 }
 
 function AchievementFrame({ index, title }) {
-  return <HistoryFrame index={index} title={title} allow={['BarisPencapaian']} childrenClass="flex flex-col gap-6 p-5 sm:p-6 md:p-8" />;
+  return <HistoryFrame index={index} title={title} allow={['BarisPencapaian']} childrenClass="flex flex-col gap-6 p-5 sm-p-6 md-p-8" />;
 }
 
 function SkillFrame({ index, title }) {
@@ -453,22 +453,22 @@ function CatalogFrameView({ cards }) {
     : cards.filter((card) => (card.props?.category || card.props?.badge || 'Web') === name).length);
   return (
     <Motion>
-    <section className="relative isolate w-full pb-8 pt-10 text-neutral-900 md:pt-16 dark:text-zinc-100">
+    <section className="relative isolate w-full pb-8 pt-10 text-neutral-900 md-pt-16 dark-text-zinc-100">
       <div ref={bar} className="mb-8 flex gap-2 overflow-x-auto pb-1">
         {names.map((name) => {
           const selected = name === 'All';
           return (
             <span
               key={name}
-              className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-4 py-2 text-sm font-semibold ${selected ? 'border-neutral-900 bg-neutral-100 text-neutral-950 dark:border-zinc-100 dark:bg-white/10 dark:text-zinc-50' : 'border-neutral-200 bg-white text-neutral-700 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-300'}`}
+              className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-4 py-2 text-sm font-semibold ${selected ? 'border-neutral-900 bg-neutral-100 text-neutral-950 dark-border-zinc-100 dark-bg-white/10 dark-text-zinc-50' : 'border-neutral-200 bg-white text-neutral-700 dark-border-white/10 dark-bg-zinc-900 dark-text-zinc-300'}`}
             >
               {name}
-              <span className={`rounded-lg px-1.5 text-[11px] font-bold ${selected ? 'bg-neutral-200 text-neutral-800 dark:bg-white/15 dark:text-zinc-200' : 'bg-neutral-100 text-neutral-500 dark:bg-white/10 dark:text-zinc-400'}`}>{countFor(name)}</span>
+              <span className={`rounded-lg px-1.5 text-[11px] font-bold ${selected ? 'bg-neutral-200 text-neutral-800 dark-bg-white/15 dark-text-zinc-200' : 'bg-neutral-100 text-neutral-500 dark-bg-white/10 dark-text-zinc-400'}`}>{countFor(name)}</span>
             </span>
           );
         })}
       </div>
-      <DropZone zone="kartu" allow={['KartuProyek']} className="grid w-full grid-cols-1 items-stretch gap-8 sm:grid-cols-2 lg:grid-cols-3" style={{ height: 'auto' }} minEmptyHeight="160px" />
+      <DropZone zone="kartu" allow={['KartuProyek']} className="grid w-full grid-cols-1 items-stretch gap-8 sm-grid-cols-2 lg-grid-cols-3" style={{ height: 'auto' }} minEmptyHeight="160px" />
     </section>
     </Motion>
   );

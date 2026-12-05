@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { login as signIn, me } from '../../../cms/api.js';
 import { Icon, Modal } from '../ui.jsx';
 
-const fieldClass = 'w-full rounded-full border border-slate-400 bg-white py-3 pl-11 pr-4 text-sm text-slate-800 outline-none transition-colors placeholder:text-slate-600 focus:border-slate-800';
+const fieldClass = 'w-full rounded-full border border-slate-400 bg-white py-3 pl-11 pr-4 text-sm text-slate-800 outline-none transition-colors placeholder-text-slate-600 focus-border-slate-800';
 const GUARD_KEY = 'portofolio_cms_login_guard';
 const GUARD_RESET = 'portofolio_cms_login_guard_reset';
 const MAX_ATTEMPTS = 5;
@@ -116,8 +116,8 @@ export default function LoginPage() {
         <div className="absolute left-[6%] top-[68%] h-2 w-2 rounded-full bg-fuchsia-200" />
         <div className="absolute right-[46%] top-[22%] h-24 w-24 rounded-full bg-white/10" />
       </div>
-      <section className="relative z-10 ml-auto flex min-h-screen w-full flex-col items-center justify-center bg-white px-8 py-10 shadow-[-24px_0_60px_-28px_rgba(30,10,60,0.45)] sm:px-12 md:w-2/5">
-          <div className="absolute left-6 top-6 flex items-center gap-3 sm:left-8 sm:top-8">
+      <section className="relative z-10 ml-auto flex min-h-screen w-full flex-col items-center justify-center bg-white px-8 py-10 shadow-[-24px_0_60px_-28px_rgba(30,10,60,0.45)] sm-px-12 md-w-2/5">
+          <div className="absolute left-6 top-6 flex items-center gap-3 sm-left-8 sm-top-8">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-blue-700 via-blue-600 to-cyan-500 p-[1px]">
               <div className="flex h-full w-full items-center justify-center rounded-[11px] bg-blue-600">
                 <Icon name="hub" className="text-xl text-white" />
@@ -161,7 +161,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={busy}
-              className="cursor-pointer mt-2 rounded-full bg-[#2c2548] py-3 text-sm font-semibold tracking-wide text-white transition-colors hover:bg-[#231d3b] disabled:opacity-60"
+              className="cursor-pointer mt-2 rounded-full bg-[#2c2548] py-3 text-sm font-semibold tracking-wide text-white transition-colors hover-bg-[#231d3b] disabled-opacity-60"
             >
               {busy ? 'Memeriksa...' : 'Masuk'}
             </button>
@@ -182,7 +182,7 @@ export default function LoginPage() {
               </div>
               <h2 className="text-lg font-bold tracking-tight text-slate-900">Percobaan login mencapai batas</h2>
             </div>
-            <button type="button" onClick={() => setLockedOpen(false)} className="cursor-pointer flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+            <button type="button" onClick={() => setLockedOpen(false)} className="cursor-pointer flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-400 hover-bg-slate-100 hover-text-slate-700">
               <Icon name="close" className="text-[20px]" />
             </button>
           </div>
@@ -192,7 +192,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() => setLockedOpen(false)}
-            className="cursor-pointer mt-6 w-full rounded-full bg-[#2c2548] py-3 text-sm font-semibold text-white hover:bg-[#231d3b]"
+            className="cursor-pointer mt-6 w-full rounded-full bg-[#2c2548] py-3 text-sm font-semibold text-white hover-bg-[#231d3b]"
           >
             Mengerti
           </button>
