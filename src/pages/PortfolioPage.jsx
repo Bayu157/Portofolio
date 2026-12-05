@@ -29,22 +29,22 @@ function CategoryScroller({ categories, category, onChange, countFor }) {
   }, [categories]);
 
   return (
-    <div className="relative mb-8">
+    <div className="position-relative mb-8">
       {edge.left ? (
         <div
-          className="edge-fade-left pointer-events-none absolute inset-y-0 left-0 z-10 w-20 backdrop-blur-[1px]"
+          className="edge-fade-left pe-none position-absolute inset-y-0 left-0 z-10 w-20 backdrop-blur-[1px]"
           style={{ maskImage: 'linear-gradient(to right, black, transparent)', WebkitMaskImage: 'linear-gradient(to right, black, transparent)' }}
         />
       ) : null}
       {edge.right ? (
         <div
-          className="edge-fade-right pointer-events-none absolute inset-y-0 right-0 z-10 w-20 backdrop-blur-[1px]"
+          className="edge-fade-right pe-none position-absolute inset-y-0 right-0 z-10 w-20 backdrop-blur-[1px]"
           style={{ maskImage: 'linear-gradient(to left, black, transparent)', WebkitMaskImage: 'linear-gradient(to left, black, transparent)' }}
         />
       ) : null}
       <div
         ref={scroller}
-        className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+        className="d-flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
       >
         {categories.map((name) => {
           const selected = name === category;
@@ -54,10 +54,10 @@ function CategoryScroller({ categories, category, onChange, countFor }) {
               type="button"
               onClick={() => onChange(name)}
               aria-pressed={selected}
-              className={`cursor-pointer inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-4 py-2 text-sm font-semibold ${selected ? 'border-neutral-900 bg-neutral-100 text-neutral-950 dark-border-zinc-100 dark-bg-white/10 dark-text-zinc-50' : 'border-neutral-200 bg-white text-neutral-700 dark-border-white/10 dark-bg-zinc-900 dark-text-zinc-300'}`}
+              className={`cursor-pointer d-inline-flex flex-shrink-0 align-items-center gap-2 text-nowrap rounded-lg border px-4 py-2 text-sm fw-semibold ${selected ? 'border-neutral-900 bg-neutral-100 text-neutral-950 dark-border-zinc-100 dark-bg-white/10 dark-text-zinc-50' : 'border-neutral-200 bg-white text-neutral-700 dark-border-white/10 dark-bg-zinc-900 dark-text-zinc-300'}`}
             >
               {name}
-              <span className={`rounded-lg px-1.5 text-[11px] font-bold ${selected ? 'bg-neutral-200 dark-bg-white/15 text-neutral-800 dark-text-zinc-200' : 'bg-neutral-100 dark-bg-white/10 text-neutral-500 dark-text-zinc-400'}`}>
+              <span className={`rounded-lg px-1.5 text-[11px] fw-bold ${selected ? 'bg-neutral-200 dark-bg-white/15 text-neutral-800 dark-text-zinc-200' : 'bg-neutral-100 dark-bg-white/10 text-neutral-500 dark-text-zinc-400'}`}>
                 {countFor(name)}
               </span>
             </button>
@@ -87,13 +87,13 @@ export function PortfolioCatalog({ projects: projectsProp }) {
 
   return (
     <>
-      <section className="relative isolate w-full pb-8 pt-2 text-neutral-900 dark-text-zinc-100 md-pt-4">
+      <section className="position-relative isolate w-100 pb-8 pt-2 text-neutral-900 dark-text-zinc-100 md-pt-4">
         <CategoryScroller categories={categories} category={category} onChange={setCategory} countFor={countFor} />
 
-        <div key={category} className="grid w-full grid-cols-1 items-stretch gap-6 sm-grid-cols-2 lg-grid-cols-3">
+        <div key={category} className="d-grid w-100 grid-cols-1 align-items-stretch gap-6 sm-grid-cols-2 lg-grid-cols-3">
           {visible.map((project, cardIndex) => (
-            <Reveal key={project.id} delay={(cardIndex % 3) * 80} className="h-full">
-              <div className="lift h-full">
+            <Reveal key={project.id} delay={(cardIndex % 3) * 80} className="h-100">
+              <div className="lift h-100">
                 <ProjectCard project={project} onSelect={setSelected} />
               </div>
             </Reveal>

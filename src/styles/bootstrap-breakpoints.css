@@ -1,0 +1,52 @@
+/* Keep previous (40/48/64/80rem) breakpoints; undo Bootstrap 576/992/1200px utilities in the gaps. */
+@layer utilities {
+  @media (min-width: 576px) and (width < 40rem) {
+    .d-none.d-sm-flex {
+      display: none;
+    }
+    .d-none.d-sm-block {
+      display: none;
+    }
+    .flex-column.flex-sm-row {
+      flex-direction: column;
+    }
+    .align-items-end.align-items-sm-center {
+      align-items: flex-end;
+    }
+    .align-items-sm-end {
+      align-items: flex-end;
+    }
+    .flex-column.justify-content-sm-between,
+    .justify-content-sm-between {
+      justify-content: unset;
+    }
+    .justify-content-sm-center {
+      justify-content: unset;
+    }
+    .align-self-end.align-self-sm-auto {
+      align-self: flex-end;
+    }
+  }
+
+  @media (min-width: 992px) and (width < 64rem) {
+    .d-none.d-lg-flex,
+    .d-none.d-lg-block {
+      display: none;
+    }
+    .d-flex.d-lg-none {
+      display: flex;
+    }
+    .d-grid.d-lg-none {
+      display: grid;
+    }
+    .flex-column.flex-lg-row {
+      flex-direction: column;
+    }
+  }
+
+  @media (min-width: 1200px) and (width < 80rem) {
+    .d-none.d-xl-flex {
+      display: none;
+    }
+  }
+}

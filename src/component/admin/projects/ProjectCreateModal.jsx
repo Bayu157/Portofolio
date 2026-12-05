@@ -33,10 +33,10 @@ function ImageChoice({ image, active, onSelect }) {
     <button
       type="button"
       onClick={() => onSelect(image.path)}
-      className={`cursor-pointer overflow-hidden rounded-xl border text-left ${active ? 'border-blue-600 ring-2 ring-blue-600/30' : 'border-slate-200 hover-border-blue-300'}`}
+      className={`cursor-pointer overflow-hidden rounded-xl border text-start ${active ? 'border-blue-600 ring-2 ring-blue-600/30' : 'border-slate-200 hover-border-blue-300'}`}
     >
-      {src ? <img src={src} alt={image.original_name || image.name} className="h-24 w-full object-cover" /> : <div className="flex h-24 items-center justify-center bg-slate-50 text-slate-500"><Icon name="image" /></div>}
-      <span className="block truncate px-2 py-1.5 text-[11px] font-medium text-slate-700">{image.original_name || image.name}</span>
+      {src ? <img src={src} alt={image.original_name || image.name} className="h-24 w-100 object-cover" /> : <div className="d-flex h-24 align-items-center justify-content-center bg-slate-50 text-slate-500"><Icon name="image" /></div>}
+      <span className="d-block text-truncate px-2 py-1.5 text-[11px] fw-medium text-slate-700">{image.original_name || image.name}</span>
     </button>
   );
 }
@@ -44,23 +44,23 @@ function ImageChoice({ image, active, onSelect }) {
 function ImagePickerModal({ open, value, images, onClose, onSelect }) {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center p-4" role="dialog" aria-modal="true">
-      <button type="button" aria-label="Tutup" className="cursor-pointer fixed inset-0 bg-slate-900/45 backdrop-blur-md" onClick={onClose} />
-      <div className="relative flex max-h-[70vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
-        <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-4">
+    <div className="position-fixed inset-0 z-[80] d-flex align-items-center justify-content-center p-4" role="dialog" aria-modal="true">
+      <button type="button" aria-label="Tutup" className="cursor-pointer position-fixed inset-0 bg-slate-900/45 backdrop-blur-md" onClick={onClose} />
+      <div className="position-relative d-flex max-h-[70vh] w-100 max-w-2xl flex-column overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
+        <div className="d-flex align-items-start justify-content-between gap-3 border-b border-slate-100 px-5 py-4">
           <div>
-            <h3 className="text-base font-bold text-slate-800">Pilih Gambar</h3>
+            <h3 className="text-base fw-bold text-slate-800">Pilih Gambar</h3>
             <p className="text-[11px] text-slate-500">Gambar diambil dari media yang sudah diunggah.</p>
           </div>
-          <button type="button" onClick={onClose} className="cursor-pointer flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover-bg-slate-100">
+          <button type="button" onClick={onClose} className="cursor-pointer d-flex h-8 w-8 align-items-center justify-content-center rounded-lg text-slate-400 hover-bg-slate-100">
             <Icon name="close" className="text-[18px]" />
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto p-4">
+        <div className="min-h-0 flex-fill overflow-y-auto p-4">
           {images.length === 0 ? (
             <p className="py-10 text-center text-sm text-slate-500">Belum ada gambar di media.</p>
           ) : (
-            <div className="grid grid-cols-2 gap-3 sm-grid-cols-3">
+            <div className="d-grid grid-cols-2 gap-3 sm-grid-cols-3">
               {images.map((image) => (
                 <ImageChoice key={image.id} image={image} active={image.path === value} onSelect={onSelect} />
               ))}
@@ -160,7 +160,7 @@ export default function ProjectCreateModal({ open, onClose, onCreated }) {
               required
             />
           </div>
-          <div className="grid gap-3 sm-grid-cols-2">
+          <div className="d-grid gap-3 sm-grid-cols-2">
             <div>
               <label className={labelClass}>Badge</label>
               <input value={form.badge} onChange={(event) => setField('badge', event.target.value)} className={inputClass} placeholder="In Development" />
@@ -179,11 +179,11 @@ export default function ProjectCreateModal({ open, onClose, onCreated }) {
           </div>
           <div>
             <label className={labelClass}>Gambar</label>
-            <button type="button" onClick={() => setImageOpen(true)} className="cursor-pointer mt-1 flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 text-left text-slate-800">
-              <span className="truncate text-xs">{form.imageUrl ? 'Gambar dipilih' : <span className="text-slate-400">Pilih gambar dari media...</span>}</span>
-              <Icon name="expand_more" className="shrink-0 text-[16px] text-slate-400" />
+            <button type="button" onClick={() => setImageOpen(true)} className="cursor-pointer mt-1 d-flex h-10 w-100 align-items-center justify-content-between gap-2 rounded-lg border border-slate-200 bg-white px-3 text-start text-slate-800">
+              <span className="text-truncate text-xs">{form.imageUrl ? 'Gambar dipilih' : <span className="text-slate-400">Pilih gambar dari media...</span>}</span>
+              <Icon name="expand_more" className="flex-shrink-0 text-[16px] text-slate-400" />
             </button>
-            {preview ? <img src={preview} alt="" className="mt-2 h-28 w-full rounded-lg border border-slate-200 object-contain" /> : null}
+            {preview ? <img src={preview} alt="" className="mt-2 h-28 w-100 rounded-lg border border-slate-200 object-contain" /> : null}
           </div>
           <LinkKindToggle
             value={form.detailTarget}
@@ -225,7 +225,7 @@ export default function ProjectCreateModal({ open, onClose, onCreated }) {
           <div className="space-y-2">
             <span className={labelClass}>Tag</span>
             {form.tags.map((tag, index) => (
-              <div key={index} className="grid grid-cols-[1fr_1fr_auto] gap-2">
+              <div key={index} className="d-grid grid-cols-[1fr_1fr_auto] gap-2">
                 <input
                   value={tag.name}
                   onChange={(event) => setField('tags', form.tags.map((item, itemIndex) => (itemIndex === index ? { ...item, name: event.target.value } : item)))}
@@ -238,12 +238,12 @@ export default function ProjectCreateModal({ open, onClose, onCreated }) {
                   className={inputClass}
                   placeholder="javascript"
                 />
-                <button type="button" onClick={() => setField('tags', form.tags.filter((_, itemIndex) => itemIndex !== index))} className="cursor-pointer rounded-lg border border-slate-200 px-3 text-xs font-medium text-slate-600 hover-bg-slate-100">
+                <button type="button" onClick={() => setField('tags', form.tags.filter((_, itemIndex) => itemIndex !== index))} className="cursor-pointer rounded-lg border border-slate-200 px-3 text-xs fw-medium text-slate-600 hover-bg-slate-100">
                   Hapus
                 </button>
               </div>
             ))}
-            <button type="button" onClick={() => setField('tags', [...form.tags, { name: '', icon: '' }])} className="cursor-pointer rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 hover-bg-slate-100">
+            <button type="button" onClick={() => setField('tags', [...form.tags, { name: '', icon: '' }])} className="cursor-pointer rounded-lg border border-slate-200 px-3 py-2 text-xs fw-medium text-slate-700 hover-bg-slate-100">
               Tambah tag
             </button>
           </div>

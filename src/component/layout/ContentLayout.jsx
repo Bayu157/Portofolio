@@ -32,25 +32,25 @@ export default function ContentLayout({
     <ContentLayoutContext.Provider value={true}>
       <main
         className={[
-          'relative min-h-screen w-full max-w-full overflow-x-clip bg-transparent font-sans text-neutral-900 antialiased selection-bg-neutral-900 selection-text-white',
+          'position-relative min-vh-100 w-100 mw-100 overflow-x-clip bg-transparent font-sans text-neutral-900 antialiased selection-bg-neutral-900 selection-text-white',
           homeDots ? 'has-home-dots' : '',
           className,
         ].filter(Boolean).join(' ')}
       >
         {homeDots ? <div className="home-hero-dots" aria-hidden="true" /> : null}
-        <div className="relative z-10 flex min-h-screen w-full min-w-0 flex-col">
+        <div className="position-relative z-10 d-flex min-vh-100 w-100 min-w-0 flex-column">
           {pageHeader}
-          <div className="h-20 shrink-0" aria-hidden="true" />
-          <div className={desktopZoom ? 'page-desktop-zoom flex min-h-0 min-w-0 flex-1 flex-col' : 'flex min-h-0 min-w-0 flex-1 flex-col'}>
-          <div className={['mx-auto flex w-full min-w-0 flex-1 flex-col', paddingClass, withAside ? 'md-min-h-[calc(100vh-4rem)] md-flex-row md-items-start' : '', maxWidth].filter(Boolean).join(' ')}>
+          <div className="h-20 flex-shrink-0" aria-hidden="true" />
+          <div className={desktopZoom ? 'page-desktop-zoom d-flex min-h-0 min-w-0 flex-fill flex-column' : 'd-flex min-h-0 min-w-0 flex-fill flex-column'}>
+          <div className={['mx-auto d-flex w-100 min-w-0 flex-fill flex-column', paddingClass, withAside ? 'md-min-h-[calc(100vh-4rem)] flex-md-row align-items-md-start' : '', maxWidth].filter(Boolean).join(' ')}>
             {withAside ? (
-              <aside className="w-full shrink-0 md-sticky md-top-16 md-z-20 md-h-[calc(100vh-4rem)] md-w-[24%] md-overflow-hidden">
-                <div className="md-hidden">{stackedHero}</div>
-                <div className="hidden h-full md-block">{panelHero}</div>
+              <aside className="w-100 flex-shrink-0 md-sticky md-top-16 md-z-20 md-h-[calc(100vh-4rem)] md-w-[24%] md-overflow-hidden">
+                <div className="d-md-none">{stackedHero}</div>
+                <div className="d-none h-100 d-md-block">{panelHero}</div>
               </aside>
             ) : null}
-            <div className={['min-w-0 w-full max-w-full flex-1', contentClass, withAside ? 'md-pl-12' : ''].filter(Boolean).join(' ')}>
-              <div className={['mx-auto flex w-full min-w-0 max-w-full flex-col gap-20 pb-16 md-pb-0', topClass, innerClassName].filter(Boolean).join(' ')}>
+            <div className={['min-w-0 w-100 mw-100 flex-fill', contentClass, withAside ? 'md-pl-12' : ''].filter(Boolean).join(' ')}>
+              <div className={['mx-auto d-flex w-100 min-w-0 mw-100 flex-column gap-20 pb-16 md-pb-0', topClass, innerClassName].filter(Boolean).join(' ')}>
                 {children}
               </div>
             </div>

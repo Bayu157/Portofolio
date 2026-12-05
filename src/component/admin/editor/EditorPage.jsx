@@ -45,7 +45,7 @@ function EditorScreen({ slug }) {
 
   if (!ready) {
     return (
-      <div className="cms-admin flex min-h-screen items-center justify-center bg-[#f8fafc] text-sm text-slate-500">
+      <div className="cms-admin d-flex min-vh-100 align-items-center justify-content-center bg-[#f8fafc] text-sm text-slate-500">
         Memuat halaman...
       </div>
     );
@@ -65,7 +65,7 @@ function EditorScreen({ slug }) {
 
   if (loadError || !page || page.deleted_at) {
     return (
-      <div className="cms-admin min-h-screen bg-[#f8fafc]">
+      <div className="cms-admin min-vh-100 bg-[#f8fafc]">
         <NotFoundPage message={loadError?.message} actionHref="/admin/halaman" actionLabel="Kembali ke daftar" />
       </div>
     );
@@ -93,7 +93,7 @@ function EditorScreen({ slug }) {
   };
 
   return (
-    <div className="cms-admin fixed inset-0 z-50 flex flex-col overflow-hidden bg-[#f8fafc] text-slate-900">
+    <div className="cms-admin position-fixed inset-0 z-50 d-flex flex-column overflow-hidden bg-[#f8fafc] text-slate-900">
       <EditorCanvas
         config={puckConfig}
         data={normalizePuckData(page.puck_data, page.title)}

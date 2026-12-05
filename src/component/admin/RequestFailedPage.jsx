@@ -35,24 +35,24 @@ export default function RequestFailedPage({
   };
 
   const body = (
-    <section className="mx-auto flex w-full max-w-md flex-col items-center justify-center px-6 py-16 text-center">
-      <div className="relative mb-6">
-        <div className="absolute inset-0 rounded-full bg-red-100 opacity-70 blur-xl" aria-hidden="true" />
-        <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-red-200 bg-white text-red-600 shadow-sm">
+    <section className="mx-auto d-flex w-100 max-w-md flex-column align-items-center justify-content-center px-6 py-16 text-center">
+      <div className="position-relative mb-6">
+        <div className="position-absolute inset-0 rounded-full bg-red-100 opacity-70 blur-xl" aria-hidden="true" />
+        <div className="position-relative d-flex h-16 w-16 align-items-center justify-content-center rounded-2xl border border-red-200 bg-white text-red-600 shadow-sm">
           <Icon name={info.icon} className="text-[32px]" />
         </div>
       </div>
 
-      <h1 className="text-xl font-bold tracking-tight text-slate-900">{info.title}</h1>
+      <h1 className="text-xl fw-bold tracking-tight text-slate-900">{info.title}</h1>
       <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-600">{info.hint}</p>
 
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <div className="mt-8 d-flex flex-wrap align-items-center justify-content-center gap-3">
         {onRetry ? (
           <button
             type="button"
             onClick={retry}
             disabled={retrying}
-            className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-sm shadow-slate-900/20 hover-bg-slate-800 disabled-opacity-60"
+            className="cursor-pointer d-inline-flex align-items-center justify-content-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm fw-medium text-white shadow-sm shadow-slate-900/20 hover-bg-slate-800 disabled-opacity-60"
           >
             <Icon name="refresh" className={`text-[18px] ${retrying ? 'animate-spin' : ''}`} />
             {retrying ? 'Memuat...' : 'Refresh'}
@@ -61,7 +61,7 @@ export default function RequestFailedPage({
         {backTo ? (
           <Link
             to={backTo}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover-bg-slate-50"
+            className="d-inline-flex align-items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm fw-medium text-slate-700 hover-bg-slate-50"
           >
             <Icon name="arrow_back" className="text-[18px]" />
             {backLabel}
@@ -73,14 +73,14 @@ export default function RequestFailedPage({
 
   if (fullScreen) {
     return (
-      <div className="cms-admin flex min-h-screen items-center justify-center bg-[#f8fafc] text-slate-900">
+      <div className="cms-admin d-flex min-vh-100 align-items-center justify-content-center bg-[#f8fafc] text-slate-900">
         {body}
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-[calc(100vh-8rem)] w-full items-center justify-center">
+    <div className="d-flex min-h-[calc(100vh-8rem)] w-100 align-items-center justify-content-center">
       {body}
     </div>
   );

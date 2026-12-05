@@ -23,7 +23,7 @@ export const headerPuckConfig = {
     fields: {
       title: { type: 'text', label: 'Judul editor' },
     },
-    render: ({ children }) => <div className="min-h-screen bg-[#0a0a0a]">{children}</div>,
+    render: ({ children }) => <div className="min-vh-100 bg-[#0a0a0a]">{children}</div>,
   },
   components: {
     SiteHeader: {

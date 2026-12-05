@@ -8,12 +8,12 @@ export default function Pagination({
   const startPage = Math.floor((currentPage - 1) / safeVisiblePages) * safeVisiblePages + 1;
   const endPage = Math.min(startPage + safeVisiblePages - 1, totalPages);
   const pages = Array.from({ length: Math.max(0, endPage - startPage + 1) }, (_, index) => startPage + index);
-  const idle = 'flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-neutral-200 bg-white text-sm text-neutral-700 hover-border-neutral-300 hover-bg-neutral-50 dark-border-white/10 dark-bg-white/5 dark-text-white dark-hover-border-white/20 dark-hover-bg-white/10 dark-hover-text-white';
-  const active = 'flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-neutral-900 bg-neutral-900 text-sm font-semibold text-white dark-border-zinc-100 dark-bg-zinc-100 dark-text-zinc-950';
-  const arrow = 'flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-800 hover-border-neutral-300 hover-bg-neutral-50 disabled-cursor-not-allowed disabled-opacity-40 dark-border-white/10 dark-bg-white/5 dark-text-white dark-hover-border-white/20 dark-hover-bg-white/10 dark-hover-text-white';
+  const idle = 'd-flex h-9 w-9 flex-shrink-0 cursor-pointer align-items-center justify-content-center rounded-lg border border-neutral-200 bg-white text-sm text-neutral-700 hover-border-neutral-300 hover-bg-neutral-50 dark-border-white/10 dark-bg-white/5 dark-text-white dark-hover-border-white/20 dark-hover-bg-white/10 dark-hover-text-white';
+  const active = 'd-flex h-9 w-9 flex-shrink-0 cursor-pointer align-items-center justify-content-center rounded-lg border border-neutral-900 bg-neutral-900 text-sm fw-semibold text-white dark-border-zinc-100 dark-bg-zinc-100 dark-text-zinc-950';
+  const arrow = 'd-flex h-9 w-9 flex-shrink-0 cursor-pointer align-items-center justify-content-center rounded-lg border border-neutral-200 bg-white text-neutral-800 hover-border-neutral-300 hover-bg-neutral-50 disabled-cursor-not-allowed disabled-opacity-40 dark-border-white/10 dark-bg-white/5 dark-text-white dark-hover-border-white/20 dark-hover-bg-white/10 dark-hover-text-white';
 
   return (
-    <div className="mt-2 flex flex-nowrap items-center justify-center gap-1.5 px-1 pb-8 md-mt-4">
+    <div className="mt-2 d-flex flex-nowrap align-items-center justify-content-center gap-1.5 px-1 pb-8 md-mt-4">
       <button type="button" onClick={() => setCurrentPage(Math.max(1, currentPage - 1))} disabled={currentPage === 1} className={arrow} aria-label="Halaman sebelumnya">
         <span className="material-symbols-outlined text-[18px]">chevron_left</span>
       </button>

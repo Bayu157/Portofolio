@@ -19,20 +19,20 @@ export default function ActionFailModal({
 
   return (
     <Modal open={open} onClose={onClose}>
-      <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600">
+      <div className="d-flex align-items-start gap-3">
+        <div className="d-flex h-10 w-10 flex-shrink-0 align-items-center justify-content-center rounded-full bg-red-100 text-red-600">
           <Icon name="error" className="text-[22px]" />
         </div>
         <div className="min-w-0">
-          <h3 className="text-base font-bold text-slate-800">Gagal {verb} {areaLabel}</h3>
+          <h3 className="text-base fw-bold text-slate-800">Gagal {verb} {areaLabel}</h3>
           <p className="mt-1 text-xs leading-relaxed text-slate-500">Aksi pada {areaLabel} gagal dijalankan. Perubahan belum diterapkan.</p>
           {message ? (
             <p className="mt-2 rounded-lg border border-red-100 bg-red-50 px-3 py-2 text-[11px] leading-relaxed text-red-800">{message}</p>
           ) : null}
         </div>
       </div>
-      <div className="mt-6 flex justify-end">
-        <button type="button" onClick={onClose} className="cursor-pointer rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white">Tutup</button>
+      <div className="mt-6 d-flex justify-content-end">
+        <button type="button" onClick={onClose} className="cursor-pointer rounded-xl bg-slate-900 px-4 py-2 text-xs fw-semibold text-white">Tutup</button>
       </div>
     </Modal>
   );

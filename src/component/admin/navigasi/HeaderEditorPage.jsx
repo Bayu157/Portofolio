@@ -29,19 +29,19 @@ function EditorBar() {
   };
 
   return (
-    <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-slate-200/90 bg-white px-5">
-      <button type="button" onClick={() => navigate('/admin/navigasi')} className="cursor-pointer inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover-text-blue-700">
+    <header className="d-flex h-16 flex-shrink-0 align-items-center justify-content-between gap-4 border-b border-slate-200/90 bg-white px-5">
+      <button type="button" onClick={() => navigate('/admin/navigasi')} className="cursor-pointer d-inline-flex align-items-center gap-1 text-xs fw-medium text-slate-500 hover-text-blue-700">
         <Icon name="arrow_back" className="text-[16px]" />
         Kembali ke Navigasi
       </button>
       <div className="min-w-0 text-center">
-        <p className="truncate text-sm font-semibold text-slate-900">Tampilan Header</p>
+        <p className="text-truncate text-sm fw-semibold text-slate-900">Tampilan Header</p>
         <p className="font-mono text-[11px] text-slate-400">header</p>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="d-flex align-items-center gap-2">
         {error ? <span className="text-xs text-red-600">{error}</span> : null}
         {notice ? <span className="text-xs text-blue-700">{notice}</span> : null}
-        <button type="button" onClick={save} className="cursor-pointer rounded-xl bg-blue-600 px-3 py-2 text-xs font-semibold text-white">
+        <button type="button" onClick={save} className="cursor-pointer rounded-xl bg-blue-600 px-3 py-2 text-xs fw-semibold text-white">
           Simpan Tampilan
         </button>
       </div>
@@ -84,11 +84,11 @@ export default function HeaderEditorPage() {
   }
 
   if (!initial) {
-    return <div className="cms-admin flex h-screen items-center justify-center bg-[#f8fafc] text-sm text-slate-500">Memuat header...</div>;
+    return <div className="cms-admin d-flex vh-100 align-items-center justify-content-center bg-[#f8fafc] text-sm text-slate-500">Memuat header...</div>;
   }
 
   return (
-    <div className="cms-admin h-screen bg-[#f8fafc] text-slate-900">
+    <div className="cms-admin vh-100 bg-[#f8fafc] text-slate-900">
       <Puck
         config={headerPuckConfig}
         data={initial}

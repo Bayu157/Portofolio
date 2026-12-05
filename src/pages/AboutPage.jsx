@@ -17,7 +17,7 @@ const ACHIEVEMENTS = [
 ];
 
 function ItemList({ children }) {
-  return <ul className="flex flex-col divide-y divide-neutral-200/80 dark-divide-white/10">{children}</ul>;
+  return <ul className="d-flex flex-column divide-y divide-neutral-200/80 dark-divide-white/10">{children}</ul>;
 }
 
 function TabContent({ tab }) {
@@ -34,7 +34,7 @@ function TabContent({ tab }) {
   }
   if (tab === 'experience') {
     return (
-      <ul className="flex flex-col gap-4">
+      <ul className="d-flex flex-column gap-4">
         {experienceData.map((item) => (
           <li key={item.id} className="card-surface rounded-lg p-4 sm-p-5">
             <TimelineCard data={item} accordion />
@@ -46,12 +46,12 @@ function TabContent({ tab }) {
   return (
     <ItemList>
       {ACHIEVEMENTS.map((item) => (
-        <li key={item.title} className="flex gap-4 py-5 first-pt-0 last-pb-0">
-          <span className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-neutral-200 dark-border-white/10 bg-neutral-100 dark-bg-white/10 text-neutral-900 dark-text-zinc-100">
+        <li key={item.title} className="d-flex gap-4 py-5 first-pt-0 last-pb-0">
+          <span className="mt-0.5 d-flex h-12 w-12 flex-shrink-0 align-items-center justify-content-center rounded-lg border border-neutral-200 dark-border-white/10 bg-neutral-100 dark-bg-white/10 text-neutral-900 dark-text-zinc-100">
             <span className="material-symbols-outlined text-[22px]">{item.icon}</span>
           </span>
           <div>
-            <h3 className="text-base font-bold leading-snug text-neutral-900 dark-text-zinc-100">{item.title}</h3>
+            <h3 className="text-base fw-bold leading-snug text-neutral-900 dark-text-zinc-100">{item.title}</h3>
             <p className="mt-1 text-sm leading-relaxed text-neutral-600 dark-text-zinc-400">{item.detail}</p>
           </div>
         </li>
@@ -84,8 +84,8 @@ export function AboutTabs({ counts, panels }) {
 
   return (
     <section className="mt-10 md-mt-16">
-      <div role="tablist" aria-label="Riwayat" className="hidden gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md-flex md-justify-center">
-        <div ref={bar} className="flex w-max gap-2 md-w-fit">
+      <div role="tablist" aria-label="Riwayat" className="d-none gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden d-md-flex justify-content-md-center">
+        <div ref={bar} className="d-flex w-max gap-2 md-w-fit">
           {tabs.map((tab, index) => {
             const selected = tab.id === active;
             return (
@@ -99,7 +99,7 @@ export function AboutTabs({ counts, panels }) {
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActive(tab.id)}
                 onKeyDown={(event) => onTabKey(event, index)}
-                className={`inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-2 text-sm font-semibold ${selected ? 'border-neutral-900 bg-neutral-100 text-neutral-950 dark-border-zinc-100 dark-bg-white/10 dark-text-zinc-50' : 'border-neutral-200 bg-white text-neutral-600 dark-border-white/10 dark-bg-zinc-900 dark-text-zinc-300'}`}
+                className={`d-inline-flex flex-shrink-0 cursor-pointer align-items-center gap-2 text-nowrap rounded-lg border px-3 py-2 text-sm fw-semibold ${selected ? 'border-neutral-900 bg-neutral-100 text-neutral-950 dark-border-zinc-100 dark-bg-white/10 dark-text-zinc-50' : 'border-neutral-200 bg-white text-neutral-600 dark-border-white/10 dark-bg-zinc-900 dark-text-zinc-300'}`}
               >
                 <span className="material-symbols-outlined text-[18px]">{tab.icon}</span>
                 <span>{tab.label}</span>
@@ -108,14 +108,14 @@ export function AboutTabs({ counts, panels }) {
           })}
         </div>
       </div>
-      <div className="mt-6 flex flex-col gap-8">
+      <div className="mt-6 d-flex flex-column gap-8">
         {tabs.map((tab) => {
           const content = panels?.[tab.id] || <TabContent tab={tab.id} />;
           return (
-            <section key={tab.id} className={active === tab.id ? 'block' : 'block md-hidden'}>
-              <div className="mb-3 flex items-center gap-2 md-hidden">
+            <section key={tab.id} className={active === tab.id ? 'd-block' : 'd-block d-md-none'}>
+              <div className="mb-3 d-flex align-items-center gap-2 d-md-none">
                 <span className="material-symbols-outlined text-[18px] text-neutral-700 dark-text-zinc-300">{tab.icon}</span>
-                <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-800 dark-text-zinc-200">{tab.label}</h3>
+                <h3 className="text-xs fw-semibold text-uppercase tracking-[0.18em] text-neutral-800 dark-text-zinc-200">{tab.label}</h3>
               </div>
               <div className={!panels && tab.id !== 'experience' ? 'rounded-lg border border-neutral-200 bg-white p-4 dark-border-white/10 dark-bg-zinc-900' : ''}>
                 {content}
@@ -130,14 +130,14 @@ export function AboutTabs({ counts, panels }) {
 
 export function AboutIntro({ paragraphs = ABOUT_COPY }) {
   return (
-    <div className="card-surface flex flex-col gap-5 rounded-lg p-5 sm-p-8 md-p-10">
-      <h1 className="inline-flex w-fit items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-700 dark-border-white/10 dark-bg-zinc-900 dark-text-zinc-300">
+    <div className="card-surface d-flex flex-column gap-5 rounded-lg p-5 sm-p-8 md-p-10">
+      <h1 className="d-inline-flex w-fit align-items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 py-1 text-[11px] fw-semibold text-uppercase tracking-[0.2em] text-neutral-700 dark-border-white/10 dark-bg-zinc-900 dark-text-zinc-300">
         <span className="material-symbols-outlined text-[14px]">person</span>
         About Me
       </h1>
-      <div className="flex w-full max-w-3xl flex-col gap-4">
+      <div className="d-flex w-100 max-w-3xl flex-column gap-4">
         {paragraphs.map((paragraph) => (
-          <p key={paragraph} className="w-full text-justify text-sm leading-relaxed text-neutral-600 sm-text-base dark-text-zinc-400">{paragraph}</p>
+          <p key={paragraph} className="w-100 text-justify text-sm leading-relaxed text-neutral-600 sm-text-base dark-text-zinc-400">{paragraph}</p>
         ))}
       </div>
     </div>
@@ -147,9 +147,9 @@ export function AboutIntro({ paragraphs = ABOUT_COPY }) {
 export function AboutSkills({ items = techCategories }) {
   return (
     <div>
-      <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500 dark-text-zinc-400">Skills</h2>
+      <h2 className="mb-4 text-xs fw-semibold text-uppercase tracking-[0.2em] text-neutral-500 dark-text-zinc-400">Skills</h2>
       <MobileSnap items={items} renderItem={(category) => <TechStackCard category={category} />} />
-      <div className="hidden gap-4 md-grid md-grid-cols-3">
+      <div className="d-none gap-4 d-md-grid md-grid-cols-3">
         {items.map((category) => (
           <TechStackCard key={category.id || category.title} category={category} />
         ))}
@@ -161,7 +161,7 @@ export function AboutSkills({ items = techCategories }) {
 export function AboutContent() {
   return (
     <>
-      <section className="flex flex-col gap-8 pt-8 md-pt-14">
+      <section className="d-flex flex-column gap-8 pt-8 md-pt-14">
         <AboutIntro />
         <AboutSkills />
       </section>

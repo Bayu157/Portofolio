@@ -1,6 +1,7 @@
-/* Bootstrap first; frozen utilities keep existing class names without the Tailwind engine. */
+/* Bootstrap layout utilities in JSX; leftover color/spacing stay in utilities-compat. */
 @layer bootstrap, preflight, properties, theme, utilities;
 
 @import "bootstrap/dist/css/bootstrap.min.css" layer(bootstrap);
 @import "./preflight.css" layer(preflight);
 @import "./utilities-compat.css";
+@import "./bootstrap-breakpoints.css";

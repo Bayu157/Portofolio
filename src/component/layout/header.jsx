@@ -36,7 +36,7 @@ function Chevron({ open }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      className={`h-3 w-3 shrink-0 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+      className={`h-3 w-3 flex-shrink-0 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
@@ -77,6 +77,7 @@ export const Header = ({ embedded = false, items, brand = 'Bayu' }) => {
   const toggleTheme = () => {
     const next = !document.documentElement.classList.contains('dark');
     document.documentElement.classList.toggle('dark', next);
+    document.documentElement.setAttribute('data-bs-theme', next ? 'dark' : 'light');
     localStorage.setItem('theme', next ? 'dark' : 'light');
     setDark(next);
   };
@@ -91,23 +92,23 @@ export const Header = ({ embedded = false, items, brand = 'Bayu' }) => {
     dropdownTimeoutRef.current = setTimeout(() => setActiveDropdown(null), 250);
   };
 
-  const position = embedded ? 'relative' : 'fixed inset-x-0 top-0';
+  const position = embedded ? 'position-relative' : 'position-fixed inset-x-0 top-0';
 
   return (
-    <header className={`${position} z-50 w-full min-w-0`}>
-      <div className="h-20 w-full border-b border-neutral-200/70 bg-white/92 backdrop-blur-md dark-border-white/10 dark-bg-[#12141b]/92">
-      <nav className="relative mx-auto flex h-20 max-w-7xl items-center px-4 md-px-8">
-        <a href="/" aria-label={brand} className="z-10 shrink-0 text-lg font-bold tracking-tight text-neutral-950 dark-text-zinc-50">
+    <header className={`${position} z-50 w-100 min-w-0`}>
+      <div className="h-20 w-100 border-b border-neutral-200/70 bg-white/92 backdrop-blur-md dark-border-white/10 dark-bg-[#12141b]/92">
+      <nav className="position-relative mx-auto d-flex h-20 max-w-7xl align-items-center px-4 md-px-8">
+        <a href="/" aria-label={brand} className="z-10 flex-shrink-0 text-lg fw-bold tracking-tight text-neutral-950 dark-text-zinc-50">
           {brand}
         </a>
-        <div className="absolute left-1/2 hidden -translate-x-1/2 items-center justify-center gap-6 md-flex">
+        <div className="position-absolute left-1/2 d-none -translate-x-1/2 align-items-center justify-content-center gap-6 d-md-flex">
           {navItems.map((item) => {
             if (item.type === 'link') {
               return (
                 <NavAnchor
                   key={item.key}
                   href={item.href}
-                  className="relative text-sm font-semibold tracking-tight text-neutral-800 dark-text-zinc-200 transition-colors duration-300 after-absolute after--bottom-1.5 after-left-0 after-h-[2px] after-w-full after-origin-left after-scale-x-0 after-rounded-lg after-bg-neutral-900 dark-after-bg-zinc-100 after-transition-transform after-duration-300 after-ease-out after-content-[''] hover-text-neutral-950 dark-hover-text-white hover-after-scale-x-100"
+                  className="position-relative text-sm fw-semibold tracking-tight text-neutral-800 dark-text-zinc-200 transition-colors duration-300 after-absolute after--bottom-1.5 after-left-0 after-h-[2px] after-w-full after-origin-left after-scale-x-0 after-rounded-lg after-bg-neutral-900 dark-after-bg-zinc-100 after-transition-transform after-duration-300 after-ease-out after-content-[''] hover-text-neutral-950 dark-hover-text-white hover-after-scale-x-100"
                 >
                   {item.label}
                 </NavAnchor>
@@ -117,14 +118,14 @@ export const Header = ({ embedded = false, items, brand = 'Bayu' }) => {
             return (
               <div
                 key={item.key}
-                className="relative py-3"
+                className="position-relative py-3"
                 onMouseEnter={() => openDropdown(item.key)}
                 onMouseLeave={closeDropdown}
               >
                 <button
                   type="button"
                   onClick={() => setActiveDropdown((current) => (current === item.key ? null : item.key))}
-                  className="cursor-pointer flex items-center gap-1.5 text-sm font-semibold tracking-tight text-neutral-800 dark-text-zinc-200 transition-colors hover-text-neutral-950 dark-hover-text-white"
+                  className="cursor-pointer d-flex align-items-center gap-1.5 text-sm fw-semibold tracking-tight text-neutral-800 dark-text-zinc-200 transition-colors hover-text-neutral-950 dark-hover-text-white"
                 >
                   <span>{item.label}</span>
                   <Chevron open={activeDropdown === item.key} />
@@ -136,7 +137,7 @@ export const Header = ({ embedded = false, items, brand = 'Bayu' }) => {
 
         {activeDropdown ? (
           <div
-            className="absolute left-1/2 top-full z-50 hidden w-full -translate-x-1/2 pt-1 md-block"
+            className="position-absolute left-1/2 top-full z-50 d-none w-100 -translate-x-1/2 pt-1 d-md-block"
             onMouseEnter={() => openDropdown(activeDropdown)}
             onMouseLeave={closeDropdown}
           >
@@ -147,7 +148,7 @@ export const Header = ({ embedded = false, items, brand = 'Bayu' }) => {
           type="button"
           onClick={toggleTheme}
           aria-label={dark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
-          className="cursor-pointer ml-auto flex h-10 w-10 items-center justify-center rounded-lg text-neutral-800 dark-text-zinc-200 hover-bg-neutral-100 dark-text-zinc-100 dark-hover-bg-white/10"
+          className="cursor-pointer ms-auto d-flex h-10 w-10 align-items-center justify-content-center rounded-lg text-neutral-800 dark-text-zinc-200 hover-bg-neutral-100 dark-text-zinc-100 dark-hover-bg-white/10"
         >
           <span className="material-symbols-outlined text-[22px]">{dark ? 'light_mode' : 'dark_mode'}</span>
         </button>

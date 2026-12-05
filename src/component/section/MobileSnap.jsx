@@ -52,7 +52,7 @@ export function SnapDots({ rootRef }) {
   if (count < 2) return null;
 
   return (
-    <div className="mt-4 flex justify-center gap-2 md-hidden">
+    <div className="mt-4 d-flex justify-content-center gap-2 d-md-none">
       {Array.from({ length: count }, (_, index) => (
         <button
           key={index}
@@ -97,20 +97,20 @@ export function MobileSnap({ items, renderItem }) {
   if (slides.length === 0) return null;
 
   return (
-    <div className="md-hidden">
+    <div className="d-md-none">
       <div
         ref={scrollerRef}
         onScroll={onScroll}
-        className="flex flex-nowrap gap-4 overflow-x-auto overflow-y-hidden scroll-smooth snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+        className="d-flex flex-nowrap gap-4 overflow-x-auto overflow-y-hidden scroll-smooth snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
       >
         {slides.map((item, index) => (
-          <div key={item.id || item.title || index} className="w-full min-w-full shrink-0 snap-start">
+          <div key={item.id || item.title || index} className="w-100 min-w-full flex-shrink-0 snap-start">
             {renderItem(item, index)}
           </div>
         ))}
       </div>
       {slides.length > 1 ? (
-        <div className="mt-4 flex justify-center gap-2">
+        <div className="mt-4 d-flex justify-content-center gap-2">
           {slides.map((item, index) => (
             <button
               key={item.id || item.title || index}

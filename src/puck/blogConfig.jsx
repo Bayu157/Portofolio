@@ -19,7 +19,7 @@ function DateField({ value, onChange }) {
       type="date"
       value={value || ''}
       onChange={(event) => onChange(event.target.value)}
-      className="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs text-slate-700"
+      className="w-100 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs text-slate-700"
     />
   );
 }
@@ -33,7 +33,7 @@ function BlogParagraph({ paragraf }) {
   const published = useContext(PageMotion);
   if (!text.trim()) {
     if (published) return null;
-    return <p className="max-w-full wrap-anywhere break-words text-base font-normal leading-relaxed text-neutral-400 md-text-lg">Tulis paragraf di sini.</p>;
+    return <p className="mw-100 wrap-anywhere break-words text-base fw-normal leading-relaxed text-neutral-400 md-text-lg">Tulis paragraf di sini.</p>;
   }
   return <ParagraphArticle data={{ paragraf: text }} />;
 }
@@ -48,7 +48,7 @@ function BlogImage({ image, alt, caption }) {
   if (!src) {
     if (published) return null;
     return (
-      <div className="mb-8 flex h-48 w-full items-center justify-center rounded-lg border border-dashed border-neutral-300 text-sm text-neutral-600 dark-border-white/15 dark-text-zinc-400">
+      <div className="mb-8 d-flex h-48 w-100 align-items-center justify-content-center rounded-lg border border-dashed border-neutral-300 text-sm text-neutral-600 dark-border-white/15 dark-text-zinc-400">
         Pilih gambar
       </div>
     );
@@ -68,7 +68,7 @@ function BlogList({ style, items }) {
   const numbered = style === 'number';
   const Tag = numbered ? 'ol' : 'ul';
   return (
-    <Tag className={`min-w-0 max-w-full space-y-1.5 pl-6 text-base leading-relaxed wrap-anywhere break-words text-neutral-800 marker-text-neutral-500 dark-text-white dark-marker-text-white md-text-lg ${numbered ? 'list-decimal' : 'list-disc'}`}>
+    <Tag className={`min-w-0 mw-100 space-y-1.5 pl-6 text-base leading-relaxed wrap-anywhere break-words text-neutral-800 marker-text-neutral-500 dark-text-white dark-marker-text-white md-text-lg ${numbered ? 'list-decimal' : 'list-disc'}`}>
       {rows.map((text, index) => (
         <li key={`${index}-${text}`} className="min-w-0 wrap-anywhere break-words pl-1">{text}</li>
       ))}
@@ -82,19 +82,19 @@ function BlogCanvas({ title, date, children }) {
   const heading = title || 'Judul tulisan';
   return (
     <div ref={frame} className="bg-transparent px-5 pb-20 pt-2 text-neutral-900 dark-text-zinc-100 md-px-48 md-pb-12 md-pt-3">
-      <article className="flex min-w-0 max-w-full flex-col overflow-x-clip">
-        <h1 className="max-w-full wrap-anywhere break-words text-2xl font-bold leading-tight tracking-tight text-neutral-950 dark-text-zinc-50 sm-text-3xl md-text-4xl">{heading}</h1>
+      <article className="d-flex min-w-0 mw-100 flex-column overflow-x-clip">
+        <h1 className="mw-100 wrap-anywhere break-words text-2xl fw-bold leading-tight tracking-tight text-neutral-950 dark-text-zinc-50 sm-text-3xl md-text-4xl">{heading}</h1>
         <div className="mt-5 border-b border-neutral-300 pb-5 dark-border-white/15">
-          <p className="inline-flex items-center gap-1.5 text-xs uppercase tracking-tight text-neutral-800 dark-text-white sm-text-sm">
+          <p className="d-inline-flex align-items-center gap-1.5 text-xs text-uppercase tracking-tight text-neutral-800 dark-text-white sm-text-sm">
             <span className="material-symbols-outlined text-[16px]">calendar_month</span>
             {formatPostDate(date)}
           </p>
         </div>
-        <div className="mt-8 flex flex-col gap-8">
+        <div className="mt-8 d-flex flex-column gap-8">
           <ArticleCoverScope titles={[heading]}>
             {isValidElement(children)
               ? cloneElement(children, {
-                className: [children.props.className, 'flex min-w-0 max-w-full flex-col gap-8'].filter(Boolean).join(' '),
+                className: [children.props.className, 'd-flex min-w-0 mw-100 flex-column gap-8'].filter(Boolean).join(' '),
                 style: { ...children.props.style, height: 'auto' },
               })
               : children}

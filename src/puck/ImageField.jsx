@@ -42,13 +42,13 @@ export default function ImageField({ value, onChange }) {
   };
 
   return (
-    <div className="flex flex-col gap-2">
-      <label className={`flex cursor-pointer items-center justify-center rounded-lg border border-dashed border-slate-300 bg-slate-50 px-2 py-2 text-xs font-semibold text-slate-700 ${busy ? 'pointer-events-none opacity-70' : 'hover-bg-slate-100'}`}>
+    <div className="d-flex flex-column gap-2">
+      <label className={`d-flex cursor-pointer align-items-center justify-content-center rounded-lg border border-dashed border-slate-300 bg-slate-50 px-2 py-2 text-xs fw-semibold text-slate-700 ${busy ? 'pe-none opacity-70' : 'hover-bg-slate-100'}`}>
         {busy ? `Mengunggah ${progress}%` : 'Unggah gambar'}
         <input
           type="file"
           accept="image/*"
-          className="hidden"
+          className="d-none"
           disabled={busy}
           onChange={(event) => {
             const file = event.target.files?.[0];
@@ -59,14 +59,14 @@ export default function ImageField({ value, onChange }) {
       </label>
       {busy ? (
         <div className="h-1.5 overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
-          <div className="h-full rounded-full bg-blue-600 transition-[width] duration-150" style={{ width: `${progress}%` }} />
+          <div className="h-100 rounded-full bg-blue-600 transition-[width] duration-150" style={{ width: `${progress}%` }} />
         </div>
       ) : null}
       {error ? <p className="text-[11px] text-red-600">{error}</p> : null}
       <select
         value={images.some((item) => item.path === value) ? value : ''}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs text-slate-700"
+        className="w-100 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs text-slate-700"
       >
         <option value="">Pilih dari media</option>
         {images.map((item) => (
@@ -77,9 +77,9 @@ export default function ImageField({ value, onChange }) {
         value={value || ''}
         onChange={(event) => onChange(event.target.value)}
         placeholder="atau tempel URL gambar"
-        className="w-full rounded-lg border border-slate-200 px-2 py-1.5 text-xs text-slate-700"
+        className="w-100 rounded-lg border border-slate-200 px-2 py-1.5 text-xs text-slate-700"
       />
-      {preview ? <img src={preview} alt="" className="h-24 w-full rounded-lg border border-slate-200 object-cover" /> : null}
+      {preview ? <img src={preview} alt="" className="h-24 w-100 rounded-lg border border-slate-200 object-cover" /> : null}
     </div>
   );
 }

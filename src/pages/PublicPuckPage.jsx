@@ -41,11 +41,11 @@ export default function PublicPuckPage({ slug }) {
     if (page?.title) document.title = page.title;
   }, [page?.title]);
 
-  if (!ready) return <main className="min-h-screen" />;
+  if (!ready) return <main className="min-vh-100" />;
 
   if (missing || !hasPuckData(page?.puck_data)) {
     return (
-      <main className="min-h-screen">
+      <main className="min-vh-100">
         <NotFoundPage
           variant="empty"
           actionHref="/"

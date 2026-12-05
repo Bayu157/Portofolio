@@ -55,23 +55,23 @@ export default function BottomNav() {
   }, []);
 
   return (
-    <nav aria-label="Menu bawah" className="fixed inset-x-0 bottom-0 z-[70] border-t border-neutral-200 dark-border-white/10 bg-white dark-bg-zinc-900 md-hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
-      <ul className="flex h-16 w-full items-stretch">
+    <nav aria-label="Menu bawah" className="position-fixed inset-x-0 bottom-0 z-[70] border-t border-neutral-200 dark-border-white/10 bg-white dark-bg-zinc-900 d-md-none" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+      <ul className="d-flex h-16 w-100 align-items-stretch">
         {items.map((item) => {
           const href = item.href || '/';
           const active = location.pathname === href || (href !== '/' && location.pathname.startsWith(href));
           const external = isExternalHref(href);
           return (
-            <li key={item.key || href} className="min-w-0 flex-1">
+            <li key={item.key || href} className="min-w-0 flex-fill">
               <a
                 href={href}
                 target={external ? '_blank' : undefined}
                 rel={external ? 'noreferrer' : undefined}
                 aria-current={active ? 'page' : undefined}
-                className={`flex h-full flex-col items-center justify-center gap-0.5 ${active ? 'text-neutral-950 dark-text-zinc-50' : 'text-neutral-400 dark-text-zinc-500'}`}
+                className={`d-flex h-100 flex-column align-items-center justify-content-center gap-0.5 ${active ? 'text-neutral-950 dark-text-zinc-50' : 'text-neutral-400 dark-text-zinc-500'}`}
               >
                 <span className="material-symbols-outlined text-[22px]">{iconFor(item)}</span>
-                <span className={`truncate text-[10px] ${active ? 'font-semibold' : 'font-medium'}`}>{item.label}</span>
+                <span className={`text-truncate text-[10px] ${active ? 'fw-semibold' : 'fw-medium'}`}>{item.label}</span>
               </a>
             </li>
           );

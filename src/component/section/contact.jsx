@@ -51,7 +51,7 @@ function Alert({ tone, children }) {
 
 function Label({ children, required }) {
   return (
-    <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-800 dark-text-zinc-200">
+    <span className="text-[10px] fw-semibold text-uppercase tracking-[0.14em] text-neutral-800 dark-text-zinc-200">
       {children}
       {required ? <span className="ml-1 text-red-600">*</span> : null}
     </span>
@@ -72,12 +72,12 @@ function LocationMap() {
       target="_blank"
       rel="noreferrer"
       aria-label="Buka lokasi di Google Maps"
-      className="relative block h-[48vh] min-h-64 w-full flex-1 overflow-hidden rounded-lg bg-neutral-100 dark-bg-white/10 lg-h-auto lg-min-h-72"
+      className="position-relative d-block h-[48vh] min-h-64 w-100 flex-fill overflow-hidden rounded-lg bg-neutral-100 dark-bg-white/10 lg-h-auto lg-min-h-72"
     >
       <iframe
         title="Peta lokasi"
         src={osm}
-        className="pointer-events-none absolute inset-0 h-full w-full border-0"
+        className="pe-none position-absolute inset-0 h-100 w-100 border-0"
         loading="lazy"
       />
     </a>
@@ -86,16 +86,16 @@ function LocationMap() {
 
 function InfoRow({ icon, label, value, href }) {
   return (
-    <div className="flex gap-3 px-4 py-4">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-neutral-200 dark-border-white/10 text-neutral-900 dark-text-zinc-100">
+    <div className="d-flex gap-3 px-4 py-4">
+      <span className="d-flex h-10 w-10 flex-shrink-0 align-items-center justify-content-center rounded-lg border border-neutral-200 dark-border-white/10 text-neutral-900 dark-text-zinc-100">
         <span className="material-symbols-outlined text-[20px]">{icon}</span>
       </span>
       <div className="min-w-0">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-500 dark-text-zinc-400">{label}</p>
+        <p className="text-[11px] fw-semibold text-uppercase tracking-[0.16em] text-neutral-500 dark-text-zinc-400">{label}</p>
         {href ? (
-          <a href={href} className="mt-1 block break-words text-sm font-medium text-neutral-900 dark-text-zinc-100 hover-underline">{value}</a>
+          <a href={href} className="mt-1 d-block break-words text-sm fw-medium text-neutral-900 dark-text-zinc-100 hover-underline">{value}</a>
         ) : (
-          <p className="mt-1 text-sm font-medium leading-relaxed text-neutral-900 dark-text-zinc-100">{value}</p>
+          <p className="mt-1 text-sm fw-medium leading-relaxed text-neutral-900 dark-text-zinc-100">{value}</p>
         )}
       </div>
     </div>
@@ -144,14 +144,14 @@ export const Contact = ({
   const shown = (key) => (touched[key] ? errors[key] : '');
 
   return (
-    <section className="flex w-full scroll-mt-20 flex-col" id="contact">
+    <section className="d-flex w-100 scroll-mt-20 flex-column" id="contact">
       {showHeader ? (
         <SectionHeading index={index} eyebrow={title} title="Mari terhubung" description={intro} action={<SectionArrow link={arrowLink} />} />
       ) : null}
 
-      <div className="flex flex-col gap-4 lg-grid lg-grid-cols-2 lg-items-stretch lg-gap-6">
+      <div className="d-flex flex-column gap-4 d-lg-grid lg-grid-cols-2 lg-items-stretch lg-gap-6">
         {showInfo ? (
-          <div className="flex min-h-0 flex-col gap-3 lg-h-full">
+          <div className="d-flex min-h-0 flex-column gap-3 lg-h-full">
             <LocationMap />
             <div className="card-surface divide-y divide-neutral-200 overflow-hidden rounded-lg dark-divide-white/10">
               <InfoRow icon="location_on" label="Address" value={contactInfo.address} />
@@ -161,17 +161,17 @@ export const Contact = ({
           </div>
         ) : null}
 
-        <div className="flex min-w-0 flex-col">
-          <form onSubmit={onSubmit} noValidate className="card-surface flex h-full flex-col gap-4 rounded-lg p-4 sm-p-6">
-            <div className="flex flex-col gap-3">
+        <div className="d-flex min-w-0 flex-column">
+          <form onSubmit={onSubmit} noValidate className="card-surface d-flex h-100 flex-column gap-4 rounded-lg p-4 sm-p-6">
+            <div className="d-flex flex-column gap-3">
               <div>
-                <h3 className="text-lg font-bold tracking-tight text-neutral-950 dark-text-zinc-50">{formTitle}</h3>
+                <h3 className="text-lg fw-bold tracking-tight text-neutral-950 dark-text-zinc-50">{formTitle}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-neutral-500 dark-text-zinc-400">{intro}</p>
               </div>
               {showInfo ? (
-                <div className="flex gap-2">
+                <div className="d-flex gap-2">
                   {defaultSocials.map((social) => (
-                    <a key={social.label} href={social.url || '#'} aria-label={social.label} className="flex h-10 w-10 items-center justify-center rounded-lg border border-neutral-200 dark-border-white/10 text-neutral-900 dark-text-zinc-100 transition-colors hover-border-neutral-900 dark-hover-border-zinc-100 hover-bg-neutral-900 dark-hover-bg-zinc-200 hover-text-white dark-hover-text-zinc-950">
+                    <a key={social.label} href={social.url || '#'} aria-label={social.label} className="d-flex h-10 w-10 align-items-center justify-content-center rounded-lg border border-neutral-200 dark-border-white/10 text-neutral-900 dark-text-zinc-100 transition-colors hover-border-neutral-900 dark-hover-border-zinc-100 hover-bg-neutral-900 dark-hover-bg-zinc-200 hover-text-white dark-hover-text-zinc-950">
                       <SocialGlyph name={social.icon} />
                     </a>
                   ))}
@@ -181,23 +181,23 @@ export const Contact = ({
             {status === 'success' ? <Alert tone="success">Pesan berhasil dikirim. Terima kasih, saya akan meninjaunya.</Alert> : null}
             {status !== 'success' && Object.entries(errors).some(([key, message]) => key !== 'terms' && touched[key] && message) ? <Alert tone="error">Form belum lengkap. Periksa field yang ditandai.</Alert> : null}
             {status !== 'success' && !errors.name && !errors.email && !errors.phone && !errors.subject && !errors.message && !values.terms ? <Alert tone="warning">Centang persetujuan syarat dan ketentuan sebelum mengirim.</Alert> : null}
-            <div className="grid gap-4">
-              <label className="flex flex-col gap-1.5">
+            <div className="d-grid gap-4">
+              <label className="d-flex flex-column gap-1.5">
                 <Label required>Name</Label>
                 <input name="name" value={values.name} onBlur={() => setTouched((current) => ({ ...current, name: true }))} onChange={(event) => setField('name', event.target.value)} placeholder="John Doe" className={`${inputClass} ${shown('name') ? 'border-red-400' : 'border-neutral-300 dark-border-white/15'}`} />
                 {shown('name') ? <span className="text-xs text-red-600">{shown('name')}</span> : null}
               </label>
-              <label className="flex flex-col gap-1.5">
+              <label className="d-flex flex-column gap-1.5">
                 <Label required>Email</Label>
                 <input name="email" type="email" value={values.email} onBlur={() => setTouched((current) => ({ ...current, email: true }))} onChange={(event) => setField('email', event.target.value)} placeholder="john@example.com" className={`${inputClass} ${shown('email') ? 'border-red-400' : 'border-neutral-300 dark-border-white/15'}`} />
                 {shown('email') ? <span className="text-xs text-red-600">{shown('email')}</span> : null}
               </label>
-              <label className="flex flex-col gap-1.5">
+              <label className="d-flex flex-column gap-1.5">
                 <Label required>Phone</Label>
                 <input name="phone" type="tel" value={values.phone} onBlur={() => setTouched((current) => ({ ...current, phone: true }))} onChange={(event) => setField('phone', event.target.value)} placeholder="+62 812 0000 0000" className={`${inputClass} ${shown('phone') ? 'border-red-400' : 'border-neutral-300 dark-border-white/15'}`} />
                 {shown('phone') ? <span className="text-xs text-red-600">{shown('phone')}</span> : null}
               </label>
-              <label className="flex flex-col gap-1.5">
+              <label className="d-flex flex-column gap-1.5">
                 <Label required>Subject</Label>
                 <select name="subject" value={values.subject} onBlur={() => setTouched((current) => ({ ...current, subject: true }))} onChange={(event) => setField('subject', event.target.value)} className={`${inputClass} ${shown('subject') ? 'border-red-400' : 'border-neutral-300 dark-border-white/15'}`}>
                   <option value="">Pilih subjek</option>
@@ -206,17 +206,17 @@ export const Contact = ({
                 {shown('subject') ? <span className="text-xs text-red-600">{shown('subject')}</span> : null}
               </label>
             </div>
-            <label className="flex flex-col gap-1.5">
+            <label className="d-flex flex-column gap-1.5">
               <Label required>Message</Label>
               <textarea name="message" rows={5} value={values.message} onBlur={() => setTouched((current) => ({ ...current, message: true }))} onChange={(event) => setField('message', event.target.value)} placeholder="Tell me about your project..." className={`resize-none rounded-lg border bg-white dark-bg-zinc-900 px-3.5 py-3 text-sm text-neutral-900 dark-text-zinc-100 outline-none transition-[border-color,box-shadow] placeholder-text-neutral-400 dark-placeholder-text-zinc-500 focus-border-neutral-900 dark-focus-border-zinc-200 focus-ring-4 focus-ring-neutral-900/10 dark-focus-ring-white/15 ${shown('message') ? 'border-red-400' : 'border-neutral-300 dark-border-white/15'}`} />
               {shown('message') ? <span className="text-xs text-red-600">{shown('message')}</span> : null}
             </label>
-            <label className="flex items-start gap-2 text-sm text-neutral-800 dark-text-zinc-200">
+            <label className="d-flex align-items-start gap-2 text-sm text-neutral-800 dark-text-zinc-200">
               <input type="checkbox" checked={values.terms} onChange={(event) => setField('terms', event.target.checked)} className="mt-1 h-4 w-4 accent-neutral-900 dark-accent-zinc-100" />
               <span>I agree to the terms and conditions <span className="text-red-600">*</span></span>
             </label>
             {shown('terms') ? <span className="text-xs text-red-600">{shown('terms')}</span> : null}
-            <button type="submit" disabled={!valid} className="cursor-pointer inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-neutral-900 dark-bg-zinc-100 text-sm font-semibold text-white dark-text-zinc-950 hover-bg-neutral-800 dark-hover-bg-zinc-200 disabled-cursor-not-allowed disabled-bg-neutral-300 dark-disabled-bg-zinc-700">
+            <button type="submit" disabled={!valid} className="cursor-pointer d-inline-flex h-12 align-items-center justify-content-center gap-2 rounded-lg bg-neutral-900 dark-bg-zinc-100 text-sm fw-semibold text-white dark-text-zinc-950 hover-bg-neutral-800 dark-hover-bg-zinc-200 disabled-cursor-not-allowed disabled-bg-neutral-300 dark-disabled-bg-zinc-700">
               <span className="material-symbols-outlined text-[18px]">send</span>
               <span>{buttonLabel}</span>
             </button>

@@ -38,8 +38,8 @@ export const posts = [
         language: 'jsx',
         code: `export function Hero() {
   return (
-    <section className="hero-dots relative isolate">
-      <h1 className="text-gradient text-4xl font-bold">Bayu</h1>
+    <section className="hero-dots position-relative isolate">
+      <h1 className="text-gradient text-4xl fw-bold">Bayu</h1>
     </section>
   );
 }`,

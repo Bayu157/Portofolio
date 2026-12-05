@@ -31,7 +31,7 @@ function renderTextWithLinks(text, links) {
         href={linkHref}
         target={linkObj?.target || '_blank'}
         rel="noopener noreferrer"
-        className="font-medium text-neutral-950 dark-text-zinc-50 underline underline-offset-2 transition-colors hover-text-neutral-600"
+        className="fw-medium text-neutral-950 dark-text-zinc-50 underline underline-offset-2 transition-colors hover-text-neutral-600"
       >
         {linkText}
       </a>
@@ -73,11 +73,11 @@ export default function ParagraphArticle({ data, index }) {
 
   const hasMarker = /\[\d+\]/.test(strText);
   const isHtml = strText.includes('<p>') || strText.includes('</') || strText.includes('<br');
-  const copy = 'min-w-0 max-w-full wrap-anywhere break-words text-base font-normal leading-relaxed text-neutral-800 dark-text-white md-text-lg lg-text-xl text-justify [&_*]:text-neutral-800 dark-[&_*]:text-white';
+  const copy = 'min-w-0 mw-100 wrap-anywhere break-words text-base fw-normal leading-relaxed text-neutral-800 dark-text-white md-text-lg lg-text-xl text-justify [&_*]:text-neutral-800 dark-[&_*]:text-white';
 
   return (
-    <div className="mx-auto min-w-0 max-w-full space-y-4 text-neutral-800 dark-text-white">
-      {strTitle ? <h3 className="max-w-full wrap-anywhere break-words text-lg font-bold leading-relaxed text-neutral-950 dark-text-zinc-50 md-text-xl">{strTitle}</h3> : null}
+    <div className="mx-auto min-w-0 mw-100 space-y-4 text-neutral-800 dark-text-white">
+      {strTitle ? <h3 className="mw-100 wrap-anywhere break-words text-lg fw-bold leading-relaxed text-neutral-950 dark-text-zinc-50 md-text-xl">{strTitle}</h3> : null}
       {isHtml ? (
         <div className={`${copy} [&>p]:mb-4 [&>p]:text-neutral-800 dark-[&>p]:text-white`} dangerouslySetInnerHTML={{ __html: strText }} />
       ) : (

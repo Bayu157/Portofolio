@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { login as signIn, me } from '../../../cms/api.js';
 import { Icon, Modal } from '../ui.jsx';
 
-const fieldClass = 'w-full rounded-full border border-slate-400 bg-white py-3 pl-11 pr-4 text-sm text-slate-800 outline-none transition-colors placeholder-text-slate-600 focus-border-slate-800';
+const fieldClass = 'w-100 rounded-full border border-slate-400 bg-white py-3 pl-11 pr-4 text-sm text-slate-800 outline-none transition-colors placeholder-text-slate-600 focus-border-slate-800';
 const GUARD_KEY = 'portofolio_cms_login_guard';
 const GUARD_RESET = 'portofolio_cms_login_guard_reset';
 const MAX_ATTEMPTS = 5;
@@ -103,41 +103,41 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="login-mesh relative min-h-screen overflow-hidden">
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="login-grid absolute inset-0" />
-        <div className="absolute -left-28 top-10 h-80 w-80 rounded-full border border-white/30" />
-        <div className="absolute left-16 top-28 h-44 w-44 rounded-full border border-white/25" />
-        <div className="absolute bottom-16 left-[8%] h-64 w-64 rounded-full border-[14px] border-white/15" />
-        <div className="absolute bottom-28 left-[34%] h-20 w-20 rotate-12 rounded-2xl border border-white/40" />
-        <div className="absolute left-[22%] top-[16%] h-14 w-14 rounded-xl bg-white/15" />
-        <div className="absolute left-[8%] top-[62%] h-3 w-3 rounded-full bg-white" />
-        <div className="absolute left-[12%] top-[66%] h-2 w-2 rounded-full bg-white/70" />
-        <div className="absolute left-[6%] top-[68%] h-2 w-2 rounded-full bg-fuchsia-200" />
-        <div className="absolute right-[46%] top-[22%] h-24 w-24 rounded-full bg-white/10" />
+    <div className="login-mesh position-relative min-vh-100 overflow-hidden">
+      <div className="pe-none position-absolute inset-0" aria-hidden="true">
+        <div className="login-grid position-absolute inset-0" />
+        <div className="position-absolute -left-28 top-10 h-80 w-80 rounded-full border border-white/30" />
+        <div className="position-absolute left-16 top-28 h-44 w-44 rounded-full border border-white/25" />
+        <div className="position-absolute bottom-16 left-[8%] h-64 w-64 rounded-full border-[14px] border-white/15" />
+        <div className="position-absolute bottom-28 left-[34%] h-20 w-20 rotate-12 rounded-2xl border border-white/40" />
+        <div className="position-absolute left-[22%] top-[16%] h-14 w-14 rounded-xl bg-white/15" />
+        <div className="position-absolute left-[8%] top-[62%] h-3 w-3 rounded-full bg-white" />
+        <div className="position-absolute left-[12%] top-[66%] h-2 w-2 rounded-full bg-white/70" />
+        <div className="position-absolute left-[6%] top-[68%] h-2 w-2 rounded-full bg-fuchsia-200" />
+        <div className="position-absolute right-[46%] top-[22%] h-24 w-24 rounded-full bg-white/10" />
       </div>
-      <section className="relative z-10 ml-auto flex min-h-screen w-full flex-col items-center justify-center bg-white px-8 py-10 shadow-[-24px_0_60px_-28px_rgba(30,10,60,0.45)] sm-px-12 md-w-2/5">
-          <div className="absolute left-6 top-6 flex items-center gap-3 sm-left-8 sm-top-8">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-blue-700 via-blue-600 to-cyan-500 p-[1px]">
-              <div className="flex h-full w-full items-center justify-center rounded-[11px] bg-blue-600">
+      <section className="position-relative z-10 ms-auto d-flex min-vh-100 w-100 flex-column align-items-center justify-content-center bg-white px-8 py-10 shadow-[-24px_0_60px_-28px_rgba(30,10,60,0.45)] sm-px-12 md-w-2/5">
+          <div className="position-absolute left-6 top-6 d-flex align-items-center gap-3 sm-left-8 sm-top-8">
+            <div className="d-flex h-10 w-10 flex-shrink-0 align-items-center justify-content-center rounded-xl bg-gradient-to-tr from-blue-700 via-blue-600 to-cyan-500 p-[1px]">
+              <div className="d-flex h-100 w-100 align-items-center justify-content-center rounded-[11px] bg-blue-600">
                 <Icon name="hub" className="text-xl text-white" />
               </div>
             </div>
             <div>
-              <p className="text-sm font-bold leading-none tracking-tight text-slate-900">Nexus CMS</p>
+              <p className="text-sm fw-bold leading-none tracking-tight text-slate-900">Nexus CMS</p>
               <p className="mt-1 text-xs text-slate-500">Studio Workspace</p>
             </div>
           </div>
 
-          <div className="flex w-full max-w-sm flex-col">
-          <div className="mx-auto mb-8 flex h-16 w-16 items-center justify-center rounded-full border border-slate-400 text-slate-600">
+          <div className="d-flex w-100 max-w-sm flex-column">
+          <div className="mx-auto mb-8 d-flex h-16 w-16 align-items-center justify-content-center rounded-full border border-slate-400 text-slate-600">
             <Icon name="person" className="text-[32px]" />
           </div>
 
-          <form onSubmit={onLogin} className="flex w-full flex-col gap-3.5">
-            <label className="relative block">
-              <span className="sr-only">Username</span>
-              <Icon name="person" className="absolute left-4 top-1/2 -translate-y-1/2 text-[18px] text-slate-600" />
+          <form onSubmit={onLogin} className="d-flex w-100 flex-column gap-3.5">
+            <label className="position-relative d-block">
+              <span className="visually-hidden">Username</span>
+              <Icon name="person" className="position-absolute left-4 top-1/2 -translate-y-1/2 text-[18px] text-slate-600" />
               <input
                 value={login.username}
                 onChange={(event) => setLogin((value) => ({ ...value, username: event.target.value }))}
@@ -146,9 +146,9 @@ export default function LoginPage() {
                 autoComplete="username"
               />
             </label>
-            <label className="relative block">
-              <span className="sr-only">Kata sandi</span>
-              <Icon name="lock" className="absolute left-4 top-1/2 -translate-y-1/2 text-[18px] text-slate-600" />
+            <label className="position-relative d-block">
+              <span className="visually-hidden">Kata sandi</span>
+              <Icon name="lock" className="position-absolute left-4 top-1/2 -translate-y-1/2 text-[18px] text-slate-600" />
               <input
                 value={login.password}
                 onChange={(event) => setLogin((value) => ({ ...value, password: event.target.value }))}
@@ -161,13 +161,13 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={busy}
-              className="cursor-pointer mt-2 rounded-full bg-[#2c2548] py-3 text-sm font-semibold tracking-wide text-white transition-colors hover-bg-[#231d3b] disabled-opacity-60"
+              className="cursor-pointer mt-2 rounded-full bg-[#2c2548] py-3 text-sm fw-semibold tracking-wide text-white transition-colors hover-bg-[#231d3b] disabled-opacity-60"
             >
               {busy ? 'Memeriksa...' : 'Masuk'}
             </button>
             {loginError ? (
-              <p role="alert" className="flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium leading-relaxed text-red-700">
-                <Icon name="error" className="mt-0.5 shrink-0 text-[16px]" />
+              <p role="alert" className="d-flex align-items-start gap-2 rounded-2xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs fw-medium leading-relaxed text-red-700">
+                <Icon name="error" className="mt-0.5 flex-shrink-0 text-[16px]" />
                 <span>{loginError}</span>
               </p>
             ) : null}
@@ -175,14 +175,14 @@ export default function LoginPage() {
           </div>
         </section>
         <Modal open={lockedOpen} onClose={() => setLockedOpen(false)}>
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3.5">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amber-100 bg-amber-50 text-amber-600">
+          <div className="d-flex align-items-start justify-content-between gap-3">
+            <div className="d-flex align-items-center gap-3.5">
+              <div className="d-flex h-12 w-12 flex-shrink-0 align-items-center justify-content-center rounded-2xl border border-amber-100 bg-amber-50 text-amber-600">
                 <Icon name="lock_clock" className="text-[26px]" />
               </div>
-              <h2 className="text-lg font-bold tracking-tight text-slate-900">Percobaan login mencapai batas</h2>
+              <h2 className="text-lg fw-bold tracking-tight text-slate-900">Percobaan login mencapai batas</h2>
             </div>
-            <button type="button" onClick={() => setLockedOpen(false)} className="cursor-pointer flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-400 hover-bg-slate-100 hover-text-slate-700">
+            <button type="button" onClick={() => setLockedOpen(false)} className="cursor-pointer d-flex h-8 w-8 flex-shrink-0 align-items-center justify-content-center rounded-full text-slate-400 hover-bg-slate-100 hover-text-slate-700">
               <Icon name="close" className="text-[20px]" />
             </button>
           </div>
@@ -192,7 +192,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() => setLockedOpen(false)}
-            className="cursor-pointer mt-6 w-full rounded-full bg-[#2c2548] py-3 text-sm font-semibold text-white hover-bg-[#231d3b]"
+            className="cursor-pointer mt-6 w-100 rounded-full bg-[#2c2548] py-3 text-sm fw-semibold text-white hover-bg-[#231d3b]"
           >
             Mengerti
           </button>

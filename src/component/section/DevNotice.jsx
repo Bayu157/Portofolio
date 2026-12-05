@@ -14,20 +14,20 @@ export const DevNotice = ({
 
   return (
     <div className={embedded
-      ? 'flex w-full items-center justify-center p-6'
-      : 'hidden md-flex fixed inset-0 z-50 items-center justify-center p-6'}
+      ? 'd-flex w-100 align-items-center justify-content-center p-6'
+      : 'd-none d-md-flex position-fixed inset-0 z-50 align-items-center justify-content-center p-6'}
     >
       {/* Template card matching TechStackCard style */}
-      <div className="w-full max-w-md bg-white dark-bg-zinc-900 shadow-sm border border-neutral-300 dark-border-white/15 rounded-lg overflow-hidden p-6 flex flex-col gap-4 relative group">
+      <div className="w-100 max-w-md bg-white dark-bg-zinc-900 shadow-sm border border-neutral-300 dark-border-white/15 rounded-lg overflow-hidden p-6 d-flex flex-column gap-4 position-relative group">
         {/* Header matching TechStackCard */}
-        <div className="flex flex-row items-center gap-4 pb-4 border-b border-neutral-200 dark-border-white/10">
-          <div className="w-12 h-12 rounded-lg bg-neutral-100 dark-bg-white/10 border border-neutral-200 dark-border-white/10 flex items-center justify-center text-neutral-900 dark-text-zinc-100 shrink-0">
+        <div className="d-flex flex-row align-items-center gap-4 pb-4 border-b border-neutral-200 dark-border-white/10">
+          <div className="w-12 h-12 rounded-lg bg-neutral-100 dark-bg-white/10 border border-neutral-200 dark-border-white/10 d-flex align-items-center justify-content-center text-neutral-900 dark-text-zinc-100 flex-shrink-0">
             <span className="material-symbols-outlined text-[24px]">
               construction
             </span>
           </div>
-          <div className="flex flex-col">
-            <h3 className="font-sans text-xl font-bold text-neutral-900 dark-text-zinc-100">
+          <div className="d-flex flex-column">
+            <h3 className="font-sans text-xl fw-bold text-neutral-900 dark-text-zinc-100">
               {title}
             </h3>
             <p className="font-sans text-xs text-neutral-800 dark-text-zinc-200">
@@ -37,13 +37,13 @@ export const DevNotice = ({
         </div>
 
         {/* Divide list matching TechStackCard */}
-        <ul className="flex flex-col divide-y divide-neutral-200 dark-divide-white/10">
+        <ul className="d-flex flex-column divide-y divide-neutral-200 dark-divide-white/10">
           {list.map((item) => (
-            <li key={item.icon + item.text} className="py-2.5 flex items-center gap-3 px-2 -mx-2 rounded-lg">
+            <li key={item.icon + item.text} className="py-2.5 d-flex align-items-center gap-3 px-2 -mx-2 rounded-lg">
               <span className="material-symbols-outlined text-neutral-900 dark-text-zinc-100 text-[20px]">
                 {item.icon}
               </span>
-              <span className="font-sans text-sm font-medium text-neutral-900 dark-text-zinc-100">
+              <span className="font-sans text-sm fw-medium text-neutral-900 dark-text-zinc-100">
                 {item.text}
               </span>
             </li>

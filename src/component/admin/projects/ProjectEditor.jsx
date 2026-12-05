@@ -124,18 +124,18 @@ export default function ProjectEditor() {
   }
 
   return (
-    <div className="w-full max-w-3xl mx-auto flex flex-col gap-6">
+    <div className="w-100 max-w-3xl mx-auto d-flex flex-column gap-6">
       <div>
-        <Link to="/admin/portofolio" className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover-text-blue-700">
+        <Link to="/admin/portofolio" className="d-inline-flex align-items-center gap-1 text-xs fw-medium text-slate-500 hover-text-blue-700">
           <Icon name="arrow_back" className="text-[16px]" />
           Daftar Portofolio
         </Link>
-        <h1 className="mt-3 text-2xl font-bold text-slate-900 tracking-tight">{isNew ? 'Portofolio Baru' : 'Edit Portofolio'}</h1>
+        <h1 className="mt-3 text-2xl fw-bold text-slate-900 tracking-tight">{isNew ? 'Portofolio Baru' : 'Edit Portofolio'}</h1>
         <p className="text-sm text-slate-500 mt-1">Isi kartu yang tampil di halaman portofolio.</p>
       </div>
-      <form onSubmit={submit} className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 flex flex-col gap-4">
-        <label className="flex flex-col gap-1.5">
-          <span className="text-xs font-semibold text-slate-700">Judul</span>
+      <form onSubmit={submit} className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 d-flex flex-column gap-4">
+        <label className="d-flex flex-column gap-1.5">
+          <span className="text-xs fw-semibold text-slate-700">Judul</span>
           <input
             value={form.title}
             onChange={(event) => {
@@ -150,8 +150,8 @@ export default function ProjectEditor() {
             placeholder="Judul portofolio"
           />
         </label>
-        <label className="flex flex-col gap-1.5">
-          <span className="text-xs font-semibold text-slate-700">Slug</span>
+        <label className="d-flex flex-column gap-1.5">
+          <span className="text-xs fw-semibold text-slate-700">Slug</span>
           <input
             value={form.slug}
             onChange={(event) => {
@@ -163,48 +163,48 @@ export default function ProjectEditor() {
           />
           <span className="text-[11px] font-mono text-slate-500">/portofolio</span>
         </label>
-        <div className="grid gap-4 sm-grid-cols-2">
-          <label className="flex flex-col gap-1.5">
-            <span className="text-xs font-semibold text-slate-700">Badge</span>
+        <div className="d-grid gap-4 sm-grid-cols-2">
+          <label className="d-flex flex-column gap-1.5">
+            <span className="text-xs fw-semibold text-slate-700">Badge</span>
             <input value={form.badge} onChange={(event) => setField('badge', event.target.value)} className={fieldClass} placeholder="In Development" />
           </label>
-          <label className="flex flex-col gap-1.5">
-            <span className="text-xs font-semibold text-slate-700">Status</span>
+          <label className="d-flex flex-column gap-1.5">
+            <span className="text-xs fw-semibold text-slate-700">Status</span>
             <select value={form.status} onChange={(event) => setField('status', event.target.value)} className={fieldClass}>
               <option value="DRAFT">Draft</option>
               <option value="PUBLISHED">Published</option>
             </select>
           </label>
         </div>
-        <label className="flex flex-col gap-1.5">
-          <span className="text-xs font-semibold text-slate-700">Deskripsi</span>
+        <label className="d-flex flex-column gap-1.5">
+          <span className="text-xs fw-semibold text-slate-700">Deskripsi</span>
           <textarea value={form.description} onChange={(event) => setField('description', event.target.value)} rows={4} className={fieldClass} placeholder="Ringkasan proyek" />
         </label>
-        <div className="flex flex-col gap-1.5">
-          <span className="text-xs font-semibold text-slate-700">Gambar</span>
+        <div className="d-flex flex-column gap-1.5">
+          <span className="text-xs fw-semibold text-slate-700">Gambar</span>
           <ImageField value={form.imageUrl} onChange={(value) => setField('imageUrl', value)} />
         </div>
-        <div className="grid gap-4 sm-grid-cols-[1fr_1fr_140px]">
-          <label className="flex flex-col gap-1.5">
-            <span className="text-xs font-semibold text-slate-700">Label tautan</span>
+        <div className="d-grid gap-4 sm-grid-cols-[1fr_1fr_140px]">
+          <label className="d-flex flex-column gap-1.5">
+            <span className="text-xs fw-semibold text-slate-700">Label tautan</span>
             <input value={form.detailLabel} onChange={(event) => setField('detailLabel', event.target.value)} className={fieldClass} placeholder="View Detail" />
           </label>
-          <label className="flex flex-col gap-1.5">
-            <span className="text-xs font-semibold text-slate-700">URL tautan</span>
+          <label className="d-flex flex-column gap-1.5">
+            <span className="text-xs fw-semibold text-slate-700">URL tautan</span>
             <input value={form.detailHref} onChange={(event) => setField('detailHref', event.target.value)} className={fieldClass} placeholder="/halaman/proyek atau https://" />
           </label>
-          <label className="flex flex-col gap-1.5">
-            <span className="text-xs font-semibold text-slate-700">Target</span>
+          <label className="d-flex flex-column gap-1.5">
+            <span className="text-xs fw-semibold text-slate-700">Target</span>
             <select value={form.detailTarget} onChange={(event) => setField('detailTarget', event.target.value)} className={fieldClass}>
               <option value="internal">Internal</option>
               <option value="external">Eksternal</option>
             </select>
           </label>
         </div>
-        <div className="flex flex-col gap-2">
-          <span className="text-xs font-semibold text-slate-700">Tag</span>
+        <div className="d-flex flex-column gap-2">
+          <span className="text-xs fw-semibold text-slate-700">Tag</span>
           {form.tags.map((tag, index) => (
-            <div key={index} className="grid grid-cols-[1fr_1fr_auto] gap-2">
+            <div key={index} className="d-grid grid-cols-[1fr_1fr_auto] gap-2">
               <input
                 value={tag.name}
                 onChange={(event) => {
@@ -226,7 +226,7 @@ export default function ProjectEditor() {
               <button
                 type="button"
                 onClick={() => setField('tags', form.tags.filter((_, itemIndex) => itemIndex !== index))}
-                className="cursor-pointer rounded-xl border border-slate-200 px-3 text-xs font-medium text-slate-600 hover-bg-slate-100"
+                className="cursor-pointer rounded-xl border border-slate-200 px-3 text-xs fw-medium text-slate-600 hover-bg-slate-100"
               >
                 Hapus
               </button>
@@ -235,15 +235,15 @@ export default function ProjectEditor() {
           <button
             type="button"
             onClick={() => setField('tags', [...form.tags, { name: '', icon: '' }])}
-            className="cursor-pointer self-start rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 hover-bg-slate-100"
+            className="cursor-pointer align-self-start rounded-xl border border-slate-200 px-3 py-2 text-xs fw-medium text-slate-700 hover-bg-slate-100"
           >
             Tambah tag
           </button>
         </div>
         {error ? <p className="text-xs text-red-600">{error}</p> : null}
-        <div className="flex justify-end gap-2 pt-2">
-          <Link to="/admin/portofolio" className="px-4 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover-bg-slate-200/70 border border-slate-200 rounded-xl">Batal</Link>
-          <button type="submit" disabled={busy} className="cursor-pointer px-4 py-2 rounded-xl bg-slate-900 hover-bg-slate-800 text-white text-xs font-semibold disabled-opacity-60">
+        <div className="d-flex justify-content-end gap-2 pt-2">
+          <Link to="/admin/portofolio" className="px-4 py-2 text-xs fw-medium text-slate-700 bg-slate-100 hover-bg-slate-200/70 border border-slate-200 rounded-xl">Batal</Link>
+          <button type="submit" disabled={busy} className="cursor-pointer px-4 py-2 rounded-xl bg-slate-900 hover-bg-slate-800 text-white text-xs fw-semibold disabled-opacity-60">
             {busy ? 'Menyimpan...' : 'Simpan'}
           </button>
         </div>

@@ -12,6 +12,7 @@ export function useFrameFix(ref) {
       dark = true;
     }
     root.classList.toggle('dark', dark);
+    root.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
     const style = doc.createElement('style');
     style.textContent = `
       html { overflow-x: clip !important; overflow-y: auto !important; }

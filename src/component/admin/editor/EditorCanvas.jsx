@@ -31,7 +31,7 @@ function DeviceSwitcher() {
   };
 
   return (
-    <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 p-1">
+    <div className="d-flex align-items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 p-1">
       {VIEWPORTS.map(({ width, label, icon }) => {
         const active = currentWidth === width;
         return (
@@ -40,12 +40,12 @@ function DeviceSwitcher() {
             type="button"
             title={label}
             onClick={() => setViewport(width)}
-            className={`cursor-pointer flex items-center gap-1.5 rounded px-3 py-1 text-xs font-semibold ${
+            className={`cursor-pointer d-flex align-items-center gap-1.5 rounded px-3 py-1 text-xs fw-semibold ${
               active ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-500 hover-text-slate-800'
             }`}
           >
             <Icon name={icon} className="text-[16px]" />
-            <span className="hidden xl-inline">{label}</span>
+            <span className="d-none xl-inline">{label}</span>
           </button>
         );
       })}
@@ -78,7 +78,7 @@ export default function EditorCanvas({
   };
 
   return (
-    <div className="page-editor flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden bg-white">
+    <div className="page-editor d-flex h-100 min-h-0 w-100 flex-fill flex-column overflow-hidden bg-white">
       <style>{`
         .page-editor [class*="PuckLayout-inner"] {
           --puck-frame-width: minmax(0, 1fr);
@@ -129,22 +129,22 @@ export default function EditorCanvas({
         }}
         overrides={{
           header: ({ children }) => (
-            <header className="z-20 grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-slate-200 bg-white px-4">
-              <div className="flex min-w-0 items-center justify-start gap-3">
+            <header className="z-20 d-grid h-14 flex-shrink-0 grid-cols-[1fr_auto_1fr] align-items-center gap-3 border-b border-slate-200 bg-white px-4">
+              <div className="d-flex min-w-0 align-items-center justify-content-start gap-3">
                 {headerToggle(children)}
                 {slug ? (
-                  <code title={`/${slug}`} className="max-w-[min(100%,28rem)] truncate rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">
+                  <code title={`/${slug}`} className="max-w-[min(100%,28rem)] text-truncate rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-700">
                     /{slug}
                   </code>
                 ) : null}
               </div>
               <DeviceSwitcher />
-              <div className="flex items-center justify-end gap-2">
+              <div className="d-flex align-items-center justify-content-end gap-2">
                 {onBack ? (
                   <button
                     type="button"
                     onClick={onBack}
-                    className="cursor-pointer inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 hover-bg-slate-50"
+                    className="cursor-pointer d-inline-flex h-9 flex-shrink-0 align-items-center gap-1.5 text-nowrap rounded-lg border border-slate-200 bg-white px-3 text-sm fw-medium text-slate-700 hover-bg-slate-50"
                   >
                     <Icon name="arrow_back" className="text-[18px]" />
                     {backLabel}
@@ -155,7 +155,7 @@ export default function EditorCanvas({
                     type="button"
                     onClick={() => onNext(currentData)}
                     disabled={isSubmitting}
-                    className="cursor-pointer inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-600 px-3.5 text-sm font-semibold text-white hover-bg-blue-700 disabled-opacity-50"
+                    className="cursor-pointer d-inline-flex h-9 flex-shrink-0 align-items-center gap-1.5 text-nowrap rounded-lg bg-blue-600 px-3.5 text-sm fw-semibold text-white hover-bg-blue-700 disabled-opacity-50"
                   >
                     <Icon name="save" className="text-[18px]" />
                     {nextLabel}

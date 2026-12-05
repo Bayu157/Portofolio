@@ -22,7 +22,7 @@ export function MediaImage({ path, alt, className }) {
 export function TitleBlock({ text, level }) {
   const Tag = level === 'h3' ? 'h3' : level === 'h2' ? 'h2' : 'h1';
   const size = level === 'h3' ? 'text-xl' : level === 'h2' ? 'text-2xl' : 'text-3xl';
-  return <Tag className={`${size} font-bold text-slate-900 tracking-tight`}>{text}</Tag>;
+  return <Tag className={`${size} fw-bold text-slate-900 tracking-tight`}>{text}</Tag>;
 }
 
 export function ParagraphBlock({ text }) {
@@ -31,8 +31,8 @@ export function ParagraphBlock({ text }) {
 
 export function ImageBlock({ image, caption }) {
   return (
-    <figure className="flex flex-col gap-2">
-      <MediaImage path={image} alt={caption} className="w-full rounded-2xl object-cover max-h-[420px] bg-slate-100" />
+    <figure className="d-flex flex-column gap-2">
+      <MediaImage path={image} alt={caption} className="w-100 rounded-2xl object-cover max-h-[420px] bg-slate-100" />
       {caption ? <figcaption className="text-xs text-slate-500">{caption}</figcaption> : null}
     </figure>
   );
@@ -41,19 +41,19 @@ export function ImageBlock({ image, caption }) {
 export function VideoBlock({ url, caption }) {
   const id = youtubeId(url || '');
   return (
-    <figure className="flex flex-col gap-2">
+    <figure className="d-flex flex-column gap-2">
       {id ? (
         <iframe
           title={caption || 'Video'}
           src={`https://www.youtube.com/embed/${id}`}
-          className="aspect-video w-full rounded-2xl border border-slate-200"
+          className="aspect-video w-100 rounded-2xl border border-slate-200"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
         />
       ) : url ? (
-        <video src={url} controls className="w-full rounded-2xl bg-slate-100" />
+        <video src={url} controls className="w-100 rounded-2xl bg-slate-100" />
       ) : (
-        <div className="aspect-video w-full rounded-2xl bg-slate-100 border border-dashed border-slate-200" />
+        <div className="aspect-video w-100 rounded-2xl bg-slate-100 border border-dashed border-slate-200" />
       )}
       {caption ? <figcaption className="text-xs text-slate-500">{caption}</figcaption> : null}
     </figure>
@@ -63,7 +63,7 @@ export function VideoBlock({ url, caption }) {
 export function CommonCard({ title, body }) {
   return (
     <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
+      <h3 className="text-lg fw-semibold text-slate-900">{title}</h3>
       <p className="mt-2 text-sm leading-6 text-slate-600 whitespace-pre-wrap">{body}</p>
     </article>
   );
@@ -72,9 +72,9 @@ export function CommonCard({ title, body }) {
 export function ImageCard({ image, title, body }) {
   return (
     <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <MediaImage path={image} alt={title} className="h-44 w-full object-cover bg-slate-100" />
+      <MediaImage path={image} alt={title} className="h-44 w-100 object-cover bg-slate-100" />
       <div className="p-5">
-        <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
+        <h3 className="text-lg fw-semibold text-slate-900">{title}</h3>
         <p className="mt-2 text-sm leading-6 text-slate-600 whitespace-pre-wrap">{body}</p>
       </div>
     </article>
@@ -84,7 +84,7 @@ export function ImageCard({ image, title, body }) {
 export function FeatureCard({ title, body }) {
   return (
     <article className="rounded-2xl border border-blue-100 bg-blue-50/60 p-5">
-      <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
+      <h3 className="text-lg fw-semibold text-slate-900">{title}</h3>
       <p className="mt-2 text-sm leading-6 text-slate-600 whitespace-pre-wrap">{body}</p>
     </article>
   );
@@ -92,10 +92,10 @@ export function FeatureCard({ title, body }) {
 
 export function PortraitCard({ image, name, role }) {
   return (
-    <article className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-      <MediaImage path={image} alt={name} className="h-16 w-16 rounded-full object-cover bg-slate-100 shrink-0" />
+    <article className="d-flex align-items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <MediaImage path={image} alt={name} className="h-16 w-16 rounded-full object-cover bg-slate-100 flex-shrink-0" />
       <div>
-        <h3 className="text-base font-semibold text-slate-900">{name}</h3>
+        <h3 className="text-base fw-semibold text-slate-900">{name}</h3>
         <p className="text-sm text-slate-500">{role}</p>
       </div>
     </article>

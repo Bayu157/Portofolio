@@ -1,4 +1,4 @@
-const arrowClass = 'flex h-8 w-8 shrink-0 items-center justify-center text-neutral-900 transition-colors hover-text-neutral-600';
+const arrowClass = 'd-flex h-8 w-8 flex-shrink-0 align-items-center justify-content-center text-neutral-900 transition-colors hover-text-neutral-600';
 
 export default function SectionArrow({ link }) {
   const href = String(link?.href || '').trim();

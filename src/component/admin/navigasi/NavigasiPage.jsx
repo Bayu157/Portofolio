@@ -329,14 +329,14 @@ export default function NavigasiPage() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
-      <div className="flex flex-col gap-3 sm-flex-row sm-items-end sm-justify-between">
+    <div className="mx-auto d-flex w-100 max-w-6xl flex-column gap-6">
+      <div className="d-flex flex-column gap-3 flex-sm-row align-items-sm-end justify-content-sm-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Navigasi</h1>
+          <h1 className="text-2xl fw-bold tracking-tight text-slate-900">Navigasi</h1>
           <p className="mt-1 text-sm text-slate-500">Setiap tambah atau edit menu langsung tersimpan. Hapus item meminta konfirmasi.</p>
         </div>
-        {notice ? <span className="text-xs font-medium text-blue-700">{notice}</span> : null}
-        {error ? <span className="text-xs font-medium text-red-600">{error}</span> : null}
+        {notice ? <span className="text-xs fw-medium text-blue-700">{notice}</span> : null}
+        {error ? <span className="text-xs fw-medium text-red-600">{error}</span> : null}
       </div>
 
       {tab === 'profile' ? (
@@ -453,7 +453,7 @@ export default function NavigasiPage() {
             <>
               <div>
                 <span className={labelClass}>Jenis Menu</span>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="d-grid grid-cols-2 gap-2">
                   <TypeButton active={groupType === 'dropdown'} onClick={() => setGroupType('dropdown')}>Dropdown / Submenu</TypeButton>
                   <TypeButton active={groupType === 'link'} onClick={() => setGroupType('link')}>Tautan Langsung</TypeButton>
                 </div>
@@ -497,7 +497,7 @@ export default function NavigasiPage() {
           {tab === 'header' ? (
             <div>
               <label className={labelClass}>Pilih Grup Menu Navbar</label>
-              <select value={selectedGroupKey} onChange={(event) => setSelectedGroupKey(event.target.value)} className={`${inputClass} font-medium`}>
+              <select value={selectedGroupKey} onChange={(event) => setSelectedGroupKey(event.target.value)} className={`${inputClass} fw-medium`}>
                 {headerNav.map((group) => <option key={group.key} value={group.key}>{group.label}</option>)}
               </select>
             </div>
@@ -556,7 +556,7 @@ export default function NavigasiPage() {
           {editTarget?.type === 'group' && editTarget.scope === 'header' ? (
             <div>
               <span className={labelClass}>Jenis Menu</span>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="d-grid grid-cols-2 gap-2">
                 <TypeButton active={editType === 'dropdown'} onClick={() => setEditType('dropdown')}>Dropdown / Submenu</TypeButton>
                 <TypeButton active={editType === 'link'} onClick={() => setEditType('link')}>Tautan Langsung</TypeButton>
               </div>
@@ -605,11 +605,11 @@ export default function NavigasiPage() {
       />
 
       <Modal open={Boolean(deleteTarget)} onClose={() => setDeleteTarget(null)}>
-        <h3 className="font-display text-lg font-bold text-slate-900">Hapus {deleteTarget?.label || 'item'}?</h3>
+        <h3 className="font-display text-lg fw-bold text-slate-900">Hapus {deleteTarget?.label || 'item'}?</h3>
         <p className="mt-2 text-xs text-slate-500">Item yang dihapus langsung hilang dari menu.</p>
-        <div className="mt-5 flex justify-end gap-2">
-          <button type="button" onClick={() => setDeleteTarget(null)} className="cursor-pointer rounded-xl bg-slate-100 px-4 py-2 text-xs font-medium">Batal</button>
-          <button type="button" onClick={confirmDelete} className="cursor-pointer rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white">Hapus</button>
+        <div className="mt-5 d-flex justify-content-end gap-2">
+          <button type="button" onClick={() => setDeleteTarget(null)} className="cursor-pointer rounded-xl bg-slate-100 px-4 py-2 text-xs fw-medium">Batal</button>
+          <button type="button" onClick={confirmDelete} className="cursor-pointer rounded-xl bg-red-600 px-4 py-2 text-xs fw-semibold text-white">Hapus</button>
         </div>
       </Modal>
     </div>
@@ -618,7 +618,7 @@ export default function NavigasiPage() {
 
 function TabSwitch({ tab, onChange }) {
   return (
-    <div className="flex w-fit items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1">
+    <div className="d-flex w-fit align-items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1">
       <TabButton active={tab === 'header'} onClick={() => onChange('header')} icon="menu" label="Navbar Header" />
       <TabButton active={tab === 'footer'} onClick={() => onChange('footer')} icon="grid_view" label="Footer" />
       <TabButton active={tab === 'profile'} onClick={() => onChange('profile')} icon="badge" label="About & Social" />
@@ -632,10 +632,10 @@ function ProfileEditor({ aboutText, socials, busy, onAbout, onSocials, onTab, on
   };
 
   return (
-    <form onSubmit={onSave} className="flex flex-col gap-4">
+    <form onSubmit={onSave} className="d-flex flex-column gap-4">
       <TabSwitch tab="profile" onChange={onTab} />
       <section className="rounded-2xl border border-slate-200 bg-white p-5">
-        <h2 className="text-sm font-bold text-slate-900">About</h2>
+        <h2 className="text-sm fw-bold text-slate-900">About</h2>
         <p className="mt-1 text-xs text-slate-500">Teks singkat yang tampil di kolom About pada footer.</p>
         <textarea
           value={aboutText}
@@ -647,22 +647,22 @@ function ProfileEditor({ aboutText, socials, busy, onAbout, onSocials, onTab, on
         <p className="mt-1 text-[11px] text-slate-400">{aboutText.trim().length}/400</p>
       </section>
       <section className="rounded-2xl border border-slate-200 bg-white p-5">
-        <div className="flex items-center justify-between gap-3">
+        <div className="d-flex align-items-center justify-content-between gap-3">
           <div>
-            <h2 className="text-sm font-bold text-slate-900">Social</h2>
+            <h2 className="text-sm fw-bold text-slate-900">Social</h2>
             <p className="mt-1 text-xs text-slate-500">Ikon dan tautan yang tampil di kolom Social pada footer.</p>
           </div>
           <button
             type="button"
             onClick={() => onSocials([...socials, { label: 'Tautan', url: 'https://', icon: 'website' }])}
-            className="cursor-pointer rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 hover-bg-slate-200"
+            className="cursor-pointer rounded-xl bg-slate-100 px-3 py-2 text-xs fw-semibold text-slate-700 hover-bg-slate-200"
           >
             Tambah
           </button>
         </div>
-        <div className="mt-4 flex flex-col gap-3">
+        <div className="mt-4 d-flex flex-column gap-3">
           {socials.map((item, index) => (
-            <div key={`${item.icon}-${index}`} className="grid gap-2 rounded-xl border border-slate-200 p-3 sm-grid-cols-[9rem_1fr_1.4fr_auto]">
+            <div key={`${item.icon}-${index}`} className="d-grid gap-2 rounded-xl border border-slate-200 p-3 sm-grid-cols-[9rem_1fr_1.4fr_auto]">
               <select value={item.icon} onChange={(event) => updateSocial(index, { icon: event.target.value })} className={inputClass}>
                 {SOCIAL_ICON_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>{option.label}</option>
@@ -673,7 +673,7 @@ function ProfileEditor({ aboutText, socials, busy, onAbout, onSocials, onTab, on
               <button
                 type="button"
                 onClick={() => onSocials(socials.filter((_, itemIndex) => itemIndex !== index))}
-                className="cursor-pointer rounded-xl px-3 py-2 text-xs font-semibold text-red-600 hover-bg-red-50"
+                className="cursor-pointer rounded-xl px-3 py-2 text-xs fw-semibold text-red-600 hover-bg-red-50"
               >
                 Hapus
               </button>
@@ -681,8 +681,8 @@ function ProfileEditor({ aboutText, socials, busy, onAbout, onSocials, onTab, on
           ))}
         </div>
       </section>
-      <div className="flex justify-end">
-        <button type="submit" disabled={busy} className="cursor-pointer rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white hover-bg-slate-800 disabled-opacity-60">
+      <div className="d-flex justify-content-end">
+        <button type="submit" disabled={busy} className="cursor-pointer rounded-xl bg-slate-900 px-4 py-2.5 text-xs fw-semibold text-white hover-bg-slate-800 disabled-opacity-60">
           {busy ? 'Menyimpan...' : 'Simpan About & Social'}
         </button>
       </div>
@@ -692,7 +692,7 @@ function ProfileEditor({ aboutText, socials, busy, onAbout, onSocials, onTab, on
 
 function TabButton({ active, onClick, icon, label }) {
   return (
-    <button type="button" onClick={onClick} className={`cursor-pointer inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${active ? 'bg-slate-900 text-white' : 'text-slate-600 hover-text-slate-900'}`}>
+    <button type="button" onClick={onClick} className={`cursor-pointer d-inline-flex align-items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs fw-semibold ${active ? 'bg-slate-900 text-white' : 'text-slate-600 hover-text-slate-900'}`}>
       <Icon name={icon} className="text-[16px]" />
       {label}
     </button>
@@ -704,8 +704,8 @@ function TypeButton({ active, onClick, children }) {
     <button
       type="button"
       onClick={onClick}
-      className={`cursor-pointer rounded-lg border-2 p-2.5 text-left text-xs ${
-        active ? 'border-blue-600 bg-blue-50 font-bold text-blue-900' : 'border-slate-200 bg-white font-medium text-slate-600'
+      className={`cursor-pointer rounded-lg border-2 p-2.5 text-start text-xs ${
+        active ? 'border-blue-600 bg-blue-50 fw-bold text-blue-900' : 'border-slate-200 bg-white fw-medium text-slate-600'
       }`}
     >
       {children}

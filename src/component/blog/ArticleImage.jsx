@@ -49,7 +49,7 @@ function ImageZoom({ src, alt, onClose }) {
 
   useEffect(() => {
     const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = 'd-none';
     const onKey = (event) => {
       if (event.key === 'Escape') onCloseRef.current();
     };
@@ -156,24 +156,24 @@ function ImageZoom({ src, alt, onClose }) {
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[80] bg-black md-hidden" role="dialog" aria-modal="true" aria-label="Gambar">
-      <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-3 py-3">
-        <button type="button" onClick={onClose} aria-label="Tutup gambar" className="cursor-pointer flex h-10 w-10 items-center justify-center rounded-lg bg-white/15 text-white">
+    <div className="position-fixed inset-0 z-[80] bg-black d-md-none" role="dialog" aria-modal="true" aria-label="Gambar">
+      <div className="position-absolute inset-x-0 top-0 z-10 d-flex align-items-center justify-content-between px-3 py-3">
+        <button type="button" onClick={onClose} aria-label="Tutup gambar" className="cursor-pointer d-flex h-10 w-10 align-items-center justify-content-center rounded-lg bg-white/15 text-white">
           <span className="material-symbols-outlined">close</span>
         </button>
-        <div className="flex items-center gap-1 rounded-lg bg-white/15 p-1">
-          <button type="button" onClick={() => applyZoom(scaleRef.current - 0.5)} disabled={scale <= MIN_SCALE} aria-label="Perkecil" className="cursor-pointer flex h-10 w-10 items-center justify-center rounded-lg text-white disabled-opacity-40">
+        <div className="d-flex align-items-center gap-1 rounded-lg bg-white/15 p-1">
+          <button type="button" onClick={() => applyZoom(scaleRef.current - 0.5)} disabled={scale <= MIN_SCALE} aria-label="Perkecil" className="cursor-pointer d-flex h-10 w-10 align-items-center justify-content-center rounded-lg text-white disabled-opacity-40">
             <span className="material-symbols-outlined">remove</span>
           </button>
-          <span className="min-w-12 text-center text-xs font-medium text-white">{Math.round(scale * 100)}%</span>
-          <button type="button" onClick={() => applyZoom(scaleRef.current + 0.5)} disabled={scale >= MAX_SCALE} aria-label="Perbesar" className="cursor-pointer flex h-10 w-10 items-center justify-center rounded-lg text-white disabled-opacity-40">
+          <span className="min-w-12 text-center text-xs fw-medium text-white">{Math.round(scale * 100)}%</span>
+          <button type="button" onClick={() => applyZoom(scaleRef.current + 0.5)} disabled={scale >= MAX_SCALE} aria-label="Perbesar" className="cursor-pointer d-flex h-10 w-10 align-items-center justify-content-center rounded-lg text-white disabled-opacity-40">
             <span className="material-symbols-outlined">add</span>
           </button>
         </div>
       </div>
       <div
         ref={frameRef}
-        className="flex h-full w-full items-center justify-center overflow-hidden touch-none"
+        className="d-flex h-100 w-100 align-items-center justify-content-center overflow-hidden touch-none"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -184,7 +184,7 @@ function ImageZoom({ src, alt, onClose }) {
           src={src}
           alt={alt}
           draggable={false}
-          className="max-h-[82%] max-w-[94%] select-none object-contain"
+          className="max-h-[82%] max-w-[94%] user-select-none object-contain"
           style={{
             transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${scale})`,
             transition: dragging ? 'none' : 'transform 180ms ease',
@@ -219,22 +219,22 @@ export default function ImageArticle({ data, hideCaption = false, cover = false 
   const alt = data.alt || rawCaption || 'Gambar tulisan';
 
   const frameClass = cover
-    ? 'h-72 w-full overflow-hidden rounded-sm shadow-sm md-h-[28rem] md-rounded-lg lg-h-[32rem]'
-    : 'w-full overflow-hidden rounded-sm shadow-sm md-rounded-lg';
+    ? 'h-72 w-100 overflow-hidden rounded-sm shadow-sm md-h-[28rem] md-rounded-lg lg-h-[32rem]'
+    : 'w-100 overflow-hidden rounded-sm shadow-sm md-rounded-lg';
   const imageClass = cover
-    ? 'h-full w-full object-cover object-center'
-    : 'h-auto w-full object-cover object-center';
+    ? 'h-100 w-100 object-cover object-center'
+    : 'h-auto w-100 object-cover object-center';
 
   return (
-    <div className="min-w-0 w-full max-w-full">
+    <div className="min-w-0 w-100 mw-100">
       <div className={frameClass}>
-        <button type="button" onClick={() => setOpen(true)} aria-label="Buka gambar" className="cursor-pointer block h-full w-full md-hidden">
+        <button type="button" onClick={() => setOpen(true)} aria-label="Buka gambar" className="cursor-pointer d-block h-100 w-100 d-md-none">
           <img alt={alt} src={imageUrl} className={imageClass} />
         </button>
-        <img alt={alt} src={imageUrl} className={`hidden md-block ${imageClass}`} />
+        <img alt={alt} src={imageUrl} className={`d-none d-md-block ${imageClass}`} />
       </div>
       {caption ? (
-        <div className="flex items-center justify-center px-2 py-2 text-center text-xs italic wrap-anywhere break-words text-neutral-800 dark-text-white md-text-sm">
+        <div className="d-flex align-items-center justify-content-center px-2 py-2 text-center text-xs fst-italic wrap-anywhere break-words text-neutral-800 dark-text-white md-text-sm">
           {caption}
         </div>
       ) : null}

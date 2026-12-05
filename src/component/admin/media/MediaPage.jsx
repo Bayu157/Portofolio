@@ -83,25 +83,25 @@ export default function MediaPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6 w-full max-w-6xl mx-auto">
-      <div className="flex flex-col md-flex-row md-items-center justify-between gap-4">
+    <div className="d-flex flex-column gap-6 w-100 max-w-6xl mx-auto">
+      <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Media</h1>
+          <h1 className="text-2xl fw-bold text-slate-900 tracking-tight">Media</h1>
           <p className="text-sm text-slate-500 mt-1">Gambar dan PDF untuk halaman. File disimpan di browser ini.</p>
         </div>
-        <div className="flex flex-col items-stretch gap-2">
+        <div className="d-flex flex-column align-items-stretch gap-2">
           <button
             type="button"
             disabled={busy}
             onClick={() => inputRef.current?.click()}
-            className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover-bg-slate-800 text-white text-sm font-medium disabled-opacity-60"
+            className="cursor-pointer d-inline-flex align-items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover-bg-slate-800 text-white text-sm fw-medium disabled-opacity-60"
           >
             <Icon name="upload" className="text-[18px]" />
             {busy ? `Mengunggah ${progress}%` : tab === 'gambar' ? 'Unggah Gambar' : 'Unggah PDF'}
           </button>
           {busy && tab === 'gambar' ? (
             <div className="h-1.5 overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
-              <div className="h-full rounded-full bg-blue-600" style={{ width: `${progress}%` }} />
+              <div className="h-100 rounded-full bg-blue-600" style={{ width: `${progress}%` }} />
             </div>
           ) : null}
         </div>
@@ -109,7 +109,7 @@ export default function MediaPage() {
           ref={inputRef}
           type="file"
           accept={tab === 'gambar' ? 'image/*' : 'application/pdf'}
-          className="hidden"
+          className="d-none"
           onChange={(event) => {
             const file = event.target.files?.[0];
             event.target.value = '';
@@ -118,28 +118,28 @@ export default function MediaPage() {
         />
       </div>
 
-      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 flex flex-col md-flex-row md-items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
+      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div className="d-flex align-items-center gap-2">
           {['gambar', 'pdf'].map((key) => (
             <button
               key={key}
               type="button"
               onClick={() => { setTab(key); setSearch(''); }}
               className={tab === key
-                ? 'cursor-pointer px-4 py-2 rounded-xl bg-blue-50 text-blue-700 text-sm font-semibold border border-blue-200'
-                : 'cursor-pointer px-4 py-2 rounded-xl text-slate-600 text-sm font-medium hover-bg-slate-50'}
+                ? 'cursor-pointer px-4 py-2 rounded-xl bg-blue-50 text-blue-700 text-sm fw-semibold border border-blue-200'
+                : 'cursor-pointer px-4 py-2 rounded-xl text-slate-600 text-sm fw-medium hover-bg-slate-50'}
             >
               {key === 'gambar' ? 'Gambar' : 'PDF'}
             </button>
           ))}
         </div>
-        <div className="relative md-w-80">
-          <Icon name="search" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" />
+        <div className="position-relative md-w-80">
+          <Icon name="search" className="position-absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" />
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Cari nama file..."
-            className="w-full bg-slate-50 text-sm rounded-xl pl-10 pr-3 py-2 border border-transparent focus-border-slate-800 focus-bg-white focus-outline-none"
+            className="w-100 bg-slate-50 text-sm rounded-xl pl-10 pr-3 py-2 border border-transparent focus-border-slate-800 focus-bg-white focus-outline-none"
           />
         </div>
       </div>
@@ -151,7 +151,7 @@ export default function MediaPage() {
           Belum ada {tab === 'gambar' ? 'gambar' : 'PDF'}.
         </div>
       ) : (
-        <div className="grid grid-cols-2 md-grid-cols-3 xl-grid-cols-4 gap-4">
+        <div className="d-grid grid-cols-2 md-grid-cols-3 xl-grid-cols-4 gap-4">
           {rows.map((item) => (
             <MediaCard
               key={item.id}
@@ -185,11 +185,11 @@ export default function MediaPage() {
         }}
       />
       <Modal open={Boolean(remove)} onClose={() => setRemove(null)}>
-        <h3 className="font-display font-bold text-lg text-slate-900">Hapus file ini?</h3>
+        <h3 className="font-display fw-bold text-lg text-slate-900">Hapus file ini?</h3>
         <p className="mt-2 text-xs text-slate-500">File akan dihapus dari penyimpanan browser ini.</p>
-        <p className="mt-3 text-sm font-medium text-slate-800 truncate">{remove?.original_name}</p>
-        <div className="mt-5 flex justify-end gap-2">
-          <button type="button" onClick={() => setRemove(null)} className="cursor-pointer px-4 py-2 text-xs font-medium bg-slate-100 rounded-xl">Batal</button>
+        <p className="mt-3 text-sm fw-medium text-slate-800 text-truncate">{remove?.original_name}</p>
+        <div className="mt-5 d-flex justify-content-end gap-2">
+          <button type="button" onClick={() => setRemove(null)} className="cursor-pointer px-4 py-2 text-xs fw-medium bg-slate-100 rounded-xl">Batal</button>
           <button
             type="button"
             onClick={async () => {
@@ -218,7 +218,7 @@ export default function MediaPage() {
                 setError(err.message || 'Gagal menghapus file.');
               }
             }}
-            className="cursor-pointer px-4 py-2 text-xs font-semibold text-white bg-red-600 hover-bg-red-700 rounded-xl"
+            className="cursor-pointer px-4 py-2 text-xs fw-semibold text-white bg-red-600 hover-bg-red-700 rounded-xl"
           >
             Hapus
           </button>
@@ -244,18 +244,18 @@ function MediaCard({ item, kind, onRename, onDelete }) {
   }, [item.path, kind]);
   const size = fileSize;
   return (
-    <article className="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col">
+    <article className="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden d-flex flex-column">
       {kind === 'gambar' ? (
-        <img src={src || undefined} alt="" className="h-36 w-full object-cover bg-slate-100" />
+        <img src={src || undefined} alt="" className="h-36 w-100 object-cover bg-slate-100" />
       ) : (
-        <div className="h-36 w-full bg-slate-50 flex items-center justify-center text-slate-400">
+        <div className="h-36 w-100 bg-slate-50 d-flex align-items-center justify-content-center text-slate-400">
           <Icon name="picture_as_pdf" className="text-4xl" />
         </div>
       )}
-      <div className="p-3 flex flex-col gap-2">
-        <p className="text-sm font-medium text-slate-900 truncate" title={item.original_name}>{item.original_name}</p>
+      <div className="p-3 d-flex flex-column gap-2">
+        <p className="text-sm fw-medium text-slate-900 text-truncate" title={item.original_name}>{item.original_name}</p>
         <p className="text-[11px] font-mono text-slate-500">{formatBytes(size)} · {formatIdDate(item.created_at)}</p>
-        <div className="flex justify-end gap-1">
+        <div className="d-flex justify-content-end gap-1">
           <button type="button" onClick={onRename} className="cursor-pointer p-1.5 rounded-lg text-slate-500 hover-bg-slate-100" title="Ganti nama">
             <Icon name="edit" className="text-[18px]" />
           </button>
@@ -271,7 +271,7 @@ function MediaCard({ item, kind, onRename, onDelete }) {
 function RenameModal({ item, onClose, onSave }) {
   return (
     <Modal open={Boolean(item)} onClose={onClose}>
-      <h3 className="font-display font-bold text-base text-slate-900">Ganti nama</h3>
+      <h3 className="font-display fw-bold text-base text-slate-900">Ganti nama</h3>
       {item ? <RenameForm key={item.id} initial={item.original_name} onClose={onClose} onSave={onSave} /> : null}
     </Modal>
   );
@@ -281,7 +281,7 @@ function RenameForm({ initial, onClose, onSave }) {
   const [name, setName] = useState(initial);
   return (
     <form
-      className="mt-4 flex flex-col gap-3"
+      className="mt-4 d-flex flex-column gap-3"
       onSubmit={(event) => {
         event.preventDefault();
         if (!name.trim()) return;
@@ -289,9 +289,9 @@ function RenameForm({ initial, onClose, onSave }) {
       }}
     >
       <input value={name} onChange={(event) => setName(event.target.value)} className={fieldClass} />
-      <div className="flex justify-end gap-2">
+      <div className="d-flex justify-content-end gap-2">
         <button type="button" onClick={onClose} className="cursor-pointer px-4 py-2 text-xs bg-slate-100 rounded-xl">Batal</button>
-        <button type="submit" className="cursor-pointer px-4 py-2 text-xs font-semibold text-white bg-slate-900 rounded-xl">Simpan</button>
+        <button type="submit" className="cursor-pointer px-4 py-2 text-xs fw-semibold text-white bg-slate-900 rounded-xl">Simpan</button>
       </div>
     </form>
   );

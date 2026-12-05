@@ -67,10 +67,10 @@ export default function CodeSnapshot({ code = '', language = 'javascript', filen
   }, [source, lang]);
 
   return (
-    <figure className="overflow-hidden rounded-lg border border-black/50 bg-[#1e1e1e] text-left shadow-[0_18px_40px_rgba(0,0,0,0.28)]">
-      <div className="flex h-9 items-end bg-[#252526]">
-        <div className="flex h-8 items-center gap-2 rounded-t-md border-x border-t border-white/10 bg-[#1e1e1e] px-3 text-xs text-[#cccccc]">
-          <span className="max-w-[16rem] truncate font-medium">{label}</span>
+    <figure className="overflow-hidden rounded-lg border border-black/50 bg-[#1e1e1e] text-start shadow-[0_18px_40px_rgba(0,0,0,0.28)]">
+      <div className="d-flex h-9 align-items-end bg-[#252526]">
+        <div className="d-flex h-8 align-items-center gap-2 rounded-t-md border-x border-t border-white/10 bg-[#1e1e1e] px-3 text-xs text-[#cccccc]">
+          <span className="max-w-[16rem] text-truncate fw-medium">{label}</span>
         </div>
       </div>
       {html ? (

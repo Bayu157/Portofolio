@@ -22,10 +22,10 @@ export default function NavGroupCards({
   const [overItem, setOverItem] = useState(null);
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm-flex-row sm-items-center sm-justify-between">
+    <div className="d-flex flex-column gap-4">
+      <div className="d-flex flex-column gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm flex-sm-row align-items-sm-center justify-content-sm-between">
         {leading}
-        <button type="button" onClick={onAddGroup} className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white">
+        <button type="button" onClick={onAddGroup} className="cursor-pointer d-inline-flex align-items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-xs fw-semibold text-white">
           <Icon name="add" className="text-[16px]" />
           {addGroupLabel}
         </button>
@@ -36,7 +36,7 @@ export default function NavGroupCards({
           Belum ada kelompok.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md-grid-cols-2 xl-grid-cols-3">
+        <div className="d-grid grid-cols-1 gap-4 md-grid-cols-2 xl-grid-cols-3">
           {groups.map((group, groupIndex) => (
             <article
               key={group.key}
@@ -53,14 +53,14 @@ export default function NavGroupCards({
                 setDragGroup(null);
                 setOverGroup(null);
               }}
-              className={`flex flex-col overflow-hidden rounded-2xl border bg-white shadow-sm ${
+              className={`d-flex flex-column overflow-hidden rounded-2xl border bg-white shadow-sm ${
                 overGroup === groupIndex && dragGroup !== null && dragGroup !== groupIndex
                   ? 'border-blue-500 ring-2 ring-blue-100'
                   : 'border-slate-200'
               } ${dragGroup === groupIndex ? 'opacity-60' : ''}`}
             >
-              <div className="flex items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 p-3.5">
-                <div className="flex min-w-0 flex-1 items-center gap-2">
+              <div className="d-flex align-items-center justify-content-between gap-2 border-b border-slate-200 bg-slate-50 p-3.5">
+                <div className="d-flex min-w-0 flex-fill align-items-center gap-2">
                   <button
                     type="button"
                     draggable
@@ -71,18 +71,18 @@ export default function NavGroupCards({
                       event.dataTransfer.setData('text/plain', String(groupIndex));
                     }}
                     onDragEnd={() => { setDragGroup(null); setOverGroup(null); }}
-                    className="cursor-pointer shrink-0 cursor-grab rounded p-0.5 text-slate-400 hover-bg-slate-200"
+                    className="cursor-pointer flex-shrink-0 cursor-grab rounded p-0.5 text-slate-400 hover-bg-slate-200"
                   >
                     <Icon name="drag_indicator" className="text-[18px]" />
                   </button>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-900">{group.label}</p>
-                    <span className="mt-1 inline-flex rounded-full border border-slate-200 bg-white px-2 py-0.5 font-mono text-[10px] text-slate-500">
+                    <p className="text-truncate text-sm fw-semibold text-slate-900">{group.label}</p>
+                    <span className="mt-1 d-inline-flex rounded-full border border-slate-200 bg-white px-2 py-0.5 font-mono text-[10px] text-slate-500">
                       {group.type === 'dropdown' ? `${group.items?.length || 0} sub` : 'Tautan langsung'}
                     </span>
                   </div>
                 </div>
-                <div className="flex shrink-0 gap-1">
+                <div className="d-flex flex-shrink-0 gap-1">
                   <button type="button" onClick={() => onEditGroup?.(group)} className="cursor-pointer rounded-lg p-1.5 text-slate-500 hover-bg-white hover-text-slate-900" title="Edit">
                     <Icon name="edit" className="text-[16px]" />
                   </button>
@@ -92,9 +92,9 @@ export default function NavGroupCards({
                 </div>
               </div>
 
-              <div className="flex flex-1 flex-col p-3">
+              <div className="d-flex flex-fill flex-column p-3">
                 {group.type === 'dropdown' ? (
-                  <div className="flex flex-col gap-1.5">
+                  <div className="d-flex flex-column gap-1.5">
                     {(group.items || []).length === 0 ? (
                       <p className="rounded-xl border border-dashed border-slate-200 px-3 py-4 text-center text-xs text-slate-400">{emptyItemText}</p>
                     ) : null}
@@ -115,7 +115,7 @@ export default function NavGroupCards({
                           setDragItem(null);
                           setOverItem(null);
                         }}
-                        className={`flex items-center gap-2 rounded-xl border p-2 text-xs ${
+                        className={`d-flex align-items-center gap-2 rounded-xl border p-2 text-xs ${
                           overItem?.groupKey === group.key && overItem.index === itemIndex && dragItem?.index !== itemIndex
                             ? 'border-blue-500 bg-blue-50'
                             : 'border-slate-200 bg-slate-50'
@@ -136,12 +136,12 @@ export default function NavGroupCards({
                         >
                           <Icon name="drag_indicator" className="text-[16px]" />
                         </button>
-                        <div className="min-w-0 flex-1">
-                          <p className="flex items-center gap-1 truncate font-medium text-slate-800">
+                        <div className="min-w-0 flex-fill">
+                          <p className="d-flex align-items-center gap-1 text-truncate fw-medium text-slate-800">
                             <Icon name={item.iconName || 'link'} className="text-[14px] text-blue-600" />
                             {item.label}
                           </p>
-                          <p className="truncate font-mono text-[10px] text-slate-500">{item.href}</p>
+                          <p className="text-truncate font-mono text-[10px] text-slate-500">{item.href}</p>
                         </div>
                         <button type="button" onClick={() => onEditItem?.(group, itemIndex)} className="cursor-pointer rounded-lg p-1 text-slate-500 hover-bg-white">
                           <Icon name="edit" className="text-[16px]" />
@@ -151,17 +151,17 @@ export default function NavGroupCards({
                         </button>
                       </div>
                     ))}
-                    <button type="button" onClick={() => onAddItem?.(group.key)} className="cursor-pointer mt-2 w-full rounded-xl border border-dashed border-blue-200 bg-blue-50/50 px-3 py-2 text-xs font-semibold text-blue-700 hover-bg-blue-50">
+                    <button type="button" onClick={() => onAddItem?.(group.key)} className="cursor-pointer mt-2 w-100 rounded-xl border border-dashed border-blue-200 bg-blue-50/50 px-3 py-2 text-xs fw-semibold text-blue-700 hover-bg-blue-50">
                       {addItemLabel(group.label)}
                     </button>
                   </div>
                 ) : (
                   <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
-                    <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                    <p className="d-flex align-items-center gap-1 text-[10px] fw-semibold text-uppercase tracking-wide text-slate-500">
                       <Icon name={group.iconName || 'link'} className="text-[14px] text-blue-600" />
                       Tautan langsung
                     </p>
-                    <p className="mt-1 truncate font-mono text-blue-700">{group.href}</p>
+                    <p className="mt-1 text-truncate font-mono text-blue-700">{group.href}</p>
                   </div>
                 )}
               </div>

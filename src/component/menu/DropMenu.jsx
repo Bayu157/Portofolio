@@ -25,11 +25,11 @@ export function DropdownMenu({ items = [] }) {
   ));
   const wide = menuItems.length > itemsPerColumn;
 
-  const itemClass = 'flex items-center justify-start gap-3 rounded-lg px-4 py-2 text-left text-neutral-800 transition-colors hover-bg-neutral-100 hover-text-neutral-950';
+  const itemClass = 'd-flex align-items-center justify-content-start gap-3 rounded-lg px-4 py-2 text-start text-neutral-800 transition-colors hover-bg-neutral-100 hover-text-neutral-950';
 
   const renderItem = (item, key) => (
-    <ItemLink key={key} href={item.href} className={`${itemClass} ${wide ? 'whitespace-nowrap' : ''}`}>
-      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center text-neutral-800 dark-text-zinc-200">
+    <ItemLink key={key} href={item.href} className={`${itemClass} ${wide ? 'text-nowrap' : ''}`}>
+      <span className="d-inline-flex h-5 w-5 flex-shrink-0 align-items-center justify-content-center text-neutral-800 dark-text-zinc-200">
         <MenuIcon name={item.iconName || item.icon} />
       </span>
       <span>{item.label}</span>
@@ -37,17 +37,17 @@ export function DropdownMenu({ items = [] }) {
   );
 
   return (
-    <div className="absolute left-1/2 top-0 z-50 mt-0 w-[min(600px,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-lg border border-neutral-200 dark-border-white/10 bg-white dark-bg-zinc-900 p-4 font-semibold text-neutral-900 dark-text-zinc-100 shadow-[0_16px_40px_rgba(0,0,0,0.16)]">
+    <div className="position-absolute left-1/2 top-0 z-50 mt-0 w-[min(600px,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-lg border border-neutral-200 dark-border-white/10 bg-white dark-bg-zinc-900 p-4 fw-semibold text-neutral-900 dark-text-zinc-100 shadow-[0_16px_40px_rgba(0,0,0,0.16)]">
       {wide ? (
-        <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+        <div className="d-grid gap-4" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
           {columnedItems.map((column, columnIndex) => (
-            <div key={columnIndex} className="flex flex-col gap-2">
+            <div key={columnIndex} className="d-flex flex-column gap-2">
               {column.map((item, itemIndex) => renderItem(item, itemIndex))}
             </div>
           ))}
         </div>
       ) : (
-        <div className="flex flex-col gap-2">
+        <div className="d-flex flex-column gap-2">
           {menuItems.map((item, index) => renderItem(item, index))}
         </div>
       )}

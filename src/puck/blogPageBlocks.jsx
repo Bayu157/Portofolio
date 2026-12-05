@@ -91,9 +91,9 @@ function BlogFilterPanel() {
 
   return (
     <div className="card-surface overflow-hidden rounded-lg">
-      <div className="flex items-center gap-2 border-b border-neutral-200 px-5 py-4 dark-border-white/10">
+      <div className="d-flex align-items-center gap-2 border-b border-neutral-200 px-5 py-4 dark-border-white/10">
         <span className="material-symbols-outlined text-[20px] text-neutral-800 dark-text-zinc-200">filter_alt</span>
-        <h2 className="text-sm font-bold uppercase tracking-wider text-neutral-900 dark-text-zinc-100">Filter Blog</h2>
+        <h2 className="text-sm fw-bold text-uppercase tracking-wider text-neutral-900 dark-text-zinc-100">Filter Blog</h2>
       </div>
       <div className="p-5">
         <FilterFields
@@ -171,15 +171,15 @@ function BlogPaginationBlock({ totalPages = 2 }) {
 function BlogFrame() {
   return (
     <BlogProvider>
-    <div className="flex flex-col gap-4 pb-8 pt-2 md-pt-4">
+    <div className="d-flex flex-column gap-4 pb-8 pt-2 md-pt-4">
       <Motion>
         <DropZone zone="hero" allow={['HeroBlog']} style={{ height: 'auto' }} minEmptyHeight="180px" />
       </Motion>
-      <div className="flex flex-col gap-8 lg-flex-row">
-        <Motion delay={80} className="min-w-0 flex-1">
-          <DropZone zone="daftar" allow={['CariBlog', 'DaftarTulisan', 'PaginasiBlog']} className="flex flex-col gap-6" style={{ height: 'auto' }} minEmptyHeight="240px" />
+      <div className="d-flex flex-column gap-8 flex-lg-row">
+        <Motion delay={80} className="min-w-0 flex-fill">
+          <DropZone zone="daftar" allow={['CariBlog', 'DaftarTulisan', 'PaginasiBlog']} className="d-flex flex-column gap-6" style={{ height: 'auto' }} minEmptyHeight="240px" />
         </Motion>
-        <aside className="hidden w-72 shrink-0 self-start lg-block">
+        <aside className="d-none w-72 flex-shrink-0 align-self-start d-lg-block">
           <DropZone zone="filter" allow={['FilterBlog']} style={{ height: 'auto' }} minEmptyHeight="160px" />
         </aside>
       </div>

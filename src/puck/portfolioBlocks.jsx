@@ -32,7 +32,7 @@ function Dark({ children }) {
 
 function SocialIconField({ value, onChange }) {
   return (
-    <div className="flex flex-wrap gap-1.5">
+    <div className="d-flex flex-wrap gap-1.5">
       {SOCIAL_ICON_OPTIONS.map((option) => {
         const active = value === option.value;
         return (
@@ -41,7 +41,7 @@ function SocialIconField({ value, onChange }) {
             type="button"
             title={option.label}
             onClick={() => onChange(option.value)}
-            className={`cursor-pointer flex h-9 w-9 items-center justify-center rounded-lg border ${
+            className={`cursor-pointer d-flex h-9 w-9 align-items-center justify-content-center rounded-lg border ${
               active ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-slate-200 bg-white text-slate-700 hover-bg-slate-50'
             }`}
           >
@@ -80,7 +80,7 @@ function ButtonLinkField({ value, onChange }) {
   const selected = pages.find((page) => cmsPagePath(page.slug) === current.href);
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="d-flex flex-column gap-2">
       <LinkKindToggle
         value={current.target}
         onChange={(target) => onChange({
@@ -112,7 +112,7 @@ function ButtonLinkField({ value, onChange }) {
           value={current.href}
           onChange={(event) => onChange({ target: 'external', href: event.target.value })}
           placeholder="https://contoh.com"
-          className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 font-mono text-xs text-slate-800"
+          className="h-10 w-100 rounded-lg border border-slate-200 bg-white px-3 font-mono text-xs text-slate-800"
         />
       )}
     </div>
@@ -133,8 +133,8 @@ function ArrowLinkField({ value, onChange }) {
   };
 
   return (
-    <div className="flex flex-col gap-2">
-      <label className="flex items-center gap-2 text-sm text-slate-700">
+    <div className="d-flex flex-column gap-2">
+      <label className="d-flex align-items-center gap-2 text-sm text-slate-700">
         <input
           type="checkbox"
           checked={current.enabled}
@@ -473,7 +473,7 @@ export const portfolioComponents = {
         type: 'custom',
         label: 'Judul bagian',
         render: ({ value, onChange }) => (
-          <label className="flex items-center gap-2 text-sm text-slate-700">
+          <label className="d-flex align-items-center gap-2 text-sm text-slate-700">
             <input type="checkbox" checked={value !== false} onChange={(event) => onChange(event.target.checked)} />
             Tampilkan judul bagian
           </label>
@@ -483,7 +483,7 @@ export const portfolioComponents = {
         type: 'custom',
         label: 'Info dan peta',
         render: ({ value, onChange }) => (
-          <label className="flex items-center gap-2 text-sm text-slate-700">
+          <label className="d-flex align-items-center gap-2 text-sm text-slate-700">
             <input type="checkbox" checked={Boolean(value)} onChange={(event) => onChange(event.target.checked)} />
             Tampilkan info dan peta
           </label>
@@ -510,7 +510,7 @@ export const portfolioComponents = {
       showInfo: false,
     },
     render: (props) => (
-      <Motion className="w-full">
+      <Motion className="w-100">
         <Dark>
           <Contact {...props} />
         </Dark>

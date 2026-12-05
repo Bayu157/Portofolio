@@ -43,12 +43,12 @@ const Card = ({ data, accordion = false }) => {
 
   const body = (
     <>
-      <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-neutral-200 dark-border-white/10 bg-neutral-100 dark-bg-white/10">
+      <div className="d-flex h-10 w-10 flex-shrink-0 align-items-center justify-content-center overflow-hidden rounded-lg border border-neutral-200 dark-border-white/10 bg-neutral-100 dark-bg-white/10">
         {logo ? (
           <img
             src={logo}
             alt={`${data.company} logo`}
-            className="h-full w-full object-cover"
+            className="h-100 w-100 object-cover"
             loading="lazy"
             decoding="async"
           />
@@ -59,17 +59,17 @@ const Card = ({ data, accordion = false }) => {
         )}
       </div>
 
-      <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
-        <div className="min-w-0 flex-1">
-          <div className="flex min-w-0 items-center gap-1">
-            <h3 className="truncate text-[13px] font-semibold leading-tight text-neutral-900 dark-text-zinc-100">{data.company}</h3>
+      <div className="d-flex min-w-0 flex-fill align-items-center justify-content-between gap-2">
+        <div className="min-w-0 flex-fill">
+          <div className="d-flex min-w-0 align-items-center gap-1">
+            <h3 className="text-truncate text-[13px] fw-semibold leading-tight text-neutral-900 dark-text-zinc-100">{data.company}</h3>
             {data.websiteUrl ? (
               <a
                 href={data.websiteUrl}
                 onClick={(event) => event.stopPropagation()}
                 target="_blank"
                 rel="noreferrer"
-                className="shrink-0 text-neutral-800 dark-text-zinc-200 hover-text-neutral-950 dark-hover-text-white"
+                className="flex-shrink-0 text-neutral-800 dark-text-zinc-200 hover-text-neutral-950 dark-hover-text-white"
                 aria-label={`Situs ${data.company}`}
               >
                 <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -80,18 +80,18 @@ const Card = ({ data, accordion = false }) => {
             ) : null}
           </div>
           {data.role || data.period || data.location ? (
-            <div className="mt-0.5 flex min-w-0 items-center gap-2 overflow-hidden text-[11px] font-medium text-neutral-700 dark-text-zinc-300">
-              {data.role ? <span className="shrink-0">{data.role}</span> : null}
+            <div className="mt-0.5 d-flex min-w-0 align-items-center gap-2 overflow-hidden text-[11px] fw-medium text-neutral-700 dark-text-zinc-300">
+              {data.role ? <span className="flex-shrink-0">{data.role}</span> : null}
               {data.period ? (
-                <span className="inline-flex min-w-0 items-center gap-0.5 truncate">
+                <span className="d-inline-flex min-w-0 align-items-center gap-0.5 text-truncate">
                   <span className="material-symbols-outlined text-[12px]">calendar_month</span>
-                  <span className="truncate">{data.period}</span>
+                  <span className="text-truncate">{data.period}</span>
                 </span>
               ) : null}
               {data.location ? (
-                <span className="inline-flex min-w-0 items-center gap-0.5 truncate">
+                <span className="d-inline-flex min-w-0 align-items-center gap-0.5 text-truncate">
                   <span className="material-symbols-outlined text-[12px]">location_on</span>
-                  <span className="truncate">{data.location}</span>
+                  <span className="text-truncate">{data.location}</span>
                 </span>
               ) : null}
             </div>
@@ -99,7 +99,7 @@ const Card = ({ data, accordion = false }) => {
           {!accordion ? details : null}
         </div>
         {accordion ? (
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-neutral-200 dark-border-white/10 bg-white dark-bg-zinc-900 text-neutral-800 dark-text-zinc-200">
+          <span className="d-flex h-7 w-7 flex-shrink-0 align-items-center justify-content-center rounded-lg border border-neutral-200 dark-border-white/10 bg-white dark-bg-zinc-900 text-neutral-800 dark-text-zinc-200">
             <svg
               className={`h-3.5 w-3.5 ${isOpen ? 'rotate-180' : ''}`}
               fill="none"
@@ -128,12 +128,12 @@ const Card = ({ data, accordion = false }) => {
             event.preventDefault();
             toggle();
           }}
-          className="flex w-full cursor-pointer touch-manipulation items-center gap-3 bg-transparent p-0 text-left font-inherit"
+          className="d-flex w-100 cursor-pointer touch-manipulation align-items-center gap-3 bg-transparent p-0 text-start font-inherit"
         >
           {body}
         </div>
       ) : (
-        <div className="flex gap-4">{body}</div>
+        <div className="d-flex gap-4">{body}</div>
       )}
       {accordion && isOpen ? details : null}
     </article>
@@ -144,13 +144,13 @@ const EducationCard = ({ data }) => {
   const logo = useMediaUrl(data.logoUrl);
 
   return (
-    <article className="flex gap-4">
-      <div className="mt-1 flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-neutral-200 dark-border-white/10 bg-neutral-100 dark-bg-white/10">
+    <article className="d-flex gap-4">
+      <div className="mt-1 d-flex h-12 w-12 flex-shrink-0 align-items-center justify-content-center overflow-hidden rounded-lg border border-neutral-200 dark-border-white/10 bg-neutral-100 dark-bg-white/10">
         {logo ? (
           <img
             src={logo}
             alt={`${data.company} logo`}
-            className="w-full h-full object-cover"
+            className="w-100 h-100 object-cover"
             loading="lazy"
             decoding="async"
           />
@@ -161,10 +161,10 @@ const EducationCard = ({ data }) => {
         )}
       </div>
 
-      <div className="flex-1">
-        <div className="flex items-center gap-1.5 mb-0.5 justify-between">
-          <div className="flex items-center gap-1.5">
-            <h3 className="text-neutral-900 dark-text-zinc-100 font-semibold text-md group-hover-text-neutral-950 transition-colors">
+      <div className="flex-fill">
+        <div className="d-flex align-items-center gap-1.5 mb-0.5 justify-content-between">
+          <div className="d-flex align-items-center gap-1.5">
+            <h3 className="text-neutral-900 dark-text-zinc-100 fw-semibold text-md group-hover-text-neutral-950 transition-colors">
               {data.company}
             </h3>
           </div>
@@ -208,7 +208,7 @@ export const Education = ({ data }) => {
 
   return (
     <section>
-      <div className="flex flex-col divide-y divide-neutral-200 dark-divide-white/10">
+      <div className="d-flex flex-column divide-y divide-neutral-200 dark-divide-white/10">
         {list.map((item, itemIndex) => (
           <div key={item.id || itemIndex} className="py-5 first-pt-0 last-pb-0">
             <EducationCard data={item} />
@@ -226,7 +226,7 @@ const Experience = ({ title = 'Experience', heading = 'Tempat saya bertumbuh', i
     <section id="experience" className="scroll-mt-20">
       <SectionHeading eyebrow={title} title={heading} action={<SectionArrow link={arrowLink} />} />
 
-      <div className="flex flex-col gap-4">
+      <div className="d-flex flex-column gap-4">
         {(Array.isArray(items) && items.length > 0 ? items : Data).map((exp, itemIndex) => (
           <div key={exp.id || itemIndex} className="card-surface rounded-lg p-5 md-p-6">
             <Card data={exp} accordion />
