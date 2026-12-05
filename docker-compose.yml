@@ -4,27 +4,39 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: portofolio
+      POSTGRES_DB: Portofolio
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      # Postgres 18 image uses /var/lib/postgresql (not .../data)
+      - pgdata:/var/lib/postgresql
+      - ./backups:/backups
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U postgres -d portofolio']
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d Portofolio']
       interval: 3s
       timeout: 5s
       retries: 20
 
   app:
     build: .
-    ports:
-      - '3001:3001'
+    expose:
+      - '3001'
     environment:
       PORT: '3001'
-      DATABASE_URL: postgres://postgres:postgres@db:5432/portofolio
+      DATABASE_URL: postgres://postgres:postgres@db:5432/Portofolio
     volumes:
       - uploads:/app/uploads
     depends_on:
       db:
         condition: service_healthy
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - '0.0.0.0:80:80'
+      - '0.0.0.0:8080:80'
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
 
 volumes:
   pgdata:
