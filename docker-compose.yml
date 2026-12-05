@@ -50,6 +50,17 @@ services:
       web:
         ipv4_address: 172.28.0.20
 
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      - nginx
+    networks:
+      - web
+
 volumes:
   pgdata:
   uploads:
