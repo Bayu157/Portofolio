@@ -9,7 +9,7 @@ import Portfolio from '../component/section/portofolio.jsx';
 import Tech, { techCategories } from '../component/section/techStack.jsx';
 import { techIconOptions } from '../component/section/techIcons.jsx';
 import { defaultProjects } from '../component/section/portofolio.jsx';
-import Contact from '../component/section/contact.jsx';
+import Contact, { contactInfo } from '../component/section/contact.jsx';
 import { Motion } from './motion.jsx';
 import DevNotice from '../component/section/DevNotice.jsx';
 import { listPages } from '../cms/api.js';
@@ -41,9 +41,8 @@ function SocialIconField({ value, onChange }) {
             type="button"
             title={option.label}
             onClick={() => onChange(option.value)}
-            className={`cursor-pointer d-flex h-9 w-9 align-items-center justify-content-center rounded-lg border ${
-              active ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-slate-200 bg-white text-slate-700 hover-bg-slate-50'
-            }`}
+            className={`cursor-pointer d-flex h-9 w-9 align-items-center justify-content-center rounded-lg border ${active ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-slate-200 bg-white text-slate-700 hover-bg-slate-50'
+              }`}
           >
             <SocialGlyph name={option.value} />
           </button>
@@ -179,7 +178,7 @@ const defaultEducation = [
 
 const tagFields = {
   name: { type: 'text', label: 'Nama' },
-  icon: { type: 'text', label: 'Ikon' },
+  icon: { type: 'select', label: 'Ikon', options: techIconOptions },
 };
 
 const heroCopy = 'Transforming complex challenges into immersive, high-performance 3D web experiences through elegant engineering and creative vision.';
@@ -459,7 +458,22 @@ export const portfolioComponents = {
       index: { type: 'text', label: 'Nomor' },
       title: { type: 'text', label: 'Judul' },
       intro: { type: 'textarea', label: 'Pengantar' },
-      email: { type: 'text', label: 'Email' },
+      contactName: { type: 'text', label: 'Nama' },
+      address: { type: 'textarea', label: 'Alamat' },
+      phone: { type: 'text', label: 'Nomor telepon' },
+      email: { type: 'text', label: 'Email (mengarah ke Gmail)' },
+      mapQuery: { type: 'text', label: 'Lokasi peta' },
+      socials: {
+        type: 'array',
+        label: 'Sosial media',
+        arrayFields: {
+          label: { type: 'text', label: 'Nama' },
+          url: { type: 'text', label: 'Tautan' },
+          icon: socialIconField,
+        },
+        defaultItemProps: { label: 'Sosial media', url: 'https://', icon: 'website' },
+        getItemSummary: (item) => item.label || 'Sosial media',
+      },
       formTitle: { type: 'text', label: 'Judul formulir' },
       nameLabel: { type: 'text', label: 'Label nama' },
       emailLabel: { type: 'text', label: 'Label email' },
@@ -496,7 +510,17 @@ export const portfolioComponents = {
       title: 'Contact',
       arrowLink: emptyArrowLink,
       intro: "Have a project in mind or just want to chat? I'm always open to new opportunities and collaborations. Let's build something great together!",
-      email: '',
+      contactName: 'Marcello Bayu Denar W',
+      address: contactInfo.address,
+      phone: contactInfo.phone,
+      email: contactInfo.email,
+      mapQuery: contactInfo.mapQuery,
+      socials: [
+        { label: 'Portfolio', url: '#', icon: 'website' },
+        { label: 'GitHub', url: '#', icon: 'github' },
+        { label: 'Twitter', url: '#', icon: 'twitter' },
+        { label: 'Email', url: contactInfo.email, icon: 'email' },
+      ],
       formTitle: 'Send a Message',
       nameLabel: 'Your name',
       emailLabel: 'Email address',

@@ -9,6 +9,7 @@ import { MobileSnap } from './MobileSnap.jsx';
 import Reveal from './Reveal.jsx';
 import SectionArrow from './SectionArrow.jsx';
 import SectionHeading, { SectionLink } from './SectionHeading.jsx';
+import { TechGlyph } from './techIcons.jsx';
 
 const defaultProject = {
     id: 'streaming-anime',
@@ -130,7 +131,7 @@ export const ProjectCard = ({ project = defaultProject, expanded = false, onSele
                                 ? 'd-flex align-items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs fw-semibold text-slate-900'
                                 : 'd-flex align-items-center gap-1 rounded-lg border border-neutral-200 bg-white px-2.5 py-1 text-[11px] fw-medium text-neutral-700 dark-border-white/10 dark-bg-white/5 dark-text-zinc-300'}
                         >
-                            <span className="material-symbols-outlined text-[13px] text-neutral-900 dark-text-zinc-100">{tag.icon}</span>
+                            <TechGlyph name={tag.icon} className="h-3.5 w-3.5 flex-shrink-0 text-neutral-900 dark-text-zinc-100 text-[13px]" />
                             <span>{tag.name}</span>
                         </span>
                     ))}
@@ -320,6 +321,21 @@ export const defaultProjects = fallbackProjects.map((item) => ({
     badge: item.category,
 }));
 
+function ProjectDetailImage({ imageUrl, caption, alt }) {
+    const src = useMediaUrl(imageUrl || '');
+    if (!src) return null;
+    return (
+        <figure className="m-0 overflow-hidden rounded-lg border border-neutral-200 dark-border-white/10 bg-neutral-50 dark-bg-white/5">
+            <img src={src} alt={caption || alt} className="h-auto w-100 object-contain" loading="lazy" />
+            {caption ? (
+                <figcaption className="px-3 py-2 text-xs text-neutral-600 dark-text-zinc-400">
+                    {caption}
+                </figcaption>
+            ) : null}
+        </figure>
+    );
+}
+
 export function ProjectDetailModal({ project, onClose }) {
     const [shown, setShown] = useState(project);
     const [visible, setVisible] = useState(false);
@@ -351,7 +367,7 @@ export function ProjectDetailModal({ project, onClose }) {
     }, [shown, onClose]);
 
     if (!shown) return null;
-    const paragraphs = detailParagraphs(shown);
+    const items = detailItems(shown);
     const category = shown.category || shown.badge || 'Web';
 
     return createPortal(
@@ -386,17 +402,25 @@ export function ProjectDetailModal({ project, onClose }) {
                             <ul className="d-flex flex-wrap gap-1.5">
                                 {shown.tags.map((tag) => (
                                     <li key={tag.name} className="d-inline-flex align-items-center gap-1 rounded-lg border border-neutral-200 dark-border-white/10 bg-neutral-100 dark-bg-white/10 px-2.5 py-1 text-xs fw-medium text-neutral-900 dark-text-zinc-100">
-                                        <span className="material-symbols-outlined text-[13px]">{tag.icon}</span>
+                                        <TechGlyph name={tag.icon} className="h-3.5 w-3.5 flex-shrink-0 text-[13px]" />
                                         {tag.name}
                                     </li>
                                 ))}
                             </ul>
                         ) : null}
-                        {paragraphs.length ? (
+                        {items.length ? (
                             <div className="d-flex flex-column gap-4">
-                                {paragraphs.map((paragraph) => (
-                                    <p key={paragraph} className="text-sm leading-relaxed text-neutral-800 dark-text-zinc-200 md-text-base">{paragraph}</p>
-                                ))}
+                                {items.map((item, idx) => {
+                                    if (typeof item === 'string') {
+                                        return <p key={idx} className="text-sm leading-relaxed text-neutral-800 dark-text-zinc-200 md-text-base">{item}</p>;
+                                    }
+                                    if (item?.type === 'image') {
+                                        return <ProjectDetailImage key={idx} imageUrl={item.imageUrl} caption={item.caption} alt={shown.title} />;
+                                    }
+                                    return item?.text ? (
+                                        <p key={idx} className="text-sm leading-relaxed text-neutral-800 dark-text-zinc-200 md-text-base">{item.text}</p>
+                                    ) : null;
+                                })}
                             </div>
                         ) : null}
                     </div>
@@ -407,7 +431,7 @@ export function ProjectDetailModal({ project, onClose }) {
     );
 }
 
-function detailParagraphs(project) {
+function detailItems(project) {
     if (Array.isArray(project.detail) && project.detail.length) return project.detail;
     if (typeof project.detail === 'string' && project.detail.trim()) {
         return project.detail.split(/\n{2,}/).map((part) => part.trim()).filter(Boolean);

@@ -6,7 +6,7 @@ import SectionHeading from './SectionHeading.jsx';
 
 export const TechStackCard = ({ category }) => {
   return (
-    <div className="position-relative d-flex h-100 flex-column gap-4 overflow-hidden rounded-lg border border-neutral-300 dark-border-white/15 bg-white dark-bg-zinc-900 p-6 shadow-sm md-gap-2 md-p-3">
+    <div className="position-relative d-flex h-100 flex-fill flex-column gap-4 overflow-hidden rounded-lg border border-neutral-300 dark-border-white/15 bg-white dark-bg-zinc-900 p-6 shadow-sm md-gap-2 md-p-3">
       <div className="d-flex flex-shrink-0 flex-row align-items-center gap-4 border-b border-neutral-200 dark-border-white/10 pb-4 md-gap-2.5 md-pb-2">
         <div className="d-flex h-12 w-12 flex-shrink-0 align-items-center justify-content-center rounded-lg border border-neutral-200 dark-border-white/10 bg-neutral-100 dark-bg-white/10 text-neutral-900 dark-text-zinc-100 md-h-8 md-w-8">
           <span className="material-symbols-outlined text-[24px] md-text-[20px]">

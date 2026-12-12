@@ -131,13 +131,13 @@ export function AboutTabs({ counts, panels }) {
 export function AboutIntro({ paragraphs = ABOUT_COPY }) {
   return (
     <div className="card-surface d-flex flex-column gap-5 rounded-lg p-5 sm-p-8 md-p-10">
-      <h1 className="d-inline-flex w-fit align-items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 py-1 text-[11px] fw-semibold text-uppercase tracking-[0.2em] text-neutral-700 dark-border-white/10 dark-bg-zinc-900 dark-text-zinc-300">
+      <h1 className="d-inline-flex w-fit align-items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 py-1 text-[11px] fw-semibold text-uppercase tracking-[0.2em] text-neutral-700 dark-border-white/10 dark-bg-zinc-900 dark-text-white">
         <span className="material-symbols-outlined text-[14px]">person</span>
         About Me
       </h1>
       <div className="d-flex w-100 max-w-3xl flex-column gap-4">
         {paragraphs.map((paragraph) => (
-          <p key={paragraph} className="w-100 text-justify text-sm leading-relaxed text-neutral-600 sm-text-base dark-text-zinc-400">{paragraph}</p>
+          <p key={paragraph} className="w-100 text-justify text-sm leading-relaxed text-neutral-600 sm-text-base dark-text-white">{paragraph}</p>
         ))}
       </div>
     </div>

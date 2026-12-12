@@ -58,13 +58,22 @@ function Label({ children, required }) {
   );
 }
 
-function LocationMap() {
-  const { mapLat: lat, mapLng: lng, mapQuery } = contactInfo;
+function gmailComposeUrl(value) {
+  const raw = String(value || '').trim();
+  if (!raw || raw === '#') return '#';
+  if (/^https?:\/\//i.test(raw)) return raw;
+  const email = raw.replace(/^mailto:/i, '').trim();
+  if (!email) return '#';
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
+}
+
+function LocationMap({ mapQuery = contactInfo.mapQuery }) {
+  const { mapLat: lat, mapLng: lng } = contactInfo;
   const padX = 0.02;
   const padY = 0.008;
   const bbox = `${lng - padX},${lat - padY},${lng + padX},${lat + padY}`;
   const osm = `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bbox)}&layer=mapnik&marker=${lat}%2C${lng}`;
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery || contactInfo.mapQuery)}`;
 
   return (
     <a
@@ -84,7 +93,7 @@ function LocationMap() {
   );
 }
 
-function InfoRow({ icon, label, value, href }) {
+function InfoRow({ icon, label, value, href, external = false }) {
   return (
     <div className="d-flex gap-3 px-4 py-4">
       <span className="d-flex h-10 w-10 flex-shrink-0 align-items-center justify-content-center rounded-lg border border-neutral-200 dark-border-white/10 text-neutral-900 dark-text-zinc-100">
@@ -93,7 +102,14 @@ function InfoRow({ icon, label, value, href }) {
       <div className="min-w-0">
         <p className="text-[11px] fw-semibold text-uppercase tracking-[0.16em] text-neutral-500 dark-text-zinc-400">{label}</p>
         {href ? (
-          <a href={href} className="mt-1 d-block break-words text-sm fw-medium text-neutral-900 dark-text-zinc-100 hover-underline">{value}</a>
+          <a
+            href={href}
+            target={external ? '_blank' : undefined}
+            rel={external ? 'noreferrer' : undefined}
+            className="mt-1 d-block break-words text-sm fw-medium text-neutral-900 dark-text-zinc-100 hover-underline"
+          >
+            {value}
+          </a>
         ) : (
           <p className="mt-1 text-sm fw-medium leading-relaxed text-neutral-900 dark-text-zinc-100">{value}</p>
         )}
@@ -108,6 +124,12 @@ export const Contact = ({
   index = '05',
   title = 'Contact',
   intro = "Have a project in mind or just want to chat? I'm always open to new opportunities and collaborations. Let's build something great together!",
+  contactName = '',
+  address = contactInfo.address,
+  phone = contactInfo.phone,
+  email = contactInfo.email,
+  mapQuery = contactInfo.mapQuery,
+  socials = defaultSocials,
   formTitle = 'Send a Message',
   buttonLabel = 'Send Message',
   arrowLink,
@@ -152,11 +174,12 @@ export const Contact = ({
       <div className="d-flex flex-column gap-4 d-lg-grid lg-grid-cols-2 lg-items-stretch lg-gap-6">
         {showInfo ? (
           <div className="d-flex min-h-0 flex-column gap-3 lg-h-full">
-            <LocationMap />
+            <LocationMap mapQuery={mapQuery} />
             <div className="card-surface divide-y divide-neutral-200 overflow-hidden rounded-lg dark-divide-white/10">
-              <InfoRow icon="location_on" label="Address" value={contactInfo.address} />
-              <InfoRow icon="call" label="Phone" value={contactInfo.phone} href={`tel:${contactInfo.phone.replace(/\s/g, '')}`} />
-              <InfoRow icon="mail" label="Email" value={contactInfo.email} href={`mailto:${contactInfo.email}`} />
+              {contactName ? <InfoRow icon="person" label="Name" value={contactName} /> : null}
+              {address ? <InfoRow icon="location_on" label="Address" value={address} /> : null}
+              {phone ? <InfoRow icon="call" label="Phone" value={phone} href={`tel:${phone.replace(/\s/g, '')}`} /> : null}
+              {email ? <InfoRow icon="mail" label="Email" value={email} href={gmailComposeUrl(email)} external /> : null}
             </div>
           </div>
         ) : null}
@@ -169,12 +192,24 @@ export const Contact = ({
                 <p className="mt-1 text-sm leading-relaxed text-neutral-500 dark-text-zinc-400">{intro}</p>
               </div>
               {showInfo ? (
-                <div className="d-flex gap-2">
-                  {defaultSocials.map((social) => (
-                    <a key={social.label} href={social.url || '#'} aria-label={social.label} className="d-flex h-10 w-10 align-items-center justify-content-center rounded-lg border border-neutral-200 dark-border-white/10 text-neutral-900 dark-text-zinc-100 transition-colors hover-border-neutral-900 dark-hover-border-zinc-100 hover-bg-neutral-900 dark-hover-bg-zinc-200 hover-text-white dark-hover-text-zinc-950">
-                      <SocialGlyph name={social.icon} />
-                    </a>
-                  ))}
+                <div className="d-flex flex-wrap gap-2">
+                  {(Array.isArray(socials) && socials.length ? socials : defaultSocials).map((social, idx) => {
+                    const isEmail = social.icon === 'email' || String(social.url || '').startsWith('mailto:') || EMAIL_PATTERN.test(String(social.url || '').trim());
+                    const socialHref = isEmail ? gmailComposeUrl(social.url && social.url !== '#' ? social.url : email) : (social.url || '#');
+                    const isExternal = /^https?:\/\//i.test(socialHref);
+                    return (
+                      <a
+                        key={`${social.label || 'social'}-${idx}`}
+                        href={socialHref}
+                        target={isExternal ? '_blank' : undefined}
+                        rel={isExternal ? 'noreferrer' : undefined}
+                        aria-label={social.label || 'Sosial media'}
+                        className="d-flex h-10 w-10 align-items-center justify-content-center rounded-lg border border-neutral-200 dark-border-white/10 text-neutral-900 dark-text-zinc-100 transition-colors hover-border-neutral-900 dark-hover-border-zinc-100 hover-bg-neutral-900 dark-hover-bg-zinc-200 hover-text-white dark-hover-text-zinc-950"
+                      >
+                        <SocialGlyph name={social.icon} />
+                      </a>
+                    );
+                  })}
                 </div>
               ) : null}
             </div>

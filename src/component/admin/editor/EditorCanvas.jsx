@@ -94,6 +94,10 @@ export default function EditorCanvas({
           min-width: 0;
           max-width: 100%;
         }
+        .page-editor [class*="_Input_"] {
+          display: block;
+          width: 100%;
+        }
         .page-editor article p,
         .page-editor article li,
         .page-editor article h1,

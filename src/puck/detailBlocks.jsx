@@ -77,11 +77,60 @@ const tagFields = {
   label: 'Tag',
   arrayFields: {
     name: { type: 'text', label: 'Nama' },
-    icon: { type: 'text', label: 'Ikon' },
+    icon: { type: 'select', label: 'Ikon', options: techIconOptions },
   },
-  defaultItemProps: { name: 'React', icon: 'javascript' },
+  defaultItemProps: { name: 'React', icon: 'react' },
   getItemSummary: (item) => item.name || 'Tag',
 };
+
+const detailItemFields = {
+  type: 'array',
+  label: 'Detail (Paragraf / Gambar)',
+  arrayFields: {
+    type: {
+      type: 'select',
+      label: 'Tipe Konten',
+      options: [
+        { label: 'Paragraf', value: 'paragraph' },
+        { label: 'Gambar', value: 'image' },
+      ],
+    },
+    text: { type: 'textarea', label: 'Teks Paragraf' },
+    imageUrl: imageField,
+    caption: { type: 'text', label: 'Keterangan Gambar' },
+  },
+  defaultItemProps: {
+    type: 'paragraph',
+    text: 'Paragraf detail baru.',
+    imageUrl: '',
+    caption: '',
+  },
+  getItemSummary: (item) => {
+    if (item?.type === 'image') return item.caption ? `Gambar: ${item.caption}` : 'Gambar';
+    return item?.text ? item.text.slice(0, 40) : 'Paragraf';
+  },
+};
+
+function migrateDetailItems({ props }) {
+  if (Array.isArray(props.detail)) {
+    const normalized = props.detail.map((entry) =>
+      typeof entry === 'string'
+        ? { type: 'paragraph', text: entry, imageUrl: '', caption: '' }
+        : entry
+    );
+    return { props: { detail: normalized } };
+  }
+  if (typeof props.detail === 'string' && props.detail.trim()) {
+    const normalized = paragraphsOf(props.detail).map((text) => ({
+      type: 'paragraph',
+      text,
+      imageUrl: '',
+      caption: '',
+    }));
+    return { props: { detail: normalized } };
+  }
+  return { props };
+}
 
 export const detailComponents = {
   PengantarAbout: {
@@ -193,16 +242,17 @@ export const detailComponents = {
       category: { type: 'text', label: 'Kategori' },
       badge: { type: 'text', label: 'Lencana' },
       description: { type: 'textarea', label: 'Ringkasan' },
-      detail: { type: 'textarea', label: 'Detail (pisahkan paragraf dengan baris kosong)' },
+      detail: detailItemFields,
       imageUrl: imageField,
       tags: tagFields,
     },
+    resolveData: migrateDetailItems,
     defaultProps: {
       title: 'Proyek baru',
       category: 'Web',
       badge: 'Web',
       description: 'Ringkasan singkat proyek.',
-      detail: '',
+      detail: [],
       imageUrl: '',
       tags: [],
     },
@@ -217,7 +267,7 @@ export const detailComponents = {
               category: name,
               badge: badge || name,
               description,
-              detail: paragraphsOf(detail),
+              detail: Array.isArray(detail) ? detail : paragraphsOf(detail),
               imageUrl: imageUrl || '',
               tags: tags || [],
             }}
