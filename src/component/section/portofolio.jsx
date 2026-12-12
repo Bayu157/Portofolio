@@ -354,14 +354,17 @@ export function ProjectDetailModal({ project, onClose }) {
 
     useEffect(() => {
         if (!shown) return undefined;
-        const previous = document.body.style.overflow;
-        document.body.style.overflow = 'd-none';
+        const previousBodyOverflow = document.body.style.overflow;
+        const previousHtmlOverflow = document.documentElement.style.overflow;
+        document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
         const onKey = (event) => {
             if (event.key === 'Escape') onClose();
         };
         window.addEventListener('keydown', onKey);
         return () => {
-            document.body.style.overflow = previous;
+            document.body.style.overflow = previousBodyOverflow;
+            document.documentElement.style.overflow = previousHtmlOverflow;
             window.removeEventListener('keydown', onKey);
         };
     }, [shown, onClose]);
@@ -377,7 +380,7 @@ export function ProjectDetailModal({ project, onClose }) {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="project-title"
-                className={`position-relative z-10 d-flex max-h-[70vh] w-100 max-w-3xl flex-column overflow-hidden rounded-lg border border-neutral-300 bg-white shadow-xl transition-[opacity,transform] duration-150 ease-out motion-reduce-transition-none dark-border-white/15 dark-bg-zinc-900 ${visible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}
+                className={`project-detail-dialog position-relative z-10 d-flex w-100 flex-column overflow-hidden rounded-lg border border-neutral-300 bg-white shadow-xl transition-[opacity,transform] duration-150 ease-out motion-reduce-transition-none dark-border-white/15 dark-bg-zinc-900 ${visible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}
             >
                 <button
                     type="button"
@@ -387,43 +390,43 @@ export function ProjectDetailModal({ project, onClose }) {
                 >
                     <span className="material-symbols-outlined text-[22px]">close</span>
                 </button>
-                <div className="min-h-0 flex-fill overflow-y-auto overscroll-contain">
+                <div className="project-detail-scroll min-h-0 flex-fill overflow-y-auto overscroll-contain">
                     {imageSrc ? (
                         <img src={imageSrc} alt={shown.title} className="h-64 w-100 object-cover object-top md-h-80" />
                     ) : null}
-                    <div className="d-flex flex-column gap-5 px-6 py-6 md-gap-6 md-px-10 md-py-8">
-                        <div className="d-flex align-items-start justify-content-between gap-4">
-                            <h2 id="project-title" className="min-w-0 text-2xl fw-bold tracking-tight text-neutral-950 dark-text-zinc-50 md-text-4xl">{shown.title}</h2>
-                            <span className="mt-1 flex-shrink-0 rounded-lg border border-neutral-200 dark-border-white/10 bg-neutral-100 dark-bg-white/10 px-3 py-1 text-xs fw-semibold text-neutral-900 dark-text-zinc-100">
-                                {category}
-                            </span>
-                        </div>
-                        {shown.tags?.length ? (
-                            <ul className="d-flex flex-wrap gap-1.5">
-                                {shown.tags.map((tag) => (
-                                    <li key={tag.name} className="d-inline-flex align-items-center gap-1 rounded-lg border border-neutral-200 dark-border-white/10 bg-neutral-100 dark-bg-white/10 px-2.5 py-1 text-xs fw-medium text-neutral-900 dark-text-zinc-100">
-                                        <TechGlyph name={tag.icon} className="h-3.5 w-3.5 flex-shrink-0 text-[13px]" />
-                                        {tag.name}
-                                    </li>
-                                ))}
-                            </ul>
-                        ) : null}
-                        {items.length ? (
-                            <div className="d-flex flex-column gap-4">
-                                {items.map((item, idx) => {
-                                    if (typeof item === 'string') {
-                                        return <p key={idx} className="text-sm leading-relaxed text-neutral-800 dark-text-zinc-200 md-text-base">{item}</p>;
-                                    }
-                                    if (item?.type === 'image') {
-                                        return <ProjectDetailImage key={idx} imageUrl={item.imageUrl} caption={item.caption} alt={shown.title} />;
-                                    }
-                                    return item?.text ? (
-                                        <p key={idx} className="text-sm leading-relaxed text-neutral-800 dark-text-zinc-200 md-text-base">{item.text}</p>
-                                    ) : null;
-                                })}
+                    <div className="mx-auto d-flex w-100 max-w-3xl flex-column gap-5 px-6 py-6 md-gap-6 md-px-10 md-py-8">
+                            <div className="d-flex align-items-start justify-content-between gap-4">
+                                <h2 id="project-title" className="min-w-0 text-2xl fw-bold tracking-tight text-neutral-950 dark-text-zinc-50 md-text-4xl">{shown.title}</h2>
+                                <span className="mt-1 flex-shrink-0 rounded-lg border border-neutral-200 dark-border-white/10 bg-neutral-100 dark-bg-white/10 px-3 py-1 text-xs fw-semibold text-neutral-900 dark-text-zinc-100">
+                                    {category}
+                                </span>
                             </div>
-                        ) : null}
-                    </div>
+                            {shown.tags?.length ? (
+                                <ul className="d-flex flex-wrap gap-1.5">
+                                    {shown.tags.map((tag) => (
+                                        <li key={tag.name} className="d-inline-flex align-items-center gap-1 rounded-lg border border-neutral-200 dark-border-white/10 bg-neutral-100 dark-bg-white/10 px-2.5 py-1 text-xs fw-medium text-neutral-900 dark-text-zinc-100">
+                                            <TechGlyph name={tag.icon} className="h-3.5 w-3.5 flex-shrink-0 text-[13px]" />
+                                            {tag.name}
+                                        </li>
+                                    ))}
+                                </ul>
+                            ) : null}
+                            {items.length ? (
+                                <div className="d-flex flex-column gap-4">
+                                    {items.map((item, idx) => {
+                                        if (typeof item === 'string') {
+                                            return <p key={idx} className="text-justify text-sm leading-relaxed text-neutral-800 dark-text-zinc-200 md-text-base">{item}</p>;
+                                        }
+                                        if (item?.type === 'image') {
+                                            return <ProjectDetailImage key={idx} imageUrl={item.imageUrl} caption={item.caption} alt={shown.title} />;
+                                        }
+                                        return item?.text ? (
+                                            <p key={idx} className="text-justify text-sm leading-relaxed text-neutral-800 dark-text-zinc-200 md-text-base">{item.text}</p>
+                                        ) : null;
+                                    })}
+                                </div>
+                            ) : null}
+                        </div>
                 </div>
             </div>
         </div>,

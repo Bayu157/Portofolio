@@ -402,6 +402,30 @@ html.dark .card-hover-hover {
   box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(15, 23, 42, 0.05);
 }
 
+.project-detail-dialog {
+  max-height: 70vh;
+  max-width: 48rem;
+}
+
+@media (min-width: 1200px) and (max-width: 1536px) {
+  .project-detail-dialog {
+    max-width: 56rem;
+    height: 92vh;
+    max-height: 92vh;
+  }
+}
+
+@media (min-width: 768px) {
+  .project-detail-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .project-detail-scroll::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 .login-mesh {
   background-color: #3b0764;
   background-image:
