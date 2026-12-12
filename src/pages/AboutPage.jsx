@@ -4,6 +4,8 @@ import ContentLayout from '../component/layout/ContentLayout.jsx';
 import { TimelineCard, educationData, experienceData } from '../component/section/career.jsx';
 import { MobileSnap } from '../component/section/MobileSnap.jsx';
 import { TechStackCard, techCategories } from '../component/section/techStack.jsx';
+import profileImg from '../assets/404.jpg';
+import { useMediaUrl } from '../cms/useCms.js';
 
 const ABOUT_COPY = [
   'I am a passionate Software Engineer dedicated to transforming complex challenges into efficient, modern, and user-centric web experiences. I focus on building clean, well-architected solutions that blend robust backend logic with intuitive frontend design.',
@@ -128,17 +130,26 @@ export function AboutTabs({ counts, panels }) {
   );
 }
 
-export function AboutIntro({ paragraphs = ABOUT_COPY }) {
+export function AboutIntro({ paragraphs = ABOUT_COPY, image }) {
+  const photo = useMediaUrl(image) || profileImg;
   return (
-    <div className="card-surface d-flex flex-column gap-5 rounded-lg p-5 sm-p-8 md-p-10">
-      <h1 className="d-inline-flex w-fit align-items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 py-1 text-[11px] fw-semibold text-uppercase tracking-[0.2em] text-neutral-700 dark-border-white/10 dark-bg-zinc-900 dark-text-white">
-        <span className="material-symbols-outlined text-[14px]">person</span>
-        About Me
-      </h1>
-      <div className="d-flex w-100 max-w-3xl flex-column gap-4">
-        {paragraphs.map((paragraph) => (
-          <p key={paragraph} className="w-100 text-justify text-sm leading-relaxed text-neutral-600 sm-text-base dark-text-white">{paragraph}</p>
-        ))}
+    <div className="card-surface d-flex flex-column flex-md-row align-items-md-center justify-content-md-between gap-6 rounded-lg p-5 sm-p-8 md-p-10">
+      <div className="d-flex min-w-0 flex-fill flex-column gap-5">
+        <h1 className="d-inline-flex w-fit align-items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 py-1 text-[11px] fw-semibold text-uppercase tracking-[0.2em] text-neutral-700 dark-border-white/10 dark-bg-zinc-900 dark-text-white">
+          <span className="material-symbols-outlined text-[14px]">person</span>
+          About Me
+        </h1>
+        <div className="d-flex w-100 max-w-3xl flex-column gap-4">
+          {paragraphs.map((paragraph) => (
+            <p key={paragraph} className="w-100 text-justify text-sm leading-relaxed text-neutral-600 sm-text-base dark-text-white">{paragraph}</p>
+          ))}
+        </div>
+      </div>
+
+      <div className="mx-auto w-100 max-w-xs flex-shrink-0 md-mx-0 md-w-56 lg-w-64">
+        <div className="aspect-square w-100 overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100 p-1.5 shadow-sm dark-border-white/10 dark-bg-white/10">
+          <img src={photo} alt="Profile" className="h-100 w-100 rounded-lg object-cover" />
+        </div>
       </div>
     </div>
   );

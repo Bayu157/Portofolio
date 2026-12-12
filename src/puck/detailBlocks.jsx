@@ -118,7 +118,7 @@ function migrateDetailItems({ props }) {
         ? { type: 'paragraph', text: entry, imageUrl: '', caption: '' }
         : entry
     );
-    return { props: { detail: normalized } };
+    return { props: { ...props, detail: normalized } };
   }
   if (typeof props.detail === 'string' && props.detail.trim()) {
     const normalized = paragraphsOf(props.detail).map((text) => ({
@@ -127,7 +127,7 @@ function migrateDetailItems({ props }) {
       imageUrl: '',
       caption: '',
     }));
-    return { props: { detail: normalized } };
+    return { props: { ...props, detail: normalized } };
   }
   return { props };
 }
@@ -136,6 +136,7 @@ export const detailComponents = {
   PengantarAbout: {
     label: 'About me',
     fields: {
+      image: imageField,
       paragraphs: {
         type: 'array',
         label: 'Paragraf',
@@ -145,13 +146,14 @@ export const detailComponents = {
       },
     },
     defaultProps: {
+      image: '',
       paragraphs: [
         { text: 'I am a passionate Software Engineer dedicated to transforming complex challenges into efficient, modern, and user-centric web experiences. I focus on building clean, well-architected solutions that blend robust backend logic with intuitive frontend design.' },
         { text: 'Driven by curiosity, I continuously expand my technical skillset across modern frameworks, cloud technologies, and distributed systems to build high-performance software.' },
       ],
     },
-    render: ({ paragraphs }) => (
-      <AboutIntro paragraphs={(paragraphs || []).map((item) => item.text).filter(Boolean)} />
+    render: ({ image, paragraphs }) => (
+      <AboutIntro image={image} paragraphs={(paragraphs || []).map((item) => item.text).filter(Boolean)} />
     ),
   },
   KartuSkill: {
@@ -252,7 +254,7 @@ export const detailComponents = {
       category: 'Web',
       badge: 'Web',
       description: 'Ringkasan singkat proyek.',
-      detail: [],
+      detail: [{ type: 'paragraph', text: 'Jelaskan detail proyek di sini.', imageUrl: '', caption: '' }],
       imageUrl: '',
       tags: [],
     },

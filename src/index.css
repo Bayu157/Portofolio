@@ -209,7 +209,13 @@ html.dark .edge-fade-right {
 }
 
 .snap-row > * {
+  display: flex;
+  flex-direction: column;
   align-self: stretch;
+}
+
+.snap-row > * > * {
+  flex: 1 1 auto;
 }
 
 .snap-list {
