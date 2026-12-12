@@ -101,10 +101,10 @@ export function MobileSnap({ items, renderItem }) {
       <div
         ref={scrollerRef}
         onScroll={onScroll}
-        className="d-flex flex-nowrap align-items-stretch gap-4 overflow-x-auto overflow-y-hidden scroll-smooth snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+        className="mobile-snap-track scroll-smooth"
       >
         {slides.map((item, index) => (
-          <div key={item.id || item.title || index} className="d-flex flex-column w-100 min-w-full flex-shrink-0 snap-start">
+          <div key={item.id || item.title || index} className="d-flex flex-column h-100">
             {renderItem(item, index)}
           </div>
         ))}

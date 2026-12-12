@@ -181,44 +181,48 @@ html.dark .edge-fade-right {
 }
 
 .snap-row,
-.snap-list {
-  display: flex !important;
+.snap-list,
+.mobile-snap-track {
   gap: 1rem;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
+  -ms-overflow-style: none;
   height: auto !important;
 }
 
 .snap-row::-webkit-scrollbar,
-.snap-list::-webkit-scrollbar {
+.snap-list::-webkit-scrollbar,
+.mobile-snap-track::-webkit-scrollbar {
   display: none;
 }
 
-.snap-row > *,
-.snap-list > * {
-  flex: 0 0 100%;
-  width: 100%;
-  min-width: 100%;
-  scroll-snap-align: start;
-}
-
-.snap-row {
+.snap-row,
+.mobile-snap-track {
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
   align-items: stretch;
 }
 
-.snap-row > * {
+.snap-row > *,
+.mobile-snap-track > * {
   display: flex;
   flex-direction: column;
-  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  scroll-snap-align: start;
 }
 
-.snap-row > * > * {
+.snap-row > * > *,
+.mobile-snap-track > * > * {
   flex: 1 1 auto;
 }
 
 .snap-list {
+  display: flex !important;
   flex-direction: column;
   overflow: visible;
   scroll-snap-type: none;
@@ -235,13 +239,14 @@ html.dark .edge-fade-right {
 @media (min-width: 768px) {
   .snap-row {
     display: grid !important;
+    grid-auto-flow: row;
+    grid-auto-columns: unset;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     overflow: visible;
     scroll-snap-type: none;
   }
 
   .snap-row > * {
-    flex: unset;
     width: auto;
     min-width: 0;
     height: 100%;
