@@ -80,16 +80,16 @@ const Card = ({ data, accordion = false }) => {
             ) : null}
           </div>
           {data.role || data.period || data.location ? (
-            <div className="mt-0.5 d-flex min-w-0 align-items-center gap-2 overflow-hidden text-[11px] fw-medium text-neutral-700 dark-text-zinc-300">
+            <div className="mt-0.5 d-flex min-w-0 flex-column align-items-start gap-0.5 flex-md-row align-items-md-center gap-md-2 text-[11px] fw-medium text-neutral-700 dark-text-zinc-300">
               {data.role ? <span className="flex-shrink-0">{data.role}</span> : null}
               {data.period ? (
-                <span className="d-inline-flex min-w-0 align-items-center gap-0.5 text-truncate">
+                <span className="d-inline-flex min-w-0 align-items-center gap-1">
                   <span className="material-symbols-outlined text-[12px]">calendar_month</span>
-                  <span className="text-truncate">{data.period}</span>
+                  <span>{data.period}</span>
                 </span>
               ) : null}
               {data.location ? (
-                <span className="d-inline-flex min-w-0 align-items-center gap-0.5 text-truncate">
+                <span className="d-inline-flex min-w-0 align-items-center gap-1">
                   <span className="material-symbols-outlined text-[12px]">location_on</span>
                   <span className="text-truncate">{data.location}</span>
                 </span>
