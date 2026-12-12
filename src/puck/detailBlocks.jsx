@@ -136,7 +136,6 @@ export const detailComponents = {
   PengantarAbout: {
     label: 'About me',
     fields: {
-      image: imageField,
       paragraphs: {
         type: 'array',
         label: 'Paragraf',
@@ -146,14 +145,13 @@ export const detailComponents = {
       },
     },
     defaultProps: {
-      image: '',
       paragraphs: [
         { text: 'I am a passionate Software Engineer dedicated to transforming complex challenges into efficient, modern, and user-centric web experiences. I focus on building clean, well-architected solutions that blend robust backend logic with intuitive frontend design.' },
         { text: 'Driven by curiosity, I continuously expand my technical skillset across modern frameworks, cloud technologies, and distributed systems to build high-performance software.' },
       ],
     },
-    render: ({ image, paragraphs }) => (
-      <AboutIntro image={image} paragraphs={(paragraphs || []).map((item) => item.text).filter(Boolean)} />
+    render: ({ paragraphs }) => (
+      <AboutIntro paragraphs={(paragraphs || []).map((item) => item.text).filter(Boolean)} />
     ),
   },
   KartuSkill: {

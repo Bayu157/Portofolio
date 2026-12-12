@@ -6,7 +6,7 @@ import SectionHeading from './SectionHeading.jsx';
 
 export const TechStackCard = ({ category }) => {
   return (
-    <div className="position-relative d-flex h-100 flex-fill flex-column gap-4 overflow-hidden rounded-lg border border-neutral-300 dark-border-white/15 bg-white dark-bg-zinc-900 p-6 shadow-sm md-gap-2 md-p-3">
+    <div className="position-relative d-flex h-100 flex-fill flex-column justify-content-start gap-4 overflow-hidden rounded-lg border border-neutral-300 dark-border-white/15 bg-white dark-bg-zinc-900 p-6 shadow-sm md-gap-2 md-p-3">
       <div className="d-flex flex-shrink-0 flex-row align-items-center gap-4 border-b border-neutral-200 dark-border-white/10 pb-4 md-gap-2.5 md-pb-2">
         <div className="d-flex h-12 w-12 flex-shrink-0 align-items-center justify-content-center rounded-lg border border-neutral-200 dark-border-white/10 bg-neutral-100 dark-bg-white/10 text-neutral-900 dark-text-zinc-100 md-h-8 md-w-8">
           <span className="material-symbols-outlined text-[24px] md-text-[20px]">
@@ -14,16 +14,16 @@ export const TechStackCard = ({ category }) => {
           </span>
         </div>
         <div className="d-flex min-w-0 flex-fill flex-column">
-          <h3 className="text-balance font-sans text-xl fw-bold text-neutral-900 dark-text-zinc-100 md-text-sm">
+          <h3 className="mb-0 text-balance font-sans text-xl fw-bold text-neutral-900 dark-text-zinc-100 md-text-sm">
             {category.title}
           </h3>
-          <p className="line-clamp-2 font-sans text-xs text-neutral-800 dark-text-zinc-200 md-text-[11px]">
+          <p className="mb-0 line-clamp-2 font-sans text-xs text-neutral-800 dark-text-zinc-200 md-text-[11px]">
             {category.subtitle}
           </p>
         </div>
       </div>
 
-      <ul className="d-flex flex-column divide-y divide-neutral-200 dark-divide-white/10">
+      <ul className="m-0 d-flex flex-fill flex-column p-0 divide-y divide-neutral-200 dark-divide-white/10">
         {(category.items || []).map((item, index) => (
           <li key={index} className="d-flex cursor-default align-items-center gap-3 rounded-lg px-2 py-2.5 transition-colors hover-bg-neutral-100 dark-hover-bg-white/10 md-gap-2 md-px-1 md-py-1">
             <TechGlyph name={item.icon} className="h-5 w-5 flex-shrink-0 text-neutral-900 dark-text-zinc-100 md-h-4 md-w-4" />
