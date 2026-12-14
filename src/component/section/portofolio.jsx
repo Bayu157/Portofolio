@@ -465,7 +465,7 @@ export function ProjectDetailModal({ project, onClose }) {
                     src={zoomImage.src}
                     alt={zoomImage.alt}
                     mobileOnly={false}
-                    zClass="z-[220]"
+                    zIndex={250}
                     onClose={() => setZoomImage(null)}
                 />
             ) : null}

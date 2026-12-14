@@ -31,7 +31,7 @@ function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
 
-export function ImageZoom({ src, alt, onClose, mobileOnly = true, zClass = 'z-[80]' }) {
+export function ImageZoom({ src, alt, onClose, mobileOnly = true, zClass = 'z-[80]', zIndex }) {
   const frameRef = useRef(null);
   const imageRef = useRef(null);
   const scaleRef = useRef(1);
@@ -159,7 +159,13 @@ export function ImageZoom({ src, alt, onClose, mobileOnly = true, zClass = 'z-[8
   };
 
   return createPortal(
-    <div className={`position-fixed inset-0 ${zClass} bg-black ${mobileOnly ? 'd-md-none' : ''}`} role="dialog" aria-modal="true" aria-label="Gambar">
+    <div
+      className={`position-fixed inset-0 ${zClass} bg-black ${mobileOnly ? 'd-md-none' : ''}`}
+      style={zIndex != null ? { zIndex } : undefined}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Gambar"
+    >
       <div className="position-absolute inset-x-0 top-0 z-10 d-flex align-items-center justify-content-between px-3 py-3">
         <button type="button" onClick={onClose} aria-label="Tutup gambar" className="cursor-pointer d-flex h-10 w-10 align-items-center justify-content-center rounded-lg bg-white/15 text-white">
           <span className="material-symbols-outlined">close</span>
