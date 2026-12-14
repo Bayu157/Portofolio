@@ -50,6 +50,18 @@ export function ImageZoom({ src, alt, onClose, mobileOnly = true, zClass = 'z-[8
   useEffect(() => {
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    let closedByPop = false;
+    let pushed = false;
+    if (!window.history.state?.__imageZoomModal) {
+      window.history.pushState({ ...(window.history.state || {}), __imageZoomModal: true }, '', window.location.href);
+      pushed = true;
+    }
+    const onPop = () => {
+      if (!window.history.state?.__imageZoomModal) {
+        closedByPop = true;
+        onCloseRef.current();
+      }
+    };
     const onKey = (event) => {
       if (event.key === 'Escape') {
         event.stopImmediatePropagation?.();
@@ -60,12 +72,17 @@ export function ImageZoom({ src, alt, onClose, mobileOnly = true, zClass = 'z-[8
     const onMedia = () => {
       if (mobileOnly && media.matches) onCloseRef.current();
     };
+    window.addEventListener('popstate', onPop);
     window.addEventListener('keydown', onKey, true);
     media.addEventListener('change', onMedia);
     return () => {
       document.body.style.overflow = previous;
+      window.removeEventListener('popstate', onPop);
       window.removeEventListener('keydown', onKey, true);
       media.removeEventListener('change', onMedia);
+      if (pushed && !closedByPop && window.history.state?.__imageZoomModal) {
+        window.history.back();
+      }
     };
   }, [mobileOnly]);
 

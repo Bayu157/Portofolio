@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import img1 from '../../assets/1395550.png';
 import { getPage, listProjects } from '../../cms/api.js';
@@ -350,6 +350,33 @@ export function ProjectDetailModal({ project, onClose }) {
     const [visible, setVisible] = useState(false);
     const [zoomImage, setZoomImage] = useState(null);
     const imageSrc = useMediaUrl(shown?.imageUrl || '');
+    const onCloseRef = useRef(onClose);
+    onCloseRef.current = onClose;
+
+    const isOpen = Boolean(project);
+    useEffect(() => {
+        if (!isOpen) return undefined;
+        let closedByPop = false;
+        let pushed = false;
+        if (!window.history.state?.__projectDetailModal) {
+            window.history.pushState({ ...(window.history.state || {}), __projectDetailModal: true }, '', window.location.href);
+            pushed = true;
+        }
+        const onPop = (event) => {
+            if (!event.state?.__projectDetailModal && !event.state?.__imageZoomModal) {
+                closedByPop = true;
+                setZoomImage(null);
+                onCloseRef.current();
+            }
+        };
+        window.addEventListener('popstate', onPop);
+        return () => {
+            window.removeEventListener('popstate', onPop);
+            if (pushed && !closedByPop && window.history.state?.__projectDetailModal) {
+                window.history.back();
+            }
+        };
+    }, [isOpen]);
 
     useEffect(() => {
         if (project) {
