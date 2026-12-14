@@ -1,12 +1,13 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useNavigationType, useSearchParams } from 'react-router-dom';
 import { DropZone } from '@puckeditor/core';
 import { ListCard } from '../component/blog/ListCard.jsx';
 import Pagination from '../component/blog/Pagination.jsx';
 import { listPosts } from '../cms/api.js';
-import { scrollBlogTop } from '../blog/listScroll.js';
+import { consumeBlogListScroll, peekBlogListScroll, scrollBlogTop } from '../blog/listScroll.js';
 import { BLOG_COVER, formatPostDate, postMonth, postYear, posts } from '../blog/posts.js';
 import { BlogHero, FilterFields, MobileFilterBar } from '../pages/BlogPage.jsx';
-import { Motion } from './motion.jsx';
+import { Motion, PageMotion } from './motion.jsx';
 
 const BlogState = createContext(null);
 const PER_PAGE = 6;
@@ -21,11 +22,39 @@ function cardsOf(items) {
 }
 
 function BlogProvider({ children }) {
+  const published = useContext(PageMotion);
+  const navigationType = useNavigationType();
+  const [params, setParams] = useSearchParams();
   const [rows, setRows] = useState(posts);
-  const [search, setSearch] = useState('');
-  const [year, setYear] = useState('');
-  const [months, setMonths] = useState([]);
-  const [page, setPage] = useState(1);
+  const [localState, setLocalState] = useState({ search: '', year: '', months: [], page: 1 });
+  const restoreTop = useRef(undefined);
+  if (restoreTop.current === undefined) {
+    restoreTop.current = published && navigationType === 'POP' ? peekBlogListScroll() : null;
+  }
+
+  const search = published ? (params.get('search') || '') : localState.search;
+  const year = published ? (params.get('year') || '') : localState.year;
+  const months = useMemo(() => {
+    if (!published) return localState.months;
+    return (params.get('months') || '')
+      .split(',')
+      .map((item) => Number(item))
+      .filter((item) => item >= 1 && item <= 12);
+  }, [published, params, localState.months]);
+  const page = published ? Math.max(1, Number(params.get('page')) || 1) : localState.page;
+
+  const writeState = (next) => {
+    if (!published) {
+      setLocalState(next);
+      return;
+    }
+    const value = new URLSearchParams();
+    if (next.search) value.set('search', next.search);
+    if (next.year) value.set('year', next.year);
+    if (next.months?.length) value.set('months', next.months.join(','));
+    if (next.page > 1) value.set('page', String(next.page));
+    setParams(value);
+  };
 
   useEffect(() => {
     let stop = false;
@@ -38,6 +67,29 @@ function BlogProvider({ children }) {
       stop = true;
     };
   }, []);
+
+  useLayoutEffect(() => {
+    if (!published) return undefined;
+    const saved = navigationType === 'POP' ? consumeBlogListScroll() : null;
+    const top = saved ?? restoreTop.current;
+    if (top == null) return undefined;
+    const root = document.documentElement;
+    const previousBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    const jump = () => {
+      window.scrollTo({ top, left: 0, behavior: 'instant' });
+    };
+    jump();
+    const frame = window.requestAnimationFrame(() => {
+      jump();
+      root.style.scrollBehavior = previousBehavior;
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      root.style.scrollBehavior = previousBehavior;
+    };
+  }, [published, navigationType, rows.length]);
 
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -60,22 +112,10 @@ function BlogProvider({ children }) {
     totalPages,
     featured: rows.find((post) => post.featured) || rows[0] || null,
     visible: filtered.slice((current - 1) * PER_PAGE, current * PER_PAGE),
-    setSearch: (next) => {
-      setSearch(next);
-      setPage(1);
-    },
-    setDate: (next) => {
-      setYear(next?.year || '');
-      setMonths(next?.months || []);
-      setPage(1);
-    },
-    setPage,
-    reset: () => {
-      setSearch('');
-      setYear('');
-      setMonths([]);
-      setPage(1);
-    },
+    setSearch: (next) => writeState({ search: next, year, months, page: 1 }),
+    setDate: (next) => writeState({ search, year: next?.year || '', months: next?.months || [], page: 1 }),
+    setPage: (nextPage) => writeState({ search, year, months, page: nextPage }),
+    reset: () => writeState({ search: '', year: '', months: [], page: 1 }),
   };
   return <BlogState.Provider value={value}>{children}</BlogState.Provider>;
 }

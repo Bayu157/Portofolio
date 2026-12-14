@@ -10,6 +10,7 @@ import Reveal from './Reveal.jsx';
 import SectionArrow from './SectionArrow.jsx';
 import SectionHeading, { SectionLink } from './SectionHeading.jsx';
 import { TechGlyph } from './techIcons.jsx';
+import { ImageZoom } from '../blog/ArticleImage.jsx';
 
 const defaultProject = {
     id: 'streaming-anime',
@@ -190,7 +191,7 @@ export function cardFromPuckItem(item) {
         badge: props.badge || name,
         description: props.description || '',
         detail: Array.isArray(props.detail)
-            ? props.detail
+            ? props.detail.map((entry) => entry?.item || entry)
             : String(props.detail || '').split(/\n{2,}/).map((part) => part.trim()).filter(Boolean),
         imageUrl: props.imageUrl || props.image || props.cover || '',
         detailLabel: props.detailLabel,
@@ -321,12 +322,20 @@ export const defaultProjects = fallbackProjects.map((item) => ({
     badge: item.category,
 }));
 
-function ProjectDetailImage({ imageUrl, caption, alt }) {
+function ProjectDetailImage({ imageUrl, caption, alt, onZoom }) {
     const src = useMediaUrl(imageUrl || '');
     if (!src) return null;
+    const label = caption || alt;
     return (
         <figure className="m-0 overflow-hidden rounded-lg border border-neutral-200 dark-border-white/10 bg-neutral-50 dark-bg-white/5">
-            <img src={src} alt={caption || alt} className="h-auto w-100 object-contain" loading="lazy" />
+            <button
+                type="button"
+                onClick={() => onZoom?.({ src, alt: label })}
+                aria-label={`Perbesar ${label}`}
+                className="cursor-pointer d-block w-100 border-0 bg-transparent p-0"
+            >
+                <img src={src} alt={label} className="h-auto w-100 object-contain" loading="lazy" />
+            </button>
             {caption ? (
                 <figcaption className="px-3 py-2 text-xs text-neutral-600 dark-text-zinc-400">
                     {caption}
@@ -339,6 +348,7 @@ function ProjectDetailImage({ imageUrl, caption, alt }) {
 export function ProjectDetailModal({ project, onClose }) {
     const [shown, setShown] = useState(project);
     const [visible, setVisible] = useState(false);
+    const [zoomImage, setZoomImage] = useState(null);
     const imageSrc = useMediaUrl(shown?.imageUrl || '');
 
     useEffect(() => {
@@ -348,6 +358,7 @@ export function ProjectDetailModal({ project, onClose }) {
             return () => window.cancelAnimationFrame(frame);
         }
         setVisible(false);
+        setZoomImage(null);
         const timer = window.setTimeout(() => setShown(null), 140);
         return () => window.clearTimeout(timer);
     }, [project]);
@@ -418,7 +429,27 @@ export function ProjectDetailModal({ project, onClose }) {
                                             return <p key={idx} className="text-justify text-sm leading-relaxed text-neutral-800 dark-text-zinc-200 md-text-base">{item}</p>;
                                         }
                                         if (item?.type === 'image') {
-                                            return <ProjectDetailImage key={idx} imageUrl={item.imageUrl} caption={item.caption} alt={shown.title} />;
+                                            return <ProjectDetailImage key={idx} imageUrl={item.imageUrl} caption={item.caption} alt={shown.title} onZoom={setZoomImage} />;
+                                        }
+                                        if (item?.type === 'link') {
+                                            const url = String(item.linkUrl || '').trim();
+                                            if (!url) return null;
+                                            const external = /^https?:\/\//i.test(url);
+                                            return (
+                                                <div key={idx} className="d-flex">
+                                                    <a
+                                                        href={url}
+                                                        target={external ? '_blank' : undefined}
+                                                        rel={external ? 'noreferrer' : undefined}
+                                                        className="d-inline-flex align-items-center gap-2 rounded-lg border border-neutral-300 dark-border-white/15 bg-neutral-100 dark-bg-white/10 px-4 py-2 text-sm fw-semibold text-neutral-900 dark-text-zinc-100 transition-colors hover-bg-neutral-200 dark-hover-bg-white/15"
+                                                    >
+                                                        <span>{item.linkLabel || 'Tekan ini'}</span>
+                                                        <span className="material-symbols-outlined text-[16px]">
+                                                            {external ? 'open_in_new' : 'arrow_forward'}
+                                                        </span>
+                                                    </a>
+                                                </div>
+                                            );
                                         }
                                         return item?.text ? (
                                             <p key={idx} className="text-justify text-sm leading-relaxed text-neutral-800 dark-text-zinc-200 md-text-base">{item.text}</p>
@@ -429,6 +460,15 @@ export function ProjectDetailModal({ project, onClose }) {
                         </div>
                 </div>
             </div>
+            {zoomImage ? (
+                <ImageZoom
+                    src={zoomImage.src}
+                    alt={zoomImage.alt}
+                    mobileOnly={false}
+                    zClass="z-[220]"
+                    onClose={() => setZoomImage(null)}
+                />
+            ) : null}
         </div>,
         document.body,
     );

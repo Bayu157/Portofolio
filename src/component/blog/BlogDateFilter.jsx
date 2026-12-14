@@ -51,6 +51,7 @@ export default function BlogDateFilter({ open, onClose, year, months, onApply, o
     if (!open) return undefined;
     const scrollY = window.scrollY;
     const { style } = document.body;
+    const htmlStyle = document.documentElement.style;
     const previous = {
       position: style.position,
       top: style.top,
@@ -58,13 +59,15 @@ export default function BlogDateFilter({ open, onClose, year, months, onApply, o
       right: style.right,
       width: style.width,
       overflow: style.overflow,
+      htmlOverflow: htmlStyle.overflow,
     };
-    style.position = 'position-fixed';
+    style.position = 'fixed';
     style.top = `-${scrollY}px`;
     style.left = '0';
     style.right = '0';
     style.width = '100%';
-    style.overflow = 'd-none';
+    style.overflow = 'hidden';
+    htmlStyle.overflow = 'hidden';
     return () => {
       style.position = previous.position;
       style.top = previous.top;
@@ -72,7 +75,8 @@ export default function BlogDateFilter({ open, onClose, year, months, onApply, o
       style.right = previous.right;
       style.width = previous.width;
       style.overflow = previous.overflow;
-      window.scrollTo(0, scrollY);
+      htmlStyle.overflow = previous.htmlOverflow;
+      window.scrollTo({ top: scrollY, left: 0, behavior: 'instant' });
     };
   }, [open]);
 

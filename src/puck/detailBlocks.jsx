@@ -83,49 +83,144 @@ const tagFields = {
   getItemSummary: (item) => item.name || 'Tag',
 };
 
-const detailItemFields = {
-  type: 'array',
-  label: 'Detail (Paragraf / Gambar)',
-  arrayFields: {
-    type: {
-      type: 'select',
-      label: 'Tipe Konten',
-      options: [
-        { label: 'Paragraf', value: 'paragraph' },
-        { label: 'Gambar', value: 'image' },
-      ],
-    },
-    text: { type: 'textarea', label: 'Teks Paragraf' },
-    imageUrl: imageField,
-    caption: { type: 'text', label: 'Keterangan Gambar' },
-  },
-  defaultItemProps: {
-    type: 'paragraph',
-    text: 'Paragraf detail baru.',
+const DETAIL_TYPE_OPTIONS = [
+  { label: 'Paragraf', value: 'paragraph' },
+  { label: 'Gambar', value: 'image' },
+  { label: 'Tautan', value: 'link' },
+];
+
+function defaultDetailItem(type = 'paragraph') {
+  return {
+    type,
+    text: type === 'paragraph' ? 'Paragraf detail baru.' : '',
     imageUrl: '',
     caption: '',
+    linkLabel: 'Tekan ini',
+    linkUrl: 'https://',
+  };
+}
+
+function DetailItemField({ value, onChange }) {
+  const current = value && typeof value === 'object' ? value : defaultDetailItem('paragraph');
+  const kind = current.type || 'paragraph';
+  const patch = (next) => onChange({ ...current, ...next });
+
+  return (
+    <div className="d-flex w-100 flex-column gap-3">
+      <div className="d-flex flex-column gap-1">
+        <span className="text-xs fw-medium text-slate-600">Tipe Konten</span>
+        <select
+          value={kind}
+          onChange={(event) => patch({ type: event.target.value })}
+          className="h-10 w-100 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-800"
+        >
+          {DETAIL_TYPE_OPTIONS.map((opt) => (
+            <option key={opt.value} value={opt.value}>{opt.label}</option>
+          ))}
+        </select>
+      </div>
+
+      {kind === 'paragraph' ? (
+        <div className="d-flex flex-column gap-1">
+          <span className="text-xs fw-medium text-slate-600">Teks Paragraf</span>
+          <textarea
+            rows={4}
+            value={current.text || ''}
+            onChange={(event) => patch({ text: event.target.value })}
+            placeholder="Tulis paragraf detail..."
+            className="w-100 rounded-lg border border-slate-200 bg-white p-2.5 text-xs text-slate-800"
+          />
+        </div>
+      ) : null}
+
+      {kind === 'image' ? (
+        <>
+          <div className="d-flex flex-column gap-1">
+            <span className="text-xs fw-medium text-slate-600">Gambar</span>
+            <ImageField value={current.imageUrl || ''} onChange={(imageUrl) => patch({ imageUrl })} />
+          </div>
+          <div className="d-flex flex-column gap-1">
+            <span className="text-xs fw-medium text-slate-600">Keterangan Gambar</span>
+            <input
+              type="text"
+              value={current.caption || ''}
+              onChange={(event) => patch({ caption: event.target.value })}
+              placeholder="Opsional..."
+              className="h-10 w-100 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-800"
+            />
+          </div>
+        </>
+      ) : null}
+
+      {kind === 'link' ? (
+        <>
+          <div className="d-flex flex-column gap-1">
+            <span className="text-xs fw-medium text-slate-600">Teks Tautan</span>
+            <input
+              type="text"
+              value={current.linkLabel ?? 'Tekan ini'}
+              onChange={(event) => patch({ linkLabel: event.target.value })}
+              placeholder="Tekan ini"
+              className="h-10 w-100 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-800"
+            />
+          </div>
+          <div className="d-flex flex-column gap-1">
+            <span className="text-xs fw-medium text-slate-600">URL Tautan</span>
+            <input
+              type="text"
+              value={current.linkUrl || ''}
+              onChange={(event) => patch({ linkUrl: event.target.value })}
+              placeholder="https://contoh.com"
+              className="h-10 w-100 rounded-lg border border-slate-200 bg-white px-3 font-mono text-xs text-slate-800"
+            />
+          </div>
+        </>
+      ) : null}
+    </div>
+  );
+}
+
+const detailItemFields = {
+  type: 'array',
+  label: 'Detail (Paragraf / Gambar / Tautan)',
+  arrayFields: {
+    item: {
+      type: 'custom',
+      label: 'Konten',
+      render: ({ value, onChange }) => <DetailItemField value={value} onChange={onChange} />,
+    },
   },
-  getItemSummary: (item) => {
-    if (item?.type === 'image') return item.caption ? `Gambar: ${item.caption}` : 'Gambar';
-    return item?.text ? item.text.slice(0, 40) : 'Paragraf';
+  defaultItemProps: {
+    item: defaultDetailItem('paragraph'),
+  },
+  getItemSummary: (entry) => {
+    const data = entry?.item || entry;
+    if (data?.type === 'image') return data.caption ? `Gambar: ${data.caption}` : 'Gambar';
+    if (data?.type === 'link') return data.linkLabel ? `Tautan: ${data.linkLabel}` : 'Tautan';
+    return data?.text ? data.text.slice(0, 40) : 'Paragraf';
   },
 };
 
+function normalizeDetailEntry(entry) {
+  if (typeof entry === 'string') {
+    return { item: { ...defaultDetailItem('paragraph'), text: entry } };
+  }
+  if (entry && typeof entry === 'object' && entry.item && typeof entry.item === 'object') {
+    return entry;
+  }
+  if (entry && typeof entry === 'object') {
+    return { item: { ...defaultDetailItem(entry.type || 'paragraph'), ...entry } };
+  }
+  return { item: defaultDetailItem('paragraph') };
+}
+
 function migrateDetailItems({ props }) {
   if (Array.isArray(props.detail)) {
-    const normalized = props.detail.map((entry) =>
-      typeof entry === 'string'
-        ? { type: 'paragraph', text: entry, imageUrl: '', caption: '' }
-        : entry
-    );
-    return { props: { ...props, detail: normalized } };
+    return { props: { ...props, detail: props.detail.map(normalizeDetailEntry) } };
   }
   if (typeof props.detail === 'string' && props.detail.trim()) {
     const normalized = paragraphsOf(props.detail).map((text) => ({
-      type: 'paragraph',
-      text,
-      imageUrl: '',
-      caption: '',
+      item: { ...defaultDetailItem('paragraph'), text },
     }));
     return { props: { ...props, detail: normalized } };
   }
@@ -252,12 +347,13 @@ export const detailComponents = {
       category: 'Web',
       badge: 'Web',
       description: 'Ringkasan singkat proyek.',
-      detail: [{ type: 'paragraph', text: 'Jelaskan detail proyek di sini.', imageUrl: '', caption: '' }],
+      detail: [{ item: { ...defaultDetailItem('paragraph'), text: 'Jelaskan detail proyek di sini.' } }],
       imageUrl: '',
       tags: [],
     },
     render: ({ title, category, badge, description, detail, imageUrl, tags }) => {
       const name = category || badge || 'Web';
+      const detailList = (Array.isArray(detail) ? detail : paragraphsOf(detail)).map((entry) => entry?.item || entry);
       return (
         <ProjectCardShell>
           <ProjectCard
@@ -267,7 +363,7 @@ export const detailComponents = {
               category: name,
               badge: badge || name,
               description,
-              detail: Array.isArray(detail) ? detail : paragraphsOf(detail),
+              detail: detailList,
               imageUrl: imageUrl || '',
               tags: tags || [],
             }}

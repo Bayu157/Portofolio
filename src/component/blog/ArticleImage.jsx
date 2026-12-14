@@ -31,7 +31,7 @@ function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
 
-function ImageZoom({ src, alt, onClose }) {
+export function ImageZoom({ src, alt, onClose, mobileOnly = true, zClass = 'z-[80]' }) {
   const frameRef = useRef(null);
   const imageRef = useRef(null);
   const scaleRef = useRef(1);
@@ -49,22 +49,25 @@ function ImageZoom({ src, alt, onClose }) {
 
   useEffect(() => {
     const previous = document.body.style.overflow;
-    document.body.style.overflow = 'd-none';
+    document.body.style.overflow = 'hidden';
     const onKey = (event) => {
-      if (event.key === 'Escape') onCloseRef.current();
+      if (event.key === 'Escape') {
+        event.stopImmediatePropagation?.();
+        onCloseRef.current();
+      }
     };
     const media = window.matchMedia('(min-width: 768px)');
     const onMedia = () => {
-      if (media.matches) onCloseRef.current();
+      if (mobileOnly && media.matches) onCloseRef.current();
     };
-    window.addEventListener('keydown', onKey);
+    window.addEventListener('keydown', onKey, true);
     media.addEventListener('change', onMedia);
     return () => {
       document.body.style.overflow = previous;
-      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keydown', onKey, true);
       media.removeEventListener('change', onMedia);
     };
-  }, []);
+  }, [mobileOnly]);
 
   const limitOffset = (next, nextScale) => {
     const frame = frameRef.current?.getBoundingClientRect();
@@ -156,7 +159,7 @@ function ImageZoom({ src, alt, onClose }) {
   };
 
   return createPortal(
-    <div className="position-fixed inset-0 z-[80] bg-black d-md-none" role="dialog" aria-modal="true" aria-label="Gambar">
+    <div className={`position-fixed inset-0 ${zClass} bg-black ${mobileOnly ? 'd-md-none' : ''}`} role="dialog" aria-modal="true" aria-label="Gambar">
       <div className="position-absolute inset-x-0 top-0 z-10 d-flex align-items-center justify-content-between px-3 py-3">
         <button type="button" onClick={onClose} aria-label="Tutup gambar" className="cursor-pointer d-flex h-10 w-10 align-items-center justify-content-center rounded-lg bg-white/15 text-white">
           <span className="material-symbols-outlined">close</span>
